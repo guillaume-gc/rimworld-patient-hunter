@@ -1,4 +1,4 @@
-# RimWorld Ammo-Saving Hunting
+# RimWorld Patient Hunter
 
 RimWorld mod that saves ammunition when hunting. The hunter wounds the prey until its blood loss is expected to kill it, then follows it at a distance instead of firing again.
 

@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-RimWorld mod that saves ammunition when hunting. Its expected behaviour is described in `README.md`.
+Patient Hunter is a RimWorld mod that saves ammunition when hunting. Its expected behaviour is described in `README.md`.
 
 ## Rules
 
