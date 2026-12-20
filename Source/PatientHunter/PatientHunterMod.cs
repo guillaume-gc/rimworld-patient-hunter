@@ -6,11 +6,7 @@ namespace PatientHunter;
 
 public class PatientHunterMod : Mod
 {
-    private const float MinThresholdHours = 0.25f;
-    private const float MaxThresholdHours = 12f;
     private const float ThresholdHoursStep = 0.25f;
-    private const int MinFollowDistance = 3;
-    private const int MaxFollowDistance = 30;
 
     public static PatientHunterSettings Settings { get; private set; }
 
@@ -28,15 +24,20 @@ public class PatientHunterMod : Mod
 
         float hours = Settings.ThresholdTicks / (float)GenDate.TicksPerHour;
         listing.Label("PatientHunter.Threshold".Translate(hours.ToString("0.##")));
-        hours = listing.Slider(hours, MinThresholdHours, MaxThresholdHours);
+        hours = listing.Slider(
+            hours,
+            PatientHunterSettings.MinThresholdTicks / (float)GenDate.TicksPerHour,
+            PatientHunterSettings.MaxThresholdTicks / (float)GenDate.TicksPerHour);
         hours = Mathf.Round(hours / ThresholdHoursStep) * ThresholdHoursStep;
         Settings.ThresholdTicks = Mathf.RoundToInt(hours * GenDate.TicksPerHour);
 
         listing.Gap();
 
         listing.Label("PatientHunter.FollowDistance".Translate(Settings.FollowDistance));
-        Settings.FollowDistance = Mathf.RoundToInt(
-            listing.Slider(Settings.FollowDistance, MinFollowDistance, MaxFollowDistance));
+        Settings.FollowDistance = Mathf.RoundToInt(listing.Slider(
+            Settings.FollowDistance,
+            PatientHunterSettings.MinFollowDistance,
+            PatientHunterSettings.MaxFollowDistance));
 
         listing.End();
     }
