@@ -2,7 +2,7 @@
 
 RimWorld mod that saves ammunition when hunting. The hunter wounds the prey until its blood loss is expected to kill it, then follows it at a distance instead of firing again.
 
-It is only useful with a mod that adds ammunition (Combat Extended, Yayo's Combat 3), because ammunition is unlimited in the base game.
+It is only useful with a mod that adds ammunition, because ammunition is unlimited in the base game. It targets RimWorld 1.7 and Combat Extended. Yayo's Combat 3 is not available for RimWorld 1.7 yet.
 
 ## Behaviour
 
