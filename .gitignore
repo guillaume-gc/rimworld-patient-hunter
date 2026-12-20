@@ -2,3 +2,6 @@
 bin/
 obj/
 1.7/Assemblies/
+
+# IDE settings
+.idea/
