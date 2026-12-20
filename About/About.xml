@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Patient Hunter</name>
+  <author>Guillaume GC</author>
+  <packageId>gc.patienthunter</packageId>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+  </loadAfter>
+  <description>Saves ammunition when hunting: the hunter wounds the prey until its blood loss is expected to kill it, then follows it at a distance instead of firing again.
+
+Only useful with a mod that adds ammunition, such as Combat Extended or Yayo's Combat 3.</description>
+</ModMetaData>
