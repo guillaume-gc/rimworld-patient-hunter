@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Read the version from the tag
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::The tag must look like v1.2.3, got ${GITHUB_REF_NAME}."
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Set the mod version
+        run: sed -i "s|<modVersion>.*</modVersion>|<modVersion>${VERSION}</modVersion>|" About/About.xml
+
+      # The assembly version stays fixed; only the file and product versions follow the release.
+      - name: Build
+        run: dotnet build PatientHunter.slnx -c Release -p:FileVersion="${VERSION}" -p:InformationalVersion="${VERSION}"
+
+      - name: Package
+        run: |
+          mod="dist/PatientHunter"
+          mkdir -p "$mod/1.7/Assemblies"
+          cp -r About Languages LICENSE "$mod/"
+          cp 1.7/Assemblies/PatientHunter.dll "$mod/1.7/Assemblies/"
+          (cd dist && zip -r "PatientHunter-${VERSION}.zip" PatientHunter)
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" "dist/PatientHunter-${VERSION}.zip"
+          --title "Patient Hunter ${VERSION}"
+          --generate-notes
+          --verify-tag

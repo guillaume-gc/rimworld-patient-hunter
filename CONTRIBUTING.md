@@ -22,6 +22,17 @@ The mod's assembly is written to `1.7/Assemblies/PatientHunter.dll`, which is no
 - Harmony comes from the `Lib.Harmony` package with its runtime assets excluded: in game, the Harmony mod provides it.
 - Package versions are pinned. Bump them on purpose, and keep `Lib.Harmony` in line with the `0Harmony` version the Harmony mod ships for the targeted RimWorld version.
 
+## Testing in game
+
+Local mods go in the `Mods` folder of the game's install folder. On macOS with Steam, that is inside the app bundle: `~/Library/Application Support/Steam/steamapps/common/RimWorld/RimWorld.app/Mods`. Link the repository there, so each build is picked up on the next game start:
+
+```sh
+mkdir -p "$HOME/Library/Application Support/Steam/steamapps/common/RimWorld/RimWorld.app/Mods"
+ln -s "$PWD" "$HOME/Library/Application Support/Steam/steamapps/common/RimWorld/RimWorld.app/Mods/PatientHunter"
+```
+
+Enable Harmony, Patient Hunter, and Combat Extended or Yayo's Combat 3 in the mod list. Test with each of the two, since they hunt with different job drivers.
+
 ## Reading the game's code
 
 The game's code is needed to know what a patch changes. Decompile only the types you need, outside the repository, and never commit the result.
@@ -38,6 +49,21 @@ Combat Extended and Yayo's Combat 3 publish their sources:
 - Yayo's Combat 3: https://github.com/emipa606/YayosCombat3.
 
 What has been learnt from these sources is written in [docs/game-internals.md](docs/game-internals.md).
+
+## Release
+
+Releases are built by GitHub Actions (`.github/workflows/release.yml`) when a version tag is pushed. Use an annotated tag, and push it with the branch:
+
+```sh
+git tag -a v1.2.3 -m "v1.2.3"
+git push --follow-tags
+```
+
+`--follow-tags` only pushes annotated tags that point to the pushed commits, so local lightweight tags stay local. GitHub does not trigger workflows when more than three tags are pushed at once.
+
+The workflow writes the version into `About/About.xml`, builds the mod, packages `About/`, `Languages/`, `LICENSE` and `1.7/Assemblies/PatientHunter.dll` into `PatientHunter-1.2.3.zip`, and creates the GitHub release with notes generated from the commits.
+
+The Steam Workshop upload is manual: unzip the release into the game's `Mods` folder, turn on development mode, and upload it from the mod list. The first upload creates `About/PublishedFileId.txt`: commit it, so later uploads update the same Workshop item.
 
 ## Commits
 
