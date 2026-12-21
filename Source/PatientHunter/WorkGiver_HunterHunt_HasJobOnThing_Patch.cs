@@ -10,9 +10,9 @@ namespace PatientHunter;
 [HarmonyPatch(typeof(WorkGiver_HunterHunt), nameof(WorkGiver_HunterHunt.HasJobOnThing))]
 public static class WorkGiver_HunterHunt_HasJobOnThing_Patch
 {
-    public static void Postfix(Thing t, ref bool __result)
+    public static void Postfix(Pawn pawn, Thing t, ref bool __result)
     {
-        if (__result && HuntingRules.ShouldLeaveToBleedOut(t as Pawn))
+        if (__result && HuntingRules.ShouldLeaveToBleedOut(t as Pawn, pawn))
         {
             __result = false;
             JobFailReason.Is("PatientHunter.BleedingOut".Translate());

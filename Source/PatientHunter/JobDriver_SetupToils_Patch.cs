@@ -23,7 +23,7 @@ public static class JobDriver_SetupToils_Patch
             // Once the prey is dead, target A becomes its corpse, which is not a Pawn: the hunter goes on and
             // collects it as usual.
             var prey = driver.job.GetTarget(TargetIndex.A).Thing as Pawn;
-            return HuntingRules.ShouldLeaveToBleedOut(prey) ? JobCondition.Succeeded : JobCondition.Ongoing;
+            return HuntingRules.ShouldLeaveToBleedOut(prey, driver.pawn) ? JobCondition.Succeeded : JobCondition.Ongoing;
         });
     }
 }
