@@ -17,3 +17,7 @@ It is only useful with a mod that adds ammunition (Combat Extended, Yayo's Comba
 
 - Hunt the prey again if it comes too close to the edge of the map, so it cannot escape.
 - Exceptions per species or danger level.
+
+## License
+
+[MIT](LICENSE)
