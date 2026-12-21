@@ -35,6 +35,12 @@ Steps 3 and 6 fail the job once more than 5,000 ticks (2 in-game hours) have pas
 - Toils are pooled and reused: do not attach state to a toil object.
 - A "jump if the target is gone" condition attached to a step only runs on ticks, not when the step starts. A step that starts right after the prey died runs before that check.
 
+### Setting up a job's steps
+
+`JobDriver.SetupToils` (internal, not virtual) builds the step list by calling `MakeNewToils`. The job tracker calls it when a job starts, and `JobDriver.ExposeData` calls it again when a save is loaded. Conditions added there with `AddEndCondition` are checked every tick, whatever the current step is, and also just before each step starts.
+
+The `Hunt` job definition has no completion tale, so ending it as succeeded has no side effect.
+
 ### Choosing what to hunt
 
 `RimWorld.WorkGiver_HunterHunt` gives hunt jobs. `HasJobOnThing` accepts a creature when it is an animal or wild man, has the hunting designation, can be reserved, passes the ideology checks, and a firing position can be found.
@@ -51,6 +57,7 @@ So an animal that bleeds out while still designated for hunting leaves a corpse 
 
 ### Bleeding
 
+- The total bleed rate is cached by the creature's health and only recomputed when its injuries change, so reading it every tick is cheap.
 - `HealthUtility.TicksUntilDeathDueToBloodLoss` divides the blood left (1 minus the blood loss severity) by the total bleed rate, times 60,000 ticks. It returns `int.MaxValue` when the creature is not bleeding.
 - An injury's bleed rate grows with its severity. Tended, permanent and solid-part injuries do not bleed.
 - An untended injury stops bleeding once it is between 1.5 and 3 in-game days old, depending on its severity.
