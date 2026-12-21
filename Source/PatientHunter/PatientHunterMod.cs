@@ -31,14 +31,6 @@ public class PatientHunterMod : Mod
         hours = Mathf.Round(hours / ThresholdHoursStep) * ThresholdHoursStep;
         Settings.ThresholdTicks = Mathf.RoundToInt(hours * GenDate.TicksPerHour);
 
-        listing.Gap();
-
-        listing.Label("PatientHunter.FollowDistance".Translate(Settings.FollowDistance));
-        Settings.FollowDistance = Mathf.RoundToInt(listing.Slider(
-            Settings.FollowDistance,
-            PatientHunterSettings.MinFollowDistance,
-            PatientHunterSettings.MaxFollowDistance));
-
         listing.End();
     }
 }
