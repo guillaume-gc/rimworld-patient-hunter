@@ -3,7 +3,7 @@
   <name>Patient Hunter</name>
   <author>Guillaume GC</author>
   <packageId>gc.patienthunter</packageId>
-  <!-- Set from the release tag by the release workflow. -->
+  <!-- The only source of the mod's version: the build stamps it on the assembly, and a release must be tagged v<modVersion>. -->
   <modVersion>0.1.0</modVersion>
   <url>https://github.com/guillaume-gc/rimworld-patient-hunter</url>
   <supportedVersions>

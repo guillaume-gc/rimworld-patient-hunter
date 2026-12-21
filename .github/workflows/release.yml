@@ -16,21 +16,23 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
-      - name: Read the version from the tag
+      # About/About.xml is the only source of the version: the tag must match it.
+      - name: Check the tag against the mod version
         run: |
-          version="${GITHUB_REF_NAME#v}"
+          version=$(python3 -c 'import xml.etree.ElementTree as ET; print(ET.parse("About/About.xml").findtext("modVersion") or "")')
           if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "::error::The tag must look like v1.2.3, got ${GITHUB_REF_NAME}."
+            echo "::error::modVersion in About/About.xml must look like 1.2.3, got '${version}'."
+            exit 1
+          fi
+          if [ "$GITHUB_REF_NAME" != "v${version}" ]; then
+            echo "::error::The tag ${GITHUB_REF_NAME} does not match modVersion ${version} in About/About.xml: tag v${version} instead."
             exit 1
           fi
           echo "VERSION=$version" >> "$GITHUB_ENV"
 
-      - name: Set the mod version
-        run: sed -i "s|<modVersion>.*</modVersion>|<modVersion>${VERSION}</modVersion>|" About/About.xml
-
-      # The assembly version stays fixed; only the file and product versions follow the release.
+      # The build stamps the version from About/About.xml on the assembly.
       - name: Build
-        run: dotnet build PatientHunter.slnx -c Release -p:FileVersion="${VERSION}" -p:InformationalVersion="${VERSION}"
+        run: dotnet build PatientHunter.slnx -c Release
 
       - name: Package
         run: |

@@ -10,7 +10,22 @@
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <!-- Embedded symbols give line numbers in stack traces without shipping a separate file. -->
     <DebugType>embedded</DebugType>
+    <!-- Kept fixed so that a mod referencing this assembly keeps loading after an update. -->
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
+
+  <!-- About/About.xml is the only source of the version: the file and product versions of the assembly follow its modVersion. -->
+  <Target Name="ReadModVersion" BeforeTargets="GetAssemblyVersion">
+    <XmlPeek XmlInputPath="$(MSBuildThisFileDirectory)../../About/About.xml" Query="/ModMetaData/modVersion/text()">
+      <Output TaskParameter="Result" PropertyName="ModVersion" />
+    </XmlPeek>
+    <Error Condition="'$(ModVersion)' == ''" Text="About/About.xml has no modVersion." />
+    <PropertyGroup>
+      <FileVersion>$(ModVersion)</FileVersion>
+      <InformationalVersion>$(ModVersion)</InformationalVersion>
+    </PropertyGroup>
+  </Target>
 
   <!-- Versions are pinned so a commit always builds the same way; bump them deliberately. -->
   <ItemGroup>
