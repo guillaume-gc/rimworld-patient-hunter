@@ -45,6 +45,12 @@ The `Hunt` job definition has no completion tale, so ending it as succeeded has 
 
 `RimWorld.WorkGiver_HunterHunt` gives hunt jobs. `HasJobOnThing` accepts a creature when it is an animal or wild man, has the hunting designation, can be reserved, passes the ideology checks, and a firing position can be found.
 
+### Hostility
+
+`GenHostility.HostileTo(a, b)` is true between an animal and a colonist when the animal is in a mental state that forces hostility (such as the manhunter state an animal can enter after being hurt), when it is a predator hunting that colonist's faction, or when its kind is hostile to all. A wild animal that is only fleeing has no faction and is not hostile.
+
+A colonist who is not drafted reacts to hostile creatures according to its hostility response, which is `Flee` by default (`Attack` and `Ignore` are the other choices). The response is part of the constant think tree, checked every 30 ticks, and interrupts whatever job the colonist is doing, a hunt included. With `Flee`, the colonist runs away once a hostile creature that can attack is within 8 cells and in line of sight.
+
 ### Death of a hunted animal
 
 When an animal dies:
