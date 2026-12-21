@@ -11,6 +11,6 @@ public static class HarmonyInit
 
     static HarmonyInit()
     {
-        new Harmony(HarmonyId).PatchAll();
+        new Harmony(HarmonyId).PatchAll(typeof(HarmonyInit).Assembly);
     }
 }
