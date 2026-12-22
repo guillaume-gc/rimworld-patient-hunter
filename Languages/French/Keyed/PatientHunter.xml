@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PatientHunter.SettingsCategory>Patient Hunter</PatientHunter.SettingsCategory>
+  <PatientHunter.Threshold>Ne plus chasser une proie qui devrait s'effondrer à cause de sa perte de sang en moins de {0} heures de jeu</PatientHunter.Threshold>
+  <PatientHunter.BleedingOut>se vide de son sang</PatientHunter.BleedingOut>
+
+  <!-- Test tools, shown in development mode only. -->
+  <PatientHunter.TestTools>Outils de test (mode développement)</PatientHunter.TestTools>
+  <PatientHunter.TestTools.Open>Ouvrir les outils de test</PatientHunter.TestTools.Open>
+  <PatientHunter.TestTools.Warning>Les outils de test modifient la partie en cours : ils font apparaître des créatures, donnent des armes aux colons et changent leurs priorités de travail. Sauvegardez d'abord votre partie, ou utilisez une colonie de test.\n\nOuvrir les outils de test ?</PatientHunter.TestTools.Warning>
+  <PatientHunter.TestTools.Description>Prépare les situations des tests manuels sur la carte actuelle. Les proies créées sont des muffalos désignés pour la chasse ; chacune est décrite dans le journal de débogage.</PatientHunter.TestTools.Description>
+  <PatientHunter.TestTools.NeedGame>Chargez une partie pour utiliser les outils de test.</PatientHunter.TestTools.NeedGame>
+  <PatientHunter.TestTools.SetUpTest>Préparer le test de chasse et le sauvegarder</PatientHunter.TestTools.SetUpTest>
+  <PatientHunter.TestTools.SetUpHunters>Préparer les chasseurs</PatientHunter.TestTools.SetUpHunters>
+  <PatientHunter.TestTools.SpawnHealthy>Créer une proie en bonne santé</PatientHunter.TestTools.SpawnHealthy>
+  <PatientHunter.TestTools.SpawnBleedingOut>Créer une proie qui se vide de son sang</PatientHunter.TestTools.SpawnBleedingOut>
+  <PatientHunter.TestTools.SpawnMinorBleeding>Créer une proie avec un saignement mineur</PatientHunter.TestTools.SpawnMinorBleeding>
+  <PatientHunter.TestTools.SpawnDowned>Créer une proie à terre</PatientHunter.TestTools.SpawnDowned>
+  <PatientHunter.TestTools.SpawnHostileBleedingOut>Créer une proie hostile qui se vide de son sang</PatientHunter.TestTools.SpawnHostileBleedingOut>
+  <PatientHunter.TestTools.ChooseCell>Cliquez sur la case où la proie doit apparaître.</PatientHunter.TestTools.ChooseCell>
+  <PatientHunter.TestTools.SetUpDone>Test de chasse préparé et sauvegardé sous le nom {0}.</PatientHunter.TestTools.SetUpDone>
+</LanguageData>
