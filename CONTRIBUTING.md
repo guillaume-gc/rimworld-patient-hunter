@@ -64,13 +64,23 @@ Combat Extended and Yayo's Combat 3 publish their sources:
 
 What has been learnt from these sources is written in [docs/game-internals.md](docs/game-internals.md).
 
+## Changelog
+
+[CHANGELOG.md](CHANGELOG.md) tells players what changes in each version. The section of a version is also its release notes on GitHub.
+
+- Only write what players can notice: new features, changes and fixes. Leave out documentation, tests, refactoring, the build and the test tools.
+- Say what changes in the game, in simple words, without names from the code.
+- Use one section per version, `## 1.2.3`, the newest first, with its entries under `### Added`, `### Changed`, `### Fixed` or `### Removed`.
+- Say clearly when players have to do something, or lose something such as their settings.
+
 ## Release
 
 Releases are built by GitHub Actions (`.github/workflows/release.yml`) when a version tag is pushed.
 
 1. Run the tests of [docs/manual-tests.md](docs/manual-tests.md).
-2. Set the new version in `modVersion` in `About/About.xml`, and commit it.
-3. Tag that commit with the same version, as an annotated tag, and push it with the branch:
+2. Check that `CHANGELOG.md` has a complete section for the new version.
+3. Set the new version in `modVersion` in `About/About.xml`, and commit it.
+4. Tag that commit with the same version, as an annotated tag, and push it with the branch:
 
    ```sh
    git tag -a v1.2.3 -m "v1.2.3"
@@ -79,12 +89,12 @@ Releases are built by GitHub Actions (`.github/workflows/release.yml`) when a ve
 
 `--follow-tags` only pushes annotated tags that point to the pushed commits, so local lightweight tags stay local. GitHub does not trigger workflows when more than three tags are pushed at once.
 
-The workflow fails if the tag does not match `modVersion`. Otherwise it builds the mod, packages `About/`, `Languages/`, `LICENSE` and `1.7/Assemblies/PatientHunter.dll` into `PatientHunter-1.2.3.zip`, and creates the GitHub release with notes generated from the commits. Versions 0.x are published as pre-releases.
+The workflow fails if the tag does not match `modVersion`, or if `CHANGELOG.md` has no section for that version. Otherwise it builds the mod, packages `About/`, `Languages/`, `LICENSE` and `1.7/Assemblies/PatientHunter.dll` into `PatientHunter-1.2.3.zip`, and creates the GitHub release with that section as its notes. Versions 0.x are published as pre-releases.
 
 The Steam Workshop upload is manual:
 
 1. Remove the development link from the game's `Mods` folder, so that the game does not see two mods with the same package id.
-2. Unzip the release into the `Mods` folder, turn on development mode, and upload it from the mod list.
+2. Unzip the release into the `Mods` folder, turn on development mode, and upload it from the mod list. Use the same section of `CHANGELOG.md` as the change notes.
 3. The first upload creates `About/PublishedFileId.txt` in the unzipped copy. Copy it into the repository and commit it, so later uploads update the same Workshop item.
 4. Remove the unzipped copy and put the development link back.
 
