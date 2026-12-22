@@ -4,7 +4,7 @@ namespace PatientHunter.Logic;
 // tests implement it with plain values. Each member is only read when the decision needs it.
 public interface IHuntSituation
 {
-    // The prey is missing, despawned or dead.
+    // The prey is missing, despawned or dead. Read first: nothing else can be read about a missing prey.
     bool PreyIsGone { get; }
 
     bool PreyIsDowned { get; }

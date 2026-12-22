@@ -1,3 +1,4 @@
+using System;
 using PatientHunter.Logic;
 using Xunit;
 
@@ -29,6 +30,16 @@ public class HuntDecisionTests
         }
     }
 
+    // A prey that is missing: as in the game, reading anything else about it is an error.
+    private sealed class MissingPreySituation : IHuntSituation
+    {
+        public bool PreyIsGone => true;
+        public bool PreyIsDowned => throw new InvalidOperationException();
+        public bool HunterHasRangedWeapon => true;
+        public int TicksUntilPreyCollapses => throw new InvalidOperationException();
+        public bool PreyIsHostileToHunter => throw new InvalidOperationException();
+    }
+
     [Fact]
     public void PreyCollapsingWithinThreshold_IsLeft()
     {
@@ -56,6 +67,12 @@ public class HuntDecisionTests
     public void GonePrey_IsNotLeft()
     {
         Assert.False(HuntDecision.ShouldLeaveToBleedOut(new FakeSituation { PreyIsGone = true }, ThresholdTicks));
+    }
+
+    [Fact]
+    public void GonePrey_NothingElseIsReadAboutIt()
+    {
+        Assert.False(HuntDecision.ShouldLeaveToBleedOut(new MissingPreySituation(), ThresholdTicks));
     }
 
     [Fact]
