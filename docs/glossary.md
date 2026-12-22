@@ -28,7 +28,7 @@ Names that belong to the game, such as `Severity`, `lethalSeverity` or `setMax`,
 | creature | Any living thing in the game, hunted or not. | |
 | prey | The creature being hunted, or designated for hunting. | target |
 | collapse | The event: the creature becomes downed. | go down, pass out |
-| downed | The state after a collapse: alive, but unable to move. | collapsed, for the state |
+| downed | The state after a collapse: alive, but unable to stand. | collapsed, for the state |
 | lose consciousness | Fall below the consciousness needed to stay awake. It is one of the causes of a collapse. | |
 | bleeding out | Expected to collapse from blood loss within the threshold. | dying |
 | minor bleeding | Bleeding too weak for blood loss to grow, so the creature never collapses from it. | bleeding slowly |
