@@ -2,7 +2,7 @@
 
 The words this project uses, in code, comments, docs and UI text. Each concept has one word, and each word has one meaning. Add a word here when a new concept needs one.
 
-This file only says what the words mean. How the game works, with its values, is described in [game-internals.md](game-internals.md).
+This file only says what the words mean. Values and logic around those words are described in [game-internals.md](game-internals.md).
 
 Names that belong to the game, such as `Severity`, `lethalSeverity` or `setMax`, stay as they are where the code reads them. Convert them to the words below as soon as they enter the mod's own code.
 
