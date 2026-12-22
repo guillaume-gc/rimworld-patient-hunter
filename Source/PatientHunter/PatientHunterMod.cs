@@ -66,7 +66,7 @@ public class PatientHunterMod : Mod
 
         SpawnButton(listing, "PatientHunter.TestTools.SpawnHealthy", map, HuntingTestTools.PreyState.Healthy);
         SpawnButton(listing, "PatientHunter.TestTools.SpawnBleedingOut", map, HuntingTestTools.PreyState.BleedingOut);
-        SpawnButton(listing, "PatientHunter.TestTools.SpawnBleedingSlowly", map, HuntingTestTools.PreyState.BleedingSlowly);
+        SpawnButton(listing, "PatientHunter.TestTools.SpawnMinorBleeding", map, HuntingTestTools.PreyState.MinorBleeding);
         SpawnButton(listing, "PatientHunter.TestTools.SpawnDowned", map, HuntingTestTools.PreyState.Downed);
         SpawnButton(listing, "PatientHunter.TestTools.SpawnHostileBleedingOut", map, HuntingTestTools.PreyState.HostileBleedingOut);
     }

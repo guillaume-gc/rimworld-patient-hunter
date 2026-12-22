@@ -16,7 +16,7 @@ public static class HuntingTestTools
 
     // Bleed rates, in blood loss gained per day.
     private const float FastBleedRate = 0.6f;
-    private const float SlowBleedRate = BloodLossCalculator.MinBleedRateForBloodLoss / 2f;
+    private const float MinorBleedRate = BloodLossCalculator.MinBleedRateForBloodLoss / 2f;
 
     // An injury never takes more than this share of the torso's health, so that it cannot destroy it.
     private const float MaxTorsoDamageShare = 0.6f;
@@ -25,7 +25,7 @@ public static class HuntingTestTools
     {
         Healthy,
         BleedingOut,
-        BleedingSlowly,
+        MinorBleeding,
         Downed,
         HostileBleedingOut,
     }
@@ -36,7 +36,7 @@ public static class HuntingTestTools
         SetUpHunters(map);
 
         IntVec3 root = map.mapPawns.FreeColonistsSpawned.FirstOrDefault()?.Position ?? map.Center;
-        foreach (PreyState state in new[] { PreyState.Healthy, PreyState.BleedingOut, PreyState.BleedingSlowly, PreyState.Downed })
+        foreach (PreyState state in new[] { PreyState.Healthy, PreyState.BleedingOut, PreyState.MinorBleeding, PreyState.Downed })
         {
             if (!CellFinder.TryFindRandomCellNear(root, map, 30,
                     cell => cell.Standable(map) && !cell.Fogged(map) && cell.DistanceTo(root) >= 15f, out IntVec3 cell))
@@ -93,8 +93,8 @@ public static class HuntingTestTools
             case PreyState.HostileBleedingOut:
                 MakeBleedOut(prey);
                 break;
-            case PreyState.BleedingSlowly:
-                Bleed(prey, SlowBleedRate);
+            case PreyState.MinorBleeding:
+                Bleed(prey, MinorBleedRate);
                 break;
             case PreyState.Downed:
                 HealthUtility.DamageUntilDowned(prey, allowBleedingWounds: false);

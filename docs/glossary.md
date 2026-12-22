@@ -31,7 +31,7 @@ Names that belong to the game, such as `Severity`, `lethalSeverity` or `setMax`,
 | downed | The state after a collapse: alive, but unable to move. | collapsed, for the state |
 | lose consciousness | Fall below the consciousness needed to stay awake. It is one of the causes of a collapse. | |
 | bleeding out | Expected to collapse from blood loss within the threshold. | dying |
-| bleeding slowly | Bleeding, but too slowly for blood loss to grow. | |
+| minor bleeding | Bleeding too weak for blood loss to grow, so the creature never collapses from it. | bleeding slowly |
 | gone | Missing, despawned or dead: there is nothing left to hunt. | |
 | hostile | Treated by the game as an enemy of the hunter. | aggressive |
 
@@ -49,5 +49,5 @@ Names that belong to the game, such as `Severity`, `lethalSeverity` or `setMax`,
 | Word | Meaning | Do not use |
 |---|---|---|
 | tick | The game's unit of time. Names of values in ticks contain `Ticks`. | |
-| never | Said of an event that is not expected to happen, such as the collapse of a prey bleeding slowly. | |
+| never | Said of an event that is not expected to happen, such as the collapse of a prey with minor bleeding. | |
 | vanilla | RimWorld without mods: "the vanilla game", or "vanilla" before a noun, as in "the vanilla hunt driver". | base game |

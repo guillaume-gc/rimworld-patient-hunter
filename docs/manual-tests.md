@@ -23,7 +23,7 @@ The game's own debug actions named below are in the Pawns category. In a creatur
 3. **The downed prey is finished off.** Wait for the prey of test 2 to collapse. Expected: a hunter kills it as in the vanilla game and carries the corpse to storage.
 4. **A prey that dies while left is collected.** Spawn a prey bleeding out outside the home area and use "10 damage until dead" on it. Expected: the corpse is not forbidden, and it is brought back.
 5. **A prey whose bleeding slows down is hunted again.** Spawn a prey bleeding out and use "Heal random injury (10)" on it until it would collapse after the threshold. Expected: a hunter takes it.
-6. **A prey that bleeds slowly is hunted.** Spawn a prey bleeding slowly. Expected: hunters hunt it as in the vanilla game.
+6. **A prey with minor bleeding is hunted.** Spawn a prey with minor bleeding. Expected: hunters hunt it as in the vanilla game.
 7. **A downed prey is hunted.** Spawn a downed prey. Expected: a hunter comes to kill it.
 8. **A hostile prey keeps being shot.** Spawn a hostile prey bleeding out within range of a hunter. Expected: the hunter keeps shooting it, until the prey comes within about 8 cells and the hunter's hostility response (Flee by default) makes it run away.
 9. **A melee hunter hunts as in the vanilla game** (Combat Extended only). Turn on melee hunting in Combat Extended's settings, give a hunter only a melee weapon ("Equip primary (selected)..."), and spawn a prey bleeding out. Expected: it attacks the prey until it is dead or downed.

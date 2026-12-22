@@ -6,7 +6,7 @@ It is only useful with a mod that adds ammunition (Combat Extended, Yayo's Comba
 
 ## Behaviour
 
-- During a hunt, estimate how long the prey has before blood loss makes it collapse: from its current blood loss and bleed rate, until the blood loss at which the game makes a creature lose consciousness. A prey whose race never loses consciousness is estimated until it dies from blood loss instead. A prey whose bleeding is too slow for its blood loss to grow is never expected to collapse.
+- During a hunt, estimate how long the prey has before blood loss makes it collapse: from its current blood loss and bleed rate, until the blood loss at which the game makes a creature lose consciousness. A prey whose race never loses consciousness is estimated until it dies from blood loss instead. A prey with minor bleeding, too weak for its blood loss to grow, is never expected to collapse.
 - If the estimated time is below a configurable threshold, 6 in-game hours by default, the hunter stops the hunt, as if the prey were dead, and moves on to another prey or to other work. Otherwise, it keeps wounding the prey.
 - A prey whose estimated time is below the threshold is not hunted again, by this hunter or any other. If its bleeding slows down and the estimate rises above the threshold, it can be hunted again.
 - A downed prey is always hunted and killed, as in the vanilla game, whatever its estimated time. A prey can collapse earlier than estimated, from pain or other injuries: it is then hunted as any downed prey.
@@ -20,9 +20,9 @@ It is only useful with a mod that adds ammunition (Combat Extended, Yayo's Comba
 
 In development mode, the mod's settings window (Options > Mod options > Patient Hunter) has a "Test tools" section, to set up the manual tests in game. Its buttons only work in a game with a map; elsewhere they are greyed out.
 
-- "Set up the hunting test and save it": sets up the hunters, spawns a healthy prey, a prey bleeding out, a prey bleeding slowly and a downed prey near the colonists, and saves the game as `PatientHunter-Test`.
+- "Set up the hunting test and save it": sets up the hunters, spawns a healthy prey, a prey bleeding out, a prey with minor bleeding and a downed prey near the colonists, and saves the game as `PatientHunter-Test`.
 - "Set up the hunters": enables hunting for every colonist that can hunt, and gives a bolt-action rifle to those without a ranged weapon. Ammunition is left to the ammunition mod.
-- "Spawn a healthy prey", "Spawn a prey bleeding out", "Spawn a prey bleeding slowly", "Spawn a downed prey" and "Spawn a hostile prey bleeding out": close the settings, then spawn a muffalo designated for hunting at the next clicked cell. A prey bleeding out is expected to collapse within half the configured threshold; a prey bleeding slowly loses blood too slowly to ever collapse. A hostile prey is manhunter.
+- "Spawn a healthy prey", "Spawn a prey bleeding out", "Spawn a prey with minor bleeding", "Spawn a downed prey" and "Spawn a hostile prey bleeding out": close the settings, then spawn a muffalo designated for hunting at the next clicked cell. A prey bleeding out is expected to collapse within half the configured threshold; a prey with minor bleeding loses too little blood to ever collapse. A hostile prey is manhunter.
 
 Each spawned prey is described in the debug log, with its bleed rate and the time until it is expected to collapse.
 

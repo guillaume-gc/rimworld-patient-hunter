@@ -12,7 +12,7 @@
   <PatientHunter.TestTools.SetUpHunters>Set up the hunters</PatientHunter.TestTools.SetUpHunters>
   <PatientHunter.TestTools.SpawnHealthy>Spawn a healthy prey</PatientHunter.TestTools.SpawnHealthy>
   <PatientHunter.TestTools.SpawnBleedingOut>Spawn a prey bleeding out</PatientHunter.TestTools.SpawnBleedingOut>
-  <PatientHunter.TestTools.SpawnBleedingSlowly>Spawn a prey bleeding slowly</PatientHunter.TestTools.SpawnBleedingSlowly>
+  <PatientHunter.TestTools.SpawnMinorBleeding>Spawn a prey with minor bleeding</PatientHunter.TestTools.SpawnMinorBleeding>
   <PatientHunter.TestTools.SpawnDowned>Spawn a downed prey</PatientHunter.TestTools.SpawnDowned>
   <PatientHunter.TestTools.SpawnHostileBleedingOut>Spawn a hostile prey bleeding out</PatientHunter.TestTools.SpawnHostileBleedingOut>
   <PatientHunter.TestTools.ChooseCell>Click the cell where the prey spawns.</PatientHunter.TestTools.ChooseCell>
