@@ -6,8 +6,7 @@ using Verse;
 
 namespace PatientHunter.DevTools;
 
-// Sets up the situations of docs/manual-tests.md. The mod's settings window offers these tools in development mode
-// only.
+// Sets up the situations of docs/manual-tests.md. TestToolsWindow offers these tools, in development mode only.
 public static class HuntingTestTools
 {
     private const string TestSaveName = "PatientHunter-Test";
@@ -54,8 +53,8 @@ public static class HuntingTestTools
             historical: false);
     }
 
-    // Every free colonist that can hunt gets hunting enabled, and a rifle if it has no ranged weapon. Ammunition is
-    // left to the ammunition mod.
+    // Every free colonist that can hunt gets hunting enabled, and a rifle if they have no ranged weapon: any other weapon
+    // is dropped. Ammunition is left to the ammunition mod.
     public static void SetUpHunters(Map map)
     {
         ThingDef weaponDef = DefDatabase<ThingDef>.GetNamedSilentFail(HuntingWeapon);
@@ -69,8 +68,9 @@ public static class HuntingTestTools
             colonist.workSettings?.SetPriority(WorkTypeDefOf.Hunting, 1);
             if (weaponDef != null && colonist.equipment != null && colonist.equipment.Primary?.def.IsRangedWeapon != true)
             {
-                colonist.equipment.DestroyAllEquipment();
-                colonist.equipment.AddEquipment((ThingWithComps)ThingMaker.MakeThing(weaponDef, GenStuff.DefaultStuffFor(weaponDef)));
+                var weapon = (ThingWithComps)ThingMaker.MakeThing(weaponDef, GenStuff.DefaultStuffFor(weaponDef));
+                colonist.equipment.MakeRoomFor(weapon);
+                colonist.equipment.AddEquipment(weapon);
             }
         }
     }
@@ -153,8 +153,9 @@ public static class HuntingTestTools
 
     private static void Report(Pawn prey, PreyState state)
     {
-        int ticks = HuntingRules.TicksUntilCollapse(prey);
-        string collapse = ticks == int.MaxValue ? "never" : $"in {ticks / (float)GenDate.TicksPerHour:0.#} h";
+        int ticksUntilCollapse = HuntingRules.TicksUntilCollapse(prey);
+        float hoursUntilCollapse = ticksUntilCollapse / (float)GenDate.TicksPerHour;
+        string collapse = ticksUntilCollapse == int.MaxValue ? "never" : $"in {hoursUntilCollapse:0.#} h";
         Log.Message($"[Patient Hunter] Spawned {state} prey {prey.LabelShort}: bleed rate {prey.health.hediffSet.BleedRateTotal:0.###}/day, " +
                     $"downed {prey.Downed}, dead {prey.Dead}, expected to collapse {collapse}.");
     }

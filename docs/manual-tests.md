@@ -10,7 +10,7 @@ Run them before a release, and after an update of RimWorld, Combat Extended or Y
 - Development mode on. Keep the debug log open (the bug icon): no test should log an error. Each prey spawned by the test tools is described there, with the time until it is expected to collapse.
 - Launching the game with the `-quicktest` argument starts a new test colony directly, without the menus.
 - The threshold at its default, 6 hours, unless a test says otherwise.
-- "Set up the hunters" in the test tools of the mod's settings, then give the hunters ammunition with the ammunition mod. The home area must not cover the whole map.
+- Open the test tools from the mod's settings and use "Set up the hunters", then give the hunters ammunition with the ammunition mod. The home area must not cover the whole map.
 
 "Set up the hunting test and save it" prepares tests 1, 2, 3, 6 and 7 at once and saves the game as `PatientHunter-Test`, to run them again later. The other buttons spawn one prey each.
 
