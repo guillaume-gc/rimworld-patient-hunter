@@ -55,6 +55,10 @@ The `Hunt` job definition has no completion tale, so ending it as succeeded has 
 
 A colonist who is not drafted reacts to hostile creatures according to its hostility response, which is `Flee` by default (`Attack` and `Ignore` are the other choices). The response is part of the constant think tree, checked every 30 ticks, and interrupts whatever job the colonist is doing, a hunt included. With `Flee`, the colonist runs away once a hostile creature that can attack is within 8 cells and in line of sight.
 
+### Turning manhunter when hurt
+
+Each time a wild animal is hurt by a colonist, it can turn manhunter. The base chance is `manhunterOnDamageChance` in its race: 0.1 for a muffalo, and 0, the default, for an elk. It is multiplied by the difficulty's factor, by up to 3 when the shooter is close, and lowered by the shooter's hunting stealth. An animal whose base chance is 0 therefore never turns manhunter this way, unless it has scaria, which adds 0.5.
+
 ### Ending a job while firing
 
 When a job ends, the job tracker cancels the pawn's aiming (warmup) stance, so a shot that has not started is not fired. A burst already being fired is driven by the verb itself (`Verb.VerbTick`), not by the job, and its remaining shots still go out.
