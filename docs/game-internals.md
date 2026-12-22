@@ -49,6 +49,8 @@ The `Hunt` job definition has no completion tale, so ending it as succeeded has 
 
 `RimWorld.WorkGiver_HunterHunt` gives hunt jobs. `HasJobOnThing` accepts a creature when it is an animal or wild man, has the hunting designation, can be reserved, passes the ideology checks, and a firing position can be found. The firing position is searched last, after the simpler checks.
 
+The right-click menu calls `HasJobOnThing` with `forced` on when it opens, then again every 4 frames while it stays open, only to disable the options that are no longer valid: the text of an option never changes. When the answer is no, it shows the option as unavailable, with the reason set by `JobFailReason.Is`, and hides it when no reason is set.
+
 ### Hostility
 
 `GenHostility.HostileTo(a, b)` is true between an animal and a colonist when the animal is in a mental state that forces hostility (such as the manhunter state an animal can enter after being hurt), when it is a predator hunting that colonist's faction, or when its kind is hostile to all. A wild animal that is only fleeing has no faction and is not hostile.
@@ -83,13 +85,13 @@ So an animal that dies from blood loss while still designated for hunting leaves
 - The total bleed rate is divided by the creature's health scale, so a larger creature loses blood more slowly from the same wound. The race and the body part also scale it. Creatures that cannot bleed, such as mechanoids, have no bleed rate.
 - A hediff is only lethal when its `lethalSeverity` is above 0. It is -1 by default, which means never lethal.
 
-### Collapsing
+### Being downed
 
 A creature is downed when it is in pain shock, cannot stay awake, or cannot move (unless its race never moves).
 
 - Staying awake needs a consciousness of at least 0.3 (`PawnCapacitiesHandler.CanBeAwake`), unless the race is `alwaysAwake` (some Anomaly entities and Odyssey drones).
 - Pain shock happens when the total pain reaches the creature's pain shock threshold (the `PainShockThreshold` stat, 0.8 by default). Some kinds ignore pain shock, and creatures that are not flesh feel no pain.
-- The `BloodLoss` hediff lowers consciousness by stages: from 0.15, 0.30 and 0.45 blood loss by offsets, and from 0.60 it caps consciousness at 0.1. Every creature that can lose consciousness collapses from blood loss at 0.60 at the latest; it dies at 1.0. Pain, damaged legs or a damaged brain can make it collapse earlier.
+- The `BloodLoss` hediff lowers consciousness by stages: from 0.15, 0.30 and 0.45 blood loss by offsets, and from 0.60 it caps consciousness at 0.1. Every creature that can lose consciousness is downed by blood loss at 0.60 at the latest; it dies at 1.0. Pain, damaged legs or a damaged brain can down it earlier.
 
 ## Mod startup and settings
 
