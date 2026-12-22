@@ -21,7 +21,17 @@ The mod's assembly is written to `1.7/Assemblies/PatientHunter.dll`, which is no
 - The game's assemblies come from the `Krafs.Rimworld.Ref` package, which holds signatures only, so no game file is needed or committed.
 - Harmony comes from the `Lib.Harmony` package with its runtime assets excluded: in game, the Harmony mod provides it.
 - The version comes from `modVersion` in `About/About.xml`: the build stamps it as the assembly's file and product versions. The assembly version stays `1.0.0.0`, so that mods referencing this one keep loading after an update.
-- Package versions are pinned. Bump them on purpose, and keep `Lib.Harmony` in line with the `0Harmony` version the Harmony mod ships for the targeted RimWorld version.
+- Package versions are pinned, transitive ones included, in each project's `packages.lock.json`; CI fails if the lock file is out of date. Bump them on purpose, run `dotnet restore` to update the lock file, and commit it. Keep `Lib.Harmony` in line with the `0Harmony` version the Harmony mod ships for the targeted RimWorld version.
+
+## Unit tests
+
+```sh
+dotnet test --solution PatientHunter.slnx
+```
+
+The hunting logic lives in `Source/PatientHunter/Logic/`, which uses no game type: it works on plain values and on the `IHuntSituation` interface. The test project, `Source/PatientHunter.Tests/`, compiles these files directly, so the tests never load the game's assemblies and run in CI. The rest of the mod connects this logic to the game (see `HuntingRules.cs`) and can only be tested in game.
+
+Keep any code that does not need the game in `Logic/`, with its tests. `global.json` makes `dotnet test` use Microsoft.Testing.Platform, which xUnit v3 relies on.
 
 ## Testing in game
 
@@ -32,13 +42,13 @@ mkdir -p "$HOME/Library/Application Support/Steam/steamapps/common/RimWorld/RimW
 ln -s "$PWD" "$HOME/Library/Application Support/Steam/steamapps/common/RimWorld/RimWorld.app/Mods/PatientHunter"
 ```
 
-Enable Harmony, Patient Hunter, and Combat Extended or Yayo's Combat 3 in the mod list. Test with each of the two, since they hunt with different job drivers.
+Enable Harmony, Patient Hunter, and Combat Extended or Yayo's Combat 3 in the mod list. With Yayo's Combat 3, turn its ammunition setting on. Test with each of the two, since they hunt with different job drivers.
 
 ## Reading the game's code
 
 The game's code is needed to know what a patch changes. Decompile only the types you need, outside the repository, and never commit the result.
 
-1. Install the decompiler: `dotnet tool install -g ilspycmd`.
+1. Install the decompiler: `dotnet tool install -g ilspycmd`. It needs `DOTNET_ROOT` set as above, and `~/.dotnet/tools` in your `PATH`.
 2. Find `Assembly-CSharp.dll`. On macOS with Steam:
    `~/Library/Application Support/Steam/steamapps/common/RimWorld/RimWorld.app/Contents/MacOS/Assembly-CSharp.dll`.
    On other platforms, look for it in the game's folder.
@@ -67,7 +77,12 @@ Releases are built by GitHub Actions (`.github/workflows/release.yml`) when a ve
 
 The workflow fails if the tag does not match `modVersion`. Otherwise it builds the mod, packages `About/`, `Languages/`, `LICENSE` and `1.7/Assemblies/PatientHunter.dll` into `PatientHunter-1.2.3.zip`, and creates the GitHub release with notes generated from the commits.
 
-The Steam Workshop upload is manual: unzip the release into the game's `Mods` folder, turn on development mode, and upload it from the mod list. The first upload creates `About/PublishedFileId.txt`: commit it, so later uploads update the same Workshop item.
+The Steam Workshop upload is manual:
+
+1. Remove the development link from the game's `Mods` folder, so that the game does not see two mods with the same package id.
+2. Unzip the release into the `Mods` folder, turn on development mode, and upload it from the mod list.
+3. The first upload creates `About/PublishedFileId.txt` in the unzipped copy. Copy it into the repository and commit it, so later uploads update the same Workshop item.
+4. Remove the unzipped copy and put the development link back.
 
 ## Commits
 
