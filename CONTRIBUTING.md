@@ -18,6 +18,7 @@ dotnet build PatientHunter.slnx -c Release
 
 The mod's assembly is written to `1.7/Assemblies/PatientHunter.dll`, which is not committed.
 
+- Warnings fail the build of the mod: fix them rather than hiding them.
 - The game's assemblies come from the `Krafs.Rimworld.Ref` package, which holds signatures only, so no game file is needed or committed.
 - Harmony comes from the `Lib.Harmony` package with its runtime assets excluded: in game, the Harmony mod provides it.
 - The version comes from `modVersion` in `About/About.xml`: the build stamps it as the assembly's file and product versions. The assembly version stays `1.0.0.0`, so that mods referencing this one keep loading after an update.
@@ -67,8 +68,9 @@ What has been learnt from these sources is written in [docs/game-internals.md](d
 
 Releases are built by GitHub Actions (`.github/workflows/release.yml`) when a version tag is pushed.
 
-1. Set the new version in `modVersion` in `About/About.xml`, and commit it.
-2. Tag that commit with the same version, as an annotated tag, and push it with the branch:
+1. Run the tests of [docs/manual-tests.md](docs/manual-tests.md).
+2. Set the new version in `modVersion` in `About/About.xml`, and commit it.
+3. Tag that commit with the same version, as an annotated tag, and push it with the branch:
 
    ```sh
    git tag -a v1.2.3 -m "v1.2.3"
