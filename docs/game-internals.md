@@ -61,6 +61,12 @@ A colonist who is not drafted reacts to hostile creatures according to its hosti
 
 Each time a wild animal is hurt by a colonist, it can turn manhunter. The base chance is `manhunterOnDamageChance` in its race: 0.1 for a muffalo, and 0, the default, for an elk. It is multiplied by the difficulty's factor, by up to 3 when the shooter is close, and lowered by the shooter's hunting stealth. An animal whose base chance is 0 therefore never turns manhunter this way, unless it has scaria, which adds 0.5.
 
+### Fleeing and leaving the map
+
+Each time a wild animal is hurt without turning manhunter, it can flee from the shooter. When it flees away from the center of the map, it has one chance in two of choosing an exit instead, if there is one close enough: it then leaves the map when it reaches it. Some flying animals can also leave by flying away.
+
+A prey that leaves the map is lost, even when it is bleeding out: it was shot, but there is nothing to collect. This is how the vanilla game works. Patient Hunter does nothing about it for now: hunting the prey again near the edge of the map is one of the "Ideas for later" of the README.
+
 ### Ending a job while firing
 
 When a job ends, the job tracker cancels the pawn's aiming (warmup) stance, so a shot that has not started is not fired. A burst already being fired is driven by the verb itself (`Verb.VerbTick`), not by the job, and its remaining shots still go out.
