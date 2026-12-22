@@ -15,6 +15,7 @@ It is only useful with a mod that adds ammunition (Combat Extended, Yayo's Comba
 - When the hunter stops, the aimed shot is cancelled, but the rest of a burst already being fired still goes out.
 - The prey keeps its hunting designation until it dies, so its corpse is not forbidden and haulers bring it back.
 - All animals are handled the same way.
+- When the game starts, a warning is written in the log if a value of the game that the estimate relies on seems to have changed, after an update of RimWorld for example. The mod keeps working, but its estimates may be wrong.
 
 ## Development tools
 

@@ -1,6 +1,6 @@
 # Game internals
 
-How the parts of RimWorld, Combat Extended and Yayo's Combat 3 that this mod relies on behave. Everything here is described in our own words; no game code is copied. The words used here are defined in [glossary.md](glossary.md).
+How the parts of RimWorld, Combat Extended and Yayo's Combat 3 that this mod relies on behave. Everything here is described in our own words; no game code is copied. `GameValueCheck` warns at startup when one of the values the mod copies from the game, such as the ticks per hour, seems to have changed. The words used here are defined in [glossary.md](glossary.md).
 
 Each section says which version it was checked against. Check it again after an update of the game or of these mods, and fix this file if something changed.
 
@@ -75,14 +75,14 @@ So an animal that dies from blood loss while still designated for hunting leaves
 - `HealthUtility.TicksUntilDeathDueToBloodLoss` divides the blood left (1 minus the blood loss) by the total bleed rate, times 60,000 ticks. It returns `int.MaxValue` when the creature is not bleeding.
 - An injury's bleed rate grows with its severity. Tended, permanent and solid-part injuries do not bleed.
 - An untended injury stops bleeding once it is between 1.5 and 3 in-game days old, depending on its severity.
-- The bleed rate is the blood loss gained per in-game day. The blood loss grows only while the total bleed rate is at least 0.1; below that, it slowly recovers. `TicksUntilDeathDueToBloodLoss` ignores this and gives a finite time for any bleeding.
+- The bleed rate is the blood loss gained per in-game day. The blood loss grows only while the total bleed rate is at least 0.1 (`HediffGiver_Bleeding.OnIntervalPassed`); below that, it slowly recovers. `TicksUntilDeathDueToBloodLoss` ignores this and gives a finite time for any bleeding.
 - The total bleed rate is divided by the creature's health scale, so a larger creature loses blood more slowly from the same wound. The race and the body part also scale it. Creatures that cannot bleed, such as mechanoids, have no bleed rate.
 
 ### Collapsing
 
 A creature is downed when it is in pain shock, cannot stay awake, or cannot move (unless its race never moves).
 
-- Staying awake needs a consciousness of at least 0.3, unless the race is `alwaysAwake` (some Anomaly entities and Odyssey drones).
+- Staying awake needs a consciousness of at least 0.3 (`PawnCapacitiesHandler.CanBeAwake`), unless the race is `alwaysAwake` (some Anomaly entities and Odyssey drones).
 - Pain shock happens when the total pain reaches the creature's pain shock threshold (the `PainShockThreshold` stat, 0.8 by default). Some kinds ignore pain shock, and creatures that are not flesh feel no pain.
 - The `BloodLoss` hediff lowers consciousness by stages: from 0.15, 0.30 and 0.45 blood loss by offsets, and from 0.60 it caps consciousness at 0.1. Every creature that can lose consciousness collapses from blood loss at 0.60 at the latest; it dies at 1.0. Pain, damaged legs or a damaged brain can make it collapse earlier.
 
