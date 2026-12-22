@@ -107,6 +107,7 @@ Checked against Combat Extended 17.0 (branch `Development`), December 2026.
 - It walks closer to fire depending on the prey's size. It also takes the hunter's shooting skill into account, but only for prey that can turn manhunter when hurt.
 - It allows melee hunting when the `AllowMeleeHunting` setting is on: its postfix on `WorkGiver_HunterHunt.HasHuntingWeapon` accepts a melee weapon, and the driver then attacks with `Toils_Combat.FollowAndMeleeAttack` instead of firing. The same postfix refuses a ranged weapon that has no ammunition.
 - It only kills downed prey in melee when the prey's execution range is 2 or less. Other downed prey keep being shot.
+- `CompAmmoUser` holds a weapon's ammunition: its magazine, empty when the weapon is made, and the selected ammunition. `ResetAmmoCount` fills the magazine for free. The reserve is the ammunition in the creature's inventory; a colonist with the default loadout keeps it, a custom loadout can make them drop it.
 - `WorkGiver_HunterHuntCE` subclasses the vanilla work giver without changing `HasJobOnThing`.
 
 ## Yayo's Combat 3
@@ -115,4 +116,7 @@ Checked against Yayo's Combat 3 by Mlie (`Mlie.YayosCombat3`), version for RimWo
 
 - It keeps the vanilla hunt driver.
 - A Harmony postfix on `JobDriver_Hunt.MakeNewToils` makes every step fail when the hunter's ranged weapon is out of ammunition. It only does so when Yayo's ammunition setting is on.
-- It also patches `WorkGiver_HunterHunt.HasHuntingWeapon`.
+- It also patches `WorkGiver_HunterHunt.HasHuntingWeapon`, to refuse a weapon that has no ammunition.
+- At startup, it adds the game's own `CompApparelReloadable` to ranged weapons, whose charges are the ammunition in the weapon. In the vanilla game, this comp is for apparel.
+- A weapon made during a game starts empty: a postfix on `CompApparelVerbOwner_Charged.PostPostMake` sets its charges to 0.
+- A postfix makes `CompApparelVerbOwner.Wearer` return the creature holding the weapon. `CompApparelReloadable.ReloadFrom` needs it to play its sound.
