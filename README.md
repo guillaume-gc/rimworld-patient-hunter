@@ -19,11 +19,11 @@ It is only useful with a mod that adds ammunition (Combat Extended, Yayo's Comba
 
 ## Development tools
 
-In development mode, the mod's settings window (Options > Mod options > Patient Hunter) has an "Open the test tools" button, to set up the manual tests in game. It only works in a game with a map; elsewhere it is greyed out. The test tools change the current game, so a warning asks for confirmation before their window opens. The window offers these buttons:
+In development mode, the mod's settings window (Options > Mod options > Patient Hunter) has an "Open the test tools" button, to set up the manual tests in game. It only works in a game with a map; elsewhere it is greyed out. The test tools change the current game, so a warning asks for confirmation before their window opens. The "Peaceful prey: elk instead of muffalos" checkbox, off by default, chooses the animal that the buttons spawn: a muffalo can turn manhunter when hurt, an elk never does. The window offers these buttons:
 
 - "Set up the hunting test and save it": sets up the hunters, spawns a healthy prey, a prey bleeding out, a prey with minor bleeding and a downed prey near the colonists, and saves the game as `PatientHunter-Test`.
 - "Set up the hunters": enables hunting for every colonist that can hunt, and gives a bolt-action rifle to those without a ranged weapon, who drop any other weapon they hold. Ammunition is left to the ammunition mod.
-- "Spawn a healthy prey", "Spawn a prey bleeding out", "Spawn a prey with minor bleeding", "Spawn a downed prey" and "Spawn a hostile prey bleeding out": spawn a muffalo designated for hunting at the next clicked cell. A prey bleeding out is expected to collapse within half the configured threshold; a prey with minor bleeding loses too little blood to ever collapse. A hostile prey is manhunter.
+- "Spawn a healthy prey", "Spawn a prey bleeding out", "Spawn a prey with minor bleeding", "Spawn a downed prey" and "Spawn a hostile prey bleeding out": spawn a prey designated for hunting at the next clicked cell. A prey bleeding out is expected to collapse within half the configured threshold; a prey with minor bleeding loses too little blood to ever collapse. A hostile prey is manhunter.
 
 Each spawned prey is described in the debug log, with its bleed rate and the time until it is expected to collapse.
 

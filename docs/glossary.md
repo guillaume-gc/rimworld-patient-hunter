@@ -34,6 +34,7 @@ Names that belong to the game, such as `Severity`, `lethalSeverity` or `setMax`,
 | minor bleeding | Bleeding too weak for blood loss to grow, so the creature never collapses from it. | bleeding slowly |
 | gone | Missing, despawned or dead: there is nothing left to hunt. | |
 | hostile | Treated by the game as an enemy of the hunter. | aggressive |
+| peaceful | Said of a prey that never turns manhunter when hurt. | |
 
 ## Hunting
 

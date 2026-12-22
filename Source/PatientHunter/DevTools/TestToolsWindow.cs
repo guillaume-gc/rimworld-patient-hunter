@@ -10,7 +10,10 @@ public class TestToolsWindow : Window
 {
     private const float ButtonHeight = 30f;
 
-    public override Vector2 InitialSize => new(500f, 420f);
+    // The state of the checkbox: whether the prey to spawn never turn manhunter when hurt.
+    private bool peacefulPrey;
+
+    public override Vector2 InitialSize => new(500f, 460f);
 
     // Null outside a game with a map.
     private static Map CurrentMap => Current.ProgramState == ProgramState.Playing ? Find.CurrentMap : null;
@@ -50,10 +53,11 @@ public class TestToolsWindow : Window
 
         Map map = CurrentMap;
         listing.Label("PatientHunter.TestTools.Description".Translate());
+        listing.CheckboxLabeled("PatientHunter.TestTools.PeacefulPrey".Translate(), ref peacefulPrey);
 
         if (Button(listing, "PatientHunter.TestTools.SetUpTest", map))
         {
-            HuntingTestTools.SetUpHuntingTest(map);
+            HuntingTestTools.SetUpHuntingTest(map, peacefulPrey);
         }
 
         if (Button(listing, "PatientHunter.TestTools.SetUpHunters", map))
@@ -84,7 +88,7 @@ public class TestToolsWindow : Window
     }
 
     // Lets the player click the cell where the prey spawns.
-    private static void SpawnButton(Listing_Standard listing, string labelKey, Map map, HuntingTestTools.PreyState state)
+    private void SpawnButton(Listing_Standard listing, string labelKey, Map map, HuntingTestTools.PreyState state)
     {
         if (!Button(listing, labelKey, map))
         {
@@ -92,10 +96,11 @@ public class TestToolsWindow : Window
         }
 
         Messages.Message("PatientHunter.TestTools.ChooseCell".Translate(), MessageTypeDefOf.SilentInput, historical: false);
+        bool peaceful = peacefulPrey;
         // The player can switch to another map before clicking: spawn on the map that was clicked.
         Find.Targeter.BeginTargeting(
             TargetingParameters.ForCell(),
-            target => HuntingTestTools.SpawnPrey(Find.CurrentMap, target.Cell, state),
+            target => HuntingTestTools.SpawnPrey(Find.CurrentMap, target.Cell, state, peaceful),
             requiresCastedSelected: false);
     }
 

@@ -10,7 +10,9 @@ namespace PatientHunter.DevTools;
 public static class HuntingTestTools
 {
     private const string TestSaveName = "PatientHunter-Test";
-    private const string PreyKind = "Muffalo";
+    // A muffalo can turn manhunter when hurt. An elk never does, and is about as large and as tough.
+    private const string DefaultPreyKind = "Muffalo";
+    private const string PeacefulPreyKind = "Elk";
     private const string HuntingWeapon = "Gun_BoltActionRifle";
 
     // Bleed rates, in blood loss gained per day.
@@ -30,7 +32,7 @@ public static class HuntingTestTools
     }
 
     // Sets up the hunters, spawns one prey of each state but the hostile one near the colonists, and saves the game.
-    public static void SetUpHuntingTest(Map map)
+    public static void SetUpHuntingTest(Map map, bool peaceful)
     {
         SetUpHunters(map);
 
@@ -43,7 +45,7 @@ public static class HuntingTestTools
                 cell = root;
             }
 
-            SpawnPrey(map, cell, state);
+            SpawnPrey(map, cell, state, peaceful);
         }
 
         // Saved the way the game's save dialog does it.
@@ -75,14 +77,15 @@ public static class HuntingTestTools
         }
     }
 
-    public static void SpawnPrey(Map map, IntVec3 cell, PreyState state)
+    // A peaceful prey never turns manhunter when hurt. A prey spawned hostile is manhunter all the same.
+    public static void SpawnPrey(Map map, IntVec3 cell, PreyState state, bool peaceful)
     {
         if (!cell.InBounds(map))
         {
             return;
         }
 
-        PawnKindDef kind = DefDatabase<PawnKindDef>.GetNamedSilentFail(PreyKind)
+        PawnKindDef kind = DefDatabase<PawnKindDef>.GetNamedSilentFail(peaceful ? PeacefulPreyKind : DefaultPreyKind)
                            ?? DefDatabase<PawnKindDef>.AllDefs.First(def => def.RaceProps.Animal);
         Pawn prey = PawnGenerator.GeneratePawn(kind);
         GenSpawn.Spawn(prey, cell, map);
