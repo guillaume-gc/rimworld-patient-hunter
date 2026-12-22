@@ -153,15 +153,9 @@ public static class HuntingTestTools
 
     private static void Report(Pawn prey, PreyState state)
     {
-        HediffSet hediffSet = prey.health.hediffSet;
-        int ticks = BloodLossCalculator.TicksUntilCollapse(
-            hediffSet.GetFirstHediffOfDef(HediffDefOf.BloodLoss)?.Severity ?? 0f,
-            hediffSet.BleedRateTotal,
-            HuntingRules.MinBloodLossToCollapse,
-            HuntingRules.LethalBloodLoss,
-            prey.RaceProps.alwaysAwake);
+        int ticks = HuntingRules.TicksUntilCollapse(prey);
         string collapse = ticks == int.MaxValue ? "never" : $"in {ticks / (float)GenDate.TicksPerHour:0.#} h";
-        Log.Message($"[Patient Hunter] Spawned {state} prey {prey.LabelShort}: bleed rate {hediffSet.BleedRateTotal:0.###}/day, " +
+        Log.Message($"[Patient Hunter] Spawned {state} prey {prey.LabelShort}: bleed rate {prey.health.hediffSet.BleedRateTotal:0.###}/day, " +
                     $"downed {prey.Downed}, dead {prey.Dead}, expected to collapse {collapse}.");
     }
 }

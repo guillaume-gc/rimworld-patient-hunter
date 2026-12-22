@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using PatientHunter.Logic;
 using RimWorld;
@@ -14,22 +15,40 @@ public static class HuntingRules
     internal static readonly float MinBloodLossToCollapse;
 
     // Blood loss at which any creature dies.
-    internal static readonly float LethalBloodLoss;
+    private static readonly float LethalBloodLoss;
 
     static HuntingRules()
     {
-        HediffDef bloodLossDef = HediffDefOf.BloodLoss;
-        LethalBloodLoss = bloodLossDef.lethalSeverity > 0f ? bloodLossDef.lethalSeverity : 1f;
-        MinBloodLossToCollapse = BloodLossCalculator.MinBloodLossToCollapse(
-            (bloodLossDef.stages ?? []).Select(stage =>
-                new BloodLossCalculator.Stage(stage.minSeverity, ConsciousnessCap(stage))),
-            LethalBloodLoss);
+        // The game uses a negative lethal severity for "never lethal". If a mod does that to blood loss, use the vanilla
+        // value, 1, so that the estimates still make sense.
+        float lethalSeverity = HediffDefOf.BloodLoss.lethalSeverity;
+        LethalBloodLoss = lethalSeverity > 0f ? lethalSeverity : 1f;
+
+        List<HediffStage> gameStages = HediffDefOf.BloodLoss.stages ?? [];
+        IEnumerable<BloodLossCalculator.Stage> stages = gameStages.Select(ToCalculatorStage);
+        MinBloodLossToCollapse = BloodLossCalculator.MinBloodLossToCollapse(stages, LethalBloodLoss);
     }
 
     // True when the prey is expected to collapse from blood loss within the configured threshold, so hunting it
     // further would only waste ammunition. See HuntDecision for the exceptions.
     public static bool ShouldLeaveToBleedOut(Pawn prey, Pawn hunter) =>
         HuntDecision.ShouldLeaveToBleedOut(new Situation(prey, hunter), PatientHunterMod.Settings.ThresholdTicks);
+
+    // Ticks until the prey is expected to collapse from blood loss, or int.MaxValue for never.
+    internal static int TicksUntilCollapse(Pawn prey)
+    {
+        HediffSet hediffSet = prey.health.hediffSet;
+        return BloodLossCalculator.TicksUntilCollapse(
+            hediffSet.GetFirstHediffOfDef(HediffDefOf.BloodLoss)?.Severity ?? 0f,
+            hediffSet.BleedRateTotal,
+            MinBloodLossToCollapse,
+            LethalBloodLoss,
+            prey.RaceProps.alwaysAwake);
+    }
+
+    // Converts a blood loss stage of the game into the calculator's own type, which uses no game type.
+    private static BloodLossCalculator.Stage ToCalculatorStage(HediffStage stage) =>
+        new(stage.minSeverity, ConsciousnessCap(stage));
 
     private static float ConsciousnessCap(HediffStage stage)
     {
@@ -53,19 +72,7 @@ public static class HuntingRules
 
         public bool HunterHasRangedWeapon => hunter.equipment?.Primary?.def.IsRangedWeapon == true;
 
-        public int TicksUntilPreyCollapses
-        {
-            get
-            {
-                HediffSet hediffSet = prey.health.hediffSet;
-                return BloodLossCalculator.TicksUntilCollapse(
-                    hediffSet.GetFirstHediffOfDef(HediffDefOf.BloodLoss)?.Severity ?? 0f,
-                    hediffSet.BleedRateTotal,
-                    MinBloodLossToCollapse,
-                    LethalBloodLoss,
-                    prey.RaceProps.alwaysAwake);
-            }
-        }
+        public int TicksUntilPreyCollapses => TicksUntilCollapse(prey);
 
         public bool PreyIsHostileToHunter => prey.HostileTo(hunter);
     }
