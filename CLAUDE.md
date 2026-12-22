@@ -27,6 +27,7 @@ These two always come first. When another convention conflicts with them, they w
 - Use the words defined in `docs/glossary.md`, in code, comments, docs and UI text: one word per concept, and one concept per word. When a new concept needs a word, add it there.
 - Split calculations that combine several concepts into explaining variables: one step per line, each result named after what it means, with its unit when it has one (`bloodLossLeft`, then `daysLeft`).
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): message`, one intention per commit, no body.
+- Versions follow [Semantic Versioning](https://semver.org/): major when an update breaks something for existing players, such as their saves or settings; minor for new features; patch for fixes only. While the version is 0.x, a breaking change only raises the minor version.
 - Never add a `Co-Authored-By` trailer or any other Claude attribution to commit messages or pull request descriptions.
 - Only commit when the user asks.
 
