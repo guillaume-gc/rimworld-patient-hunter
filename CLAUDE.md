@@ -11,6 +11,7 @@ Patient Hunter is a RimWorld mod that saves ammunition when hunting. Its expecte
 ## Conventions
 
 - Code, comments, docs and commits are in English.
+- Use the words defined in `docs/glossary.md`, in code, comments, docs and UI text: one word per concept, and one concept per word. When a new concept needs a word, add it there.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): message`, one intention per commit, no body.
 - Never add a `Co-Authored-By` trailer or any other Claude attribution to commit messages or pull request descriptions.
 - Only commit when the user asks.
