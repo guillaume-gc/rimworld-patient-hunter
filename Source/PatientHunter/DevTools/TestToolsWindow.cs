@@ -39,7 +39,7 @@ public class TestToolsWindow : Window
             listing.Label("PatientHunter.TestTools.NeedGame".Translate());
         }
 
-        if (Button(listing, "PatientHunter.TestTools.Open", map))
+        if (Button(listing, "PatientHunter.TestTools.Open", map, "PatientHunter.TestTools.Open.Tooltip"))
         {
             Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
                 "PatientHunter.TestTools.Warning".Translate(), Open, destructive: true));
@@ -105,10 +105,15 @@ public class TestToolsWindow : Window
     }
 
     // Greyed out, and never pressed, without a map.
-    private static bool Button(Listing_Standard listing, string labelKey, Map map)
+    private static bool Button(Listing_Standard listing, string labelKey, Map map, string tooltipKey = null)
     {
         Rect rect = listing.GetRect(ButtonHeight);
         listing.Gap(listing.verticalSpacing);
+        if (tooltipKey != null)
+        {
+            TooltipHandler.TipRegion(rect, tooltipKey.Translate());
+        }
+
         return Widgets.ButtonText(rect, labelKey.Translate(), active: map != null) && map != null;
     }
 }

@@ -12,6 +12,7 @@
   <!-- Test tools, shown in development mode only. -->
   <PatientHunter.TestTools>Outils de test (mode développement)</PatientHunter.TestTools>
   <PatientHunter.TestTools.Open>Ouvrir les outils de test</PatientHunter.TestTools.Open>
+  <PatientHunter.TestTools.Open.Tooltip>Ouvre une fenêtre qui prépare des situations pour tester le mod.\n\nCe bouton n'est affiché que si le mode développement est activé.</PatientHunter.TestTools.Open.Tooltip>
   <PatientHunter.TestTools.Warning>Les outils de test modifient la partie en cours : ils font apparaître des créatures, donnent des armes aux colons et changent leurs priorités de travail. Sauvegardez d'abord votre partie, ou utilisez une colonie de test.\n\nOuvrir les outils de test ?</PatientHunter.TestTools.Warning>
   <PatientHunter.TestTools.Description>Prépare les situations des tests manuels sur la carte actuelle. Les proies créées sont désignées pour la chasse ; chacune est décrite dans le journal de débogage.</PatientHunter.TestTools.Description>
   <PatientHunter.TestTools.PeacefulPrey>Proies pacifiques : des élans au lieu de muffalos</PatientHunter.TestTools.PeacefulPrey>

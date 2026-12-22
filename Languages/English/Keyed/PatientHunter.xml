@@ -12,6 +12,7 @@
   <!-- Test tools, shown in development mode only. -->
   <PatientHunter.TestTools>Test tools (development mode)</PatientHunter.TestTools>
   <PatientHunter.TestTools.Open>Open the test tools</PatientHunter.TestTools.Open>
+  <PatientHunter.TestTools.Open.Tooltip>Opens a window that sets up situations to test the mod.\n\nThis button is only shown when development mode is on.</PatientHunter.TestTools.Open.Tooltip>
   <PatientHunter.TestTools.Warning>The test tools change the current game: they spawn creatures, give weapons to colonists and change their work priorities. Save your game first, or use a test colony.\n\nOpen the test tools?</PatientHunter.TestTools.Warning>
   <PatientHunter.TestTools.Description>Set up the situations of the manual tests on the current map. Spawned prey are designated for hunting; each is described in the debug log.</PatientHunter.TestTools.Description>
   <PatientHunter.TestTools.PeacefulPrey>Peaceful prey: elk instead of muffalos</PatientHunter.TestTools.PeacefulPrey>

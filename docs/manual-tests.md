@@ -47,7 +47,7 @@ In Options > Mod options > Patient Hunter.
 
 - **"Stop hunting a prey expected to be downed by blood loss within … in-game hours"**: the threshold, from 0.25 to 12 hours in steps of 0.25, 6 by default. A higher value makes hunters leave a prey earlier and saves more ammunition; a lower value makes them shoot longer. It applies at once, including to hunts in progress. Used by test 11.
 - **"Also take into account when the prey is downed"**: on by default. Off, the threshold is compared with the time until the prey dies from blood loss, so hunters shoot longer. A prey is usually downed long before it dies: unless it bleeds very fast, it is downed, then finished off, before it can be left. It applies at once. Used by test 18.
-- **"Open the test tools"**: opens the window below, after a warning. It is only shown in development mode, and greyed out outside a game with a map. Used by test 16.
+- **"Open the test tools"**: opens the window below, after a warning. It is only shown in development mode, as its tooltip says, and greyed out outside a game with a map. Used by test 16.
 
 ### Test tools
 
