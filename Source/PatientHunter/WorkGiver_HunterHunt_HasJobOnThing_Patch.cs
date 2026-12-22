@@ -10,11 +10,16 @@ namespace PatientHunter;
 [HarmonyPatch(typeof(WorkGiver_HunterHunt), nameof(WorkGiver_HunterHunt.HasJobOnThing))]
 public static class WorkGiver_HunterHunt_HasJobOnThing_Patch
 {
+    // Harmony matches these parameters by name: they cannot be renamed.
     public static void Postfix(Pawn pawn, Thing t, ref bool __result)
     {
-        if (__result && HuntingRules.ShouldLeaveToBleedOut(t as Pawn, pawn))
+        Pawn hunter = pawn;
+        var prey = t as Pawn;
+        ref bool canHunt = ref __result;
+
+        if (canHunt && HuntingRules.ShouldLeaveToBleedOut(prey, hunter))
         {
-            __result = false;
+            canHunt = false;
             JobFailReason.Is("PatientHunter.BleedingOut".Translate());
         }
     }
