@@ -12,7 +12,7 @@ Run them before a release, and after an update of RimWorld, Combat Extended or Y
 - The threshold at its default, 6 hours, unless a test says otherwise.
 - Open the test tools from the mod's settings and use "Set up the hunters", then give the hunters ammunition with the ammunition mod. The home area must not cover the whole map.
 
-"Set up the hunting test and save it" prepares tests 1, 2, 3, 6 and 7 at once and saves the game as `PatientHunter-Test`, to run them again later. The other buttons spawn one prey each.
+"Set up the hunting test and save it" prepares tests 1, 2, 3, 6 and 7 at once and saves the game as `PatientHunter-Test`, to run them again later. The other buttons spawn one prey each. Turn on "Peaceful prey: elk instead of muffalos" for tests 1 and 10 to 13, so that the prey does not turn manhunter during the hunt. [Menu options](#menu-options) describes every option.
 
 The game's own debug actions named below are in the Pawns category. In a creature's Health tab, the time until death is the game's estimate, not the mod's: the mod counts until the creature collapses, at 60 % blood loss.
 
@@ -35,3 +35,27 @@ The game's own debug actions named below are in the Pawns category. In a creatur
 15. **No value of the game has changed.** Start the game and read the log. Expected: no warning from Patient Hunter about a value that RimWorld may have changed. If there is one, check that value in the game's code before going on.
 16. **The test tools warn before they open.** Give a colonist a melee weapon, then use "Open the test tools" in the mod's settings. Expected: a warning appears, and going back changes nothing. Once confirmed, the menus close and the window opens. It stays open, without pausing the game, while several prey are spawned. "Set up the hunters" makes the colonist drop the melee weapon and gives them a rifle.
 17. **The translations are shown.** Switch the game to French, then open the mod's settings and the test tools, and repeat test 2. Expected: every text of the mod is in French, accents included, and fits on its button.
+
+## Menu options
+
+What each option of the mod does, and the tests that use it.
+
+### Mod settings
+
+In Options > Mod options > Patient Hunter.
+
+- **"Stop hunting a prey expected to collapse from blood loss within … in-game hours"**: the threshold, from 0.25 to 12 hours in steps of 0.25, 6 by default. A higher value makes hunters leave a prey earlier and saves more ammunition; a lower value makes them shoot longer. It applies at once, including to hunts in progress. Used by test 11.
+- **"Open the test tools"**: opens the window below, after a warning. It is only shown in development mode, and greyed out outside a game with a map. Used by test 16.
+
+### Test tools
+
+These buttons change the current game. The spawn buttons wait for a click on the map, then spawn a prey designated for hunting on that cell, and describe it in the debug log.
+
+- **"Peaceful prey: elk instead of muffalos"**: a checkbox, off each time the window opens, that applies to every prey spawned afterwards. Off, the prey are muffalos, which can turn manhunter each time they are hurt: hunters then keep shooting them, as in test 8. On, they are elk, which never do. Used by tests 1 and 10 to 13.
+- **"Set up the hunting test and save it"**: does the same as "Set up the hunters", spawns a healthy prey, a prey bleeding out, a prey with minor bleeding and a downed prey, usually 15 to 30 cells from a colonist, then saves the game as `PatientHunter-Test`, replacing any earlier save of that name. Each use adds four more prey. Used by tests 1, 2, 3, 6 and 7.
+- **"Set up the hunters"**: gives hunting the highest priority for every colonist that can hunt, and a bolt-action rifle to those without a ranged weapon, who drop any other weapon they hold. It gives no ammunition. Used by the setup and test 16.
+- **"Spawn a healthy prey"**: a prey without injuries, to follow a hunt from the first shot. Used by tests 1 and 10 to 13.
+- **"Spawn a prey bleeding out"**: a prey expected to collapse within half the threshold, so hunters leave it from the start. The threshold is read when the prey spawns: change it before, not after. Used by tests 2 to 5, 9 and 17.
+- **"Spawn a prey with minor bleeding"**: a prey whose bleeding is too weak for its blood loss to grow. The debug log says it is expected to collapse "never". Used by test 6.
+- **"Spawn a downed prey"**: a prey already downed by injuries that do not bleed. Used by test 7.
+- **"Spawn a hostile prey bleeding out"**: the same as a prey bleeding out, but manhunter, whatever the checkbox says: it attacks the colonists. Used by test 8.
