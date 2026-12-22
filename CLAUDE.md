@@ -8,6 +8,18 @@ Patient Hunter is a RimWorld mod that saves ammunition when hunting. Its expecte
 - No game files, decompiled game code or other mods' assets are committed to this repository.
 - Before changing or adding a Harmony patch, read `docs/game-internals.md`. After an update of RimWorld, Combat Extended or Yayo's Combat 3, check the facts you rely on against the current code before using them, and update that file when something changed or when you learn something new.
 
+## Performance and reliability
+
+These two always come first. When another convention conflicts with them, they win, and a comment says why.
+
+- Know how often the code runs. Conditions added to a job are checked every tick for every hunter, and `HasJobOnThing` runs for many creatures each time a hunter looks for work: treat both as hot paths.
+- In a hot path, do not allocate memory: no LINQ, no boxing, no string building, no closure created on each call. Check the cheapest conditions first, and return as soon as the answer is known.
+- Compute once, at startup, what does not change during a game, such as values read from defs.
+- An error in a patch can break hunting for the whole colony. Handle what the game or another mod can leave missing (a despawned prey, a hunter without equipment, a def without stages), and fall back to the vanilla behaviour.
+- Do not hide errors with an empty or catch-all `catch`: handle the case that causes them, so that real problems still reach the log.
+- Prefer a Harmony postfix to a prefix that skips the original method or to a transpiler, to stay compatible with other mods and with game updates.
+- Cover each rule and edge case of `Logic/` with a unit test, and check changes to patches in game with `docs/manual-tests.md`.
+
 ## Conventions
 
 - Code, comments, docs and commits are in English.
