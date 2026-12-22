@@ -44,6 +44,8 @@ ln -s "$PWD" "$HOME/Library/Application Support/Steam/steamapps/common/RimWorld/
 
 Enable Harmony, Patient Hunter, and Combat Extended or Yayo's Combat 3 in the mod list. With Yayo's Combat 3, turn its ammunition setting on. Test with each of the two, since they hunt with different job drivers.
 
+The tests to run in game, before a release and after an update of the game or of these mods, are listed in [docs/manual-tests.md](docs/manual-tests.md).
+
 ## Reading the game's code
 
 The game's code is needed to know what a patch changes. Decompile only the types you need, outside the repository, and never commit the result.
