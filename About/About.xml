@@ -4,7 +4,7 @@
   <author>Guillaume GC</author>
   <packageId>gc.patienthunter</packageId>
   <!-- The only source of the mod's version: the build stamps it on the assembly, and a release must be tagged v<modVersion>. -->
-  <modVersion>0.2.2</modVersion>
+  <modVersion>0.3.0</modVersion>
   <url>https://github.com/guillaume-gc/rimworld-patient-hunter</url>
   <supportedVersions>
     <li>1.7</li>
@@ -20,7 +20,7 @@
   <loadAfter>
     <li>brrainz.harmony</li>
   </loadAfter>
-  <description>Saves ammunition when hunting: the hunter wounds the prey until it is expected to collapse from blood loss, then stops hunting it and moves on, as if the prey were already dead. Once the prey collapses, a hunter comes back to finish it.
+  <description>Saves ammunition when hunting: the hunter wounds the prey until blood loss is expected to down it, then stops hunting it and moves on, as if the prey were already dead. Once the prey is downed, a hunter comes back to finish it.
 
 Only useful with a mod that adds ammunition, such as Combat Extended or Yayo's Combat 3.</description>
 </ModMetaData>
