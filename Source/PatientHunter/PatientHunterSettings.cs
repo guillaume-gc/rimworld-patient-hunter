@@ -10,7 +10,7 @@ public class PatientHunterSettings : ModSettings
     public const int MinThresholdTicks = GenDate.TicksPerHour / 4;
     public const int MaxThresholdTicks = 12 * GenDate.TicksPerHour;
 
-    // Stop hunting a prey once it is expected to bleed out in fewer ticks than this.
+    // Stop hunting a prey once it is expected to collapse from blood loss in fewer ticks than this.
     public int ThresholdTicks = DefaultThresholdTicks;
 
     public override void ExposeData()

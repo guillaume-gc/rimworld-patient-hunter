@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <PatientHunter.SettingsCategory>Patient Hunter</PatientHunter.SettingsCategory>
-  <PatientHunter.Threshold>Stop hunting a prey expected to bleed out within {0} hours</PatientHunter.Threshold>
+  <PatientHunter.Threshold>Stop hunting a prey expected to collapse from blood loss within {0} h</PatientHunter.Threshold>
   <PatientHunter.BleedingOut>bleeding out</PatientHunter.BleedingOut>
 </LanguageData>

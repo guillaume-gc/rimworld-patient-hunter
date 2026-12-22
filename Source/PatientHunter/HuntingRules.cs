@@ -1,23 +1,71 @@
+using System.Linq;
+using PatientHunter.Logic;
 using RimWorld;
 using Verse;
 
 namespace PatientHunter;
 
+// Connects the hunting decision in PatientHunter.Logic to the game's pawns. Static data is read from the defs,
+// which are loaded before this class is initialized.
+[StaticConstructorOnStartup]
 public static class HuntingRules
 {
-    // True when the prey is expected to bleed out within the configured threshold, so hunting it further would
-    // only waste ammunition. A downed prey is still hunted, as in the base game. A prey that attacks the hunter
-    // (an animal that turned on it after being wounded, or a predator) keeps being shot, so the hunter can defend
-    // itself.
-    public static bool ShouldLeaveToBleedOut(Pawn prey, Pawn hunter)
+    // Blood loss severity at which a creature that can lose consciousness collapses.
+    private static readonly float CollapseSeverity;
+
+    // Blood loss severity at which any creature dies.
+    private static readonly float LethalSeverity;
+
+    static HuntingRules()
     {
-        if (prey == null || !prey.Spawned || prey.Dead || prey.Downed)
+        HediffDef bloodLoss = HediffDefOf.BloodLoss;
+        LethalSeverity = bloodLoss.lethalSeverity > 0f ? bloodLoss.lethalSeverity : 1f;
+        CollapseSeverity = BloodLoss.CollapseSeverity(
+            (bloodLoss.stages ?? []).Select(stage => new BloodLoss.Stage(stage.minSeverity, ConsciousnessMax(stage))),
+            LethalSeverity);
+    }
+
+    // True when the prey is expected to collapse from blood loss within the configured threshold, so hunting it
+    // further would only waste ammunition. See HuntDecision for the exceptions.
+    public static bool ShouldLeaveToBleedOut(Pawn prey, Pawn hunter) =>
+        HuntDecision.ShouldLeaveToBleedOut(new Situation(prey, hunter), PatientHunterMod.Settings.ThresholdTicks);
+
+    private static float ConsciousnessMax(HediffStage stage)
+    {
+        float max = float.PositiveInfinity;
+        foreach (PawnCapacityModifier capMod in stage.capMods ?? [])
         {
-            return false;
+            if (capMod.capacity == PawnCapacityDefOf.Consciousness && capMod.setMax < max)
+            {
+                max = capMod.setMax;
+            }
         }
 
-        // Hostility is checked last: it is the most expensive test, and only matters for a prey that is bleeding out.
-        return HealthUtility.TicksUntilDeathDueToBloodLoss(prey) < PatientHunterMod.Settings.ThresholdTicks
-               && !prey.HostileTo(hunter);
+        return max;
+    }
+
+    private readonly struct Situation(Pawn prey, Pawn hunter) : IHuntSituation
+    {
+        public bool PreyIsGone => prey == null || !prey.Spawned || prey.Dead;
+
+        public bool PreyIsDowned => prey.Downed;
+
+        public bool HunterHasRangedWeapon => hunter.equipment?.Primary?.def.IsRangedWeapon == true;
+
+        public int TicksUntilPreyCollapses
+        {
+            get
+            {
+                HediffSet hediffSet = prey.health.hediffSet;
+                return BloodLoss.TicksUntilCollapse(
+                    hediffSet.GetFirstHediffOfDef(HediffDefOf.BloodLoss)?.Severity ?? 0f,
+                    hediffSet.BleedRateTotal,
+                    CollapseSeverity,
+                    LethalSeverity,
+                    prey.RaceProps.alwaysAwake);
+            }
+        }
+
+        public bool PreyIsHostileToHunter => prey.HostileTo(hunter);
     }
 }
