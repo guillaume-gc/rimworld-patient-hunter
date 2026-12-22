@@ -4,6 +4,15 @@ RimWorld mod that saves ammunition when hunting. The hunter wounds the prey unti
 
 It is only useful with a mod that adds ammunition (Combat Extended, Yayo's Combat 3), because ammunition is unlimited in the vanilla game. It targets RimWorld 1.7.
 
+## Installation
+
+1. Install [Harmony](https://github.com/pardeike/HarmonyRimWorld).
+2. Download the zip from the [releases](https://github.com/guillaume-gc/rimworld-patient-hunter/releases), and unzip it.
+3. Copy the `PatientHunter` folder, the one that directly contains `About`, into the game's `Mods` folder. To update the mod, delete the old folder first.
+4. Enable Harmony, then Patient Hunter, in the mod list.
+
+If the game was running, restart it.
+
 ## Behaviour
 
 - During a hunt, estimate how long the prey has before blood loss makes it collapse: from its current blood loss and bleed rate, until the blood loss at which the game makes a creature lose consciousness. A prey whose race never loses consciousness is estimated until it dies from blood loss instead. A prey with minor bleeding, too weak for its blood loss to grow, is never expected to collapse.
