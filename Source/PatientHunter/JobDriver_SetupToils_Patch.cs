@@ -12,12 +12,15 @@ public static class JobDriver_SetupToils_Patch
 {
     public static void Postfix(JobDriver __instance)
     {
-        if (__instance.job?.def != JobDefOf.Hunt)
+        if (__instance.job?.def == JobDefOf.Hunt)
         {
-            return;
+            AddLeaveCondition(__instance);
         }
+    }
 
-        JobDriver driver = __instance;
+    // In its own method, so that the closure is only allocated for hunt jobs, not for every job in the game.
+    private static void AddLeaveCondition(JobDriver driver)
+    {
         driver.AddEndCondition(() =>
         {
             // Target A stays the prey's pawn until the hunter picks up the corpse. A dead prey is never left, so the
