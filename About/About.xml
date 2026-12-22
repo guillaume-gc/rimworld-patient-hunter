@@ -20,7 +20,7 @@
   <loadAfter>
     <li>brrainz.harmony</li>
   </loadAfter>
-  <description>Saves ammunition when hunting: the hunter wounds the prey until its blood loss is expected to bring it down, then stops hunting it and moves on, as if the prey were already dead. Once the prey collapses, a hunter comes back to finish it.
+  <description>Saves ammunition when hunting: the hunter wounds the prey until it is expected to collapse from blood loss, then stops hunting it and moves on, as if the prey were already dead. Once the prey collapses, a hunter comes back to finish it.
 
 Only useful with a mod that adds ammunition, such as Combat Extended or Yayo's Combat 3.</description>
 </ModMetaData>

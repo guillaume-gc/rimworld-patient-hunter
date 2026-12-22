@@ -1,6 +1,6 @@
 # RimWorld Patient Hunter
 
-RimWorld mod that saves ammunition when hunting. The hunter wounds the prey until its blood loss is expected to bring it down, then stops hunting it and moves on, as if the prey were already dead. Once the prey collapses, a hunter comes back to finish it, as in the vanilla game.
+RimWorld mod that saves ammunition when hunting. The hunter wounds the prey until it is expected to collapse from blood loss, then stops hunting it and moves on, as if the prey were already dead. Once the prey collapses, a hunter comes back to finish it, as in the vanilla game.
 
 It is only useful with a mod that adds ammunition (Combat Extended, Yayo's Combat 3), because ammunition is unlimited in the vanilla game. It targets RimWorld 1.7.
 
