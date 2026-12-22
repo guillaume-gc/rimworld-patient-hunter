@@ -1,6 +1,6 @@
 # Manual tests in game
 
-The unit tests cover the hunting logic on its own. These tests check what they cannot: that the patches reach the game, and that the game, Combat Extended and Yayo's Combat 3 behave as `docs/game-internals.md` says. Each test follows an item of the "Behaviour" section of the README.
+The unit tests cover the hunting logic on its own. These tests check what they cannot: that the patches reach the game, and that the game, Combat Extended and Yayo's Combat 3 behave as `docs/game-internals.md` says. Most tests follow an item of the "Behaviour" section of the README; the last ones check the test tools and the translations.
 
 Run them before a release, and after an update of RimWorld, Combat Extended or Yayo's Combat 3.
 
@@ -20,7 +20,7 @@ The game's own debug actions named below are in the Pawns category. In a creatur
 
 1. **A prey that is bleeding out is left.** Spawn a healthy prey and let a hunter shoot it. Expected: once it would collapse within the threshold, the hunter stops and moves on to another prey or to other work. The prey keeps its hunting designation.
 2. **Nobody hunts it.** Spawn a prey bleeding out, select a hunter and right-click the prey. Expected: prioritizing its hunt is unavailable, with the reason "bleeding out", and no hunter takes it on its own.
-3. **The downed prey is finished off.** Wait for the prey of test 2 to collapse. Expected: a hunter kills it as in the vanilla game and carries the corpse to storage.
+3. **The downed prey is finished off.** Wait for the prey of test 2 to collapse. Expected: it collapses at about the time given in the debug log when it was spawned, or earlier because of pain or other injuries, but not clearly later. Then a hunter kills it as in the vanilla game and carries the corpse to storage.
 4. **A prey that dies while left is collected.** Spawn a prey bleeding out outside the home area and use "10 damage until dead" on it. Expected: the corpse is not forbidden, and it is brought back.
 5. **A prey whose bleeding slows down is hunted again.** Spawn a prey bleeding out and use "Heal random injury (10)" on it until it would collapse after the threshold. Expected: a hunter takes it.
 6. **A prey with minor bleeding is hunted.** Spawn a prey with minor bleeding. Expected: hunters hunt it as in the vanilla game.
@@ -32,3 +32,6 @@ The game's own debug actions named below are in the Pawns category. In a creatur
 12. **Loading a save during a hunt.** Save while a hunter shoots a healthy prey, and load that save. Expected: the hunter still stops as in test 1.
 13. **Out of ammunition.** Let a hunter run out of ammunition during a hunt. Expected: the hunt ends as it does without Patient Hunter.
 14. **Creatures that never lose consciousness** (Anomaly or Odyssey, if one of their creatures that never sleeps can be hunted). Hunt it until it bleeds. Expected: it is left only once it is expected to die from blood loss within the threshold.
+15. **No value of the game has changed.** Start the game and read the log. Expected: no warning from Patient Hunter about a value that RimWorld may have changed. If there is one, check that value in the game's code before going on.
+16. **The test tools warn before they open.** Give a colonist a melee weapon, then use "Open the test tools" in the mod's settings. Expected: a warning appears, and going back changes nothing. Once confirmed, the menus close and the window opens. It stays open, without pausing the game, while several prey are spawned. "Set up the hunters" makes the colonist drop the melee weapon and gives them a rifle.
+17. **The translations are shown.** Switch the game to French, then open the mod's settings and the test tools, and repeat test 2. Expected: every text of the mod is in French, accents included, and fits on its button.
