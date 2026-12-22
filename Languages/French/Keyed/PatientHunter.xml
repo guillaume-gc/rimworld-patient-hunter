@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <PatientHunter.SettingsCategory>Patient Hunter</PatientHunter.SettingsCategory>
-  <PatientHunter.Threshold>Ne plus chasser une proie qui devrait s'effondrer à cause de sa perte de sang en moins de {0} heures de jeu</PatientHunter.Threshold>
-  <PatientHunter.BleedingOut>se vide de son sang</PatientHunter.BleedingOut>
+  <PatientHunter.Threshold>Ne plus chasser une proie qui devrait être à terre à cause de sa perte de sang en moins de {0} heures de jeu</PatientHunter.Threshold>
+  <PatientHunter.ThresholdUntilDeath>Ne plus chasser une proie qui devrait mourir de sa perte de sang en moins de {0} heures de jeu</PatientHunter.ThresholdUntilDeath>
+  <PatientHunter.CountDowned>Prendre aussi en compte la mise à terre de la proie</PatientHunter.CountDowned>
+  <PatientHunter.CountDowned.Tooltip>Coché : les chasseurs s'arrêtent quand la perte de sang devrait mettre la proie à terre dans le délai ci-dessus. Ils reviennent l'achever une fois à terre.\n\nDécoché : seule la mort de la proie compte. Les chasseurs tirent plus longtemps et utilisent plus de munitions, car une proie est à terre bien avant de mourir.</PatientHunter.CountDowned.Tooltip>
+  <!-- {0} is a duration written by the game, such as "3 hours". -->
+  <PatientHunter.BleedingOut>sera à terre dans environ {0}</PatientHunter.BleedingOut>
+  <PatientHunter.BleedingOutUntilDeath>mourra dans environ {0}</PatientHunter.BleedingOutUntilDeath>
 
   <!-- Test tools, shown in development mode only. -->
   <PatientHunter.TestTools>Outils de test (mode développement)</PatientHunter.TestTools>

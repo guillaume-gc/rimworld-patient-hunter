@@ -162,14 +162,14 @@ public static class HuntingTestTools
         Report(prey, state);
     }
 
-    // Bleeds fast, with enough blood loss to collapse within half the configured threshold.
+    // Bleeds fast, with enough blood loss to be downed within half the configured threshold.
     private static void MakeBleedOut(Pawn prey)
     {
         float bleedRate = Bleed(prey, FastBleedRate);
-        float ticksUntilCollapse = PatientHunterMod.Settings.ThresholdTicks / 2f;
-        float daysUntilCollapse = ticksUntilCollapse / BloodLossCalculator.TicksPerDay;
-        float bloodLossLeft = bleedRate * daysUntilCollapse;
-        float currentBloodLoss = HuntingRules.MinBloodLossToCollapse - bloodLossLeft;
+        float ticksUntilDowned = PatientHunterMod.Settings.ThresholdTicks / 2f;
+        float daysUntilDowned = ticksUntilDowned / BloodLossCalculator.TicksPerDay;
+        float bloodLossLeft = bleedRate * daysUntilDowned;
+        float currentBloodLoss = HuntingRules.MinBloodLossToDown - bloodLossLeft;
         if (currentBloodLoss > 0f)
         {
             Hediff hediff = HediffMaker.MakeHediff(HediffDefOf.BloodLoss, prey);
@@ -201,10 +201,15 @@ public static class HuntingTestTools
 
     private static void Report(Pawn prey, PreyState state)
     {
-        int ticksUntilCollapse = HuntingRules.TicksUntilCollapse(prey);
-        float hoursUntilCollapse = ticksUntilCollapse / (float)GenDate.TicksPerHour;
-        string collapse = ticksUntilCollapse == int.MaxValue ? "never" : $"in {hoursUntilCollapse:0.#} h";
+        string downed = Delay(HuntingRules.TicksUntilDowned(prey));
+        string death = Delay(HuntingRules.TicksUntilDeath(prey));
         Log.Message($"[Patient Hunter] Spawned {state} prey {prey.LabelShort}: bleed rate {prey.health.hediffSet.BleedRateTotal:0.###}/day, " +
-                    $"downed {prey.Downed}, dead {prey.Dead}, expected to collapse {collapse}.");
+                    $"downed {prey.Downed}, dead {prey.Dead}, expected to be downed {downed}, to die {death}.");
+    }
+
+    private static string Delay(int ticks)
+    {
+        float hours = ticks / (float)GenDate.TicksPerHour;
+        return ticks == int.MaxValue ? "never" : $"in {hours:0.#} h";
     }
 }

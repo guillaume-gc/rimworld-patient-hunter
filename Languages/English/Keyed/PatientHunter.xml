@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <PatientHunter.SettingsCategory>Patient Hunter</PatientHunter.SettingsCategory>
-  <PatientHunter.Threshold>Stop hunting a prey expected to collapse from blood loss within {0} in-game hours</PatientHunter.Threshold>
-  <PatientHunter.BleedingOut>bleeding out</PatientHunter.BleedingOut>
+  <PatientHunter.Threshold>Stop hunting a prey expected to be downed by blood loss within {0} in-game hours</PatientHunter.Threshold>
+  <PatientHunter.ThresholdUntilDeath>Stop hunting a prey expected to die from blood loss within {0} in-game hours</PatientHunter.ThresholdUntilDeath>
+  <PatientHunter.CountDowned>Also take into account when the prey is downed</PatientHunter.CountDowned>
+  <PatientHunter.CountDowned.Tooltip>On: hunters stop once blood loss is expected to down the prey within the time above. They come back to finish it off when it is downed.\n\nOff: only the death of the prey counts. Hunters shoot longer and use more ammunition, because a prey is downed long before it dies.</PatientHunter.CountDowned.Tooltip>
+  <!-- {0} is a duration written by the game, such as "3 hours". -->
+  <PatientHunter.BleedingOut>will be downed in about {0}</PatientHunter.BleedingOut>
+  <PatientHunter.BleedingOutUntilDeath>will die in about {0}</PatientHunter.BleedingOutUntilDeath>
 
   <!-- Test tools, shown in development mode only. -->
   <PatientHunter.TestTools>Test tools (development mode)</PatientHunter.TestTools>

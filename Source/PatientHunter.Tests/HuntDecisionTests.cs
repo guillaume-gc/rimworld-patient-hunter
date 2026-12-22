@@ -8,14 +8,14 @@ public class HuntDecisionTests
 {
     private const int ThresholdTicks = 6 * BloodLossCalculator.TicksPerHour;
 
-    // A ranged hunter facing a prey that is not hostile and collapses well within the threshold: by default, it is
-    // left.
+    // A ranged hunter facing a prey that is not hostile, whose time left is well under the threshold: by
+    // default, it is left.
     private sealed class FakeSituation : IHuntSituation
     {
         public bool PreyIsGone { get; init; }
         public bool PreyIsDowned { get; init; }
         public bool HunterHasRangedWeapon { get; init; } = true;
-        public int TicksUntilPreyCollapses { get; init; } = ThresholdTicks / 2;
+        public int TicksLeft { get; init; } = ThresholdTicks / 2;
 
         public bool Hostile { get; init; }
         public int HostilityReads { get; private set; }
@@ -36,12 +36,12 @@ public class HuntDecisionTests
         public bool PreyIsGone => true;
         public bool PreyIsDowned => throw new InvalidOperationException();
         public bool HunterHasRangedWeapon => true;
-        public int TicksUntilPreyCollapses => throw new InvalidOperationException();
+        public int TicksLeft => throw new InvalidOperationException();
         public bool PreyIsHostileToHunter => throw new InvalidOperationException();
     }
 
     [Fact]
-    public void PreyCollapsingWithinThreshold_IsLeft()
+    public void PreyWithTimeLeftUnderThreshold_IsLeft()
     {
         Assert.True(HuntDecision.ShouldLeaveToBleedOut(new FakeSituation(), ThresholdTicks));
     }
@@ -50,16 +50,16 @@ public class HuntDecisionTests
     [InlineData(ThresholdTicks)]
     [InlineData(ThresholdTicks + 1)]
     [InlineData(int.MaxValue)]
-    public void PreyNotCollapsingWithinThreshold_IsHunted(int ticksUntilCollapse)
+    public void PreyWithTimeLeftOverThreshold_IsHunted(int ticksLeft)
     {
-        var situation = new FakeSituation { TicksUntilPreyCollapses = ticksUntilCollapse };
+        var situation = new FakeSituation { TicksLeft = ticksLeft };
         Assert.False(HuntDecision.ShouldLeaveToBleedOut(situation, ThresholdTicks));
     }
 
     [Fact]
     public void PreyJustUnderThreshold_IsLeft()
     {
-        var situation = new FakeSituation { TicksUntilPreyCollapses = ThresholdTicks - 1 };
+        var situation = new FakeSituation { TicksLeft = ThresholdTicks - 1 };
         Assert.True(HuntDecision.ShouldLeaveToBleedOut(situation, ThresholdTicks));
     }
 
@@ -95,9 +95,9 @@ public class HuntDecisionTests
     }
 
     [Fact]
-    public void PreyNotCollapsingWithinThreshold_HostilityIsNotChecked()
+    public void PreyWithTimeLeftOverThreshold_HostilityIsNotChecked()
     {
-        var situation = new FakeSituation { TicksUntilPreyCollapses = int.MaxValue, Hostile = true };
+        var situation = new FakeSituation { TicksLeft = int.MaxValue, Hostile = true };
         HuntDecision.ShouldLeaveToBleedOut(situation, ThresholdTicks);
         Assert.Equal(0, situation.HostilityReads);
     }

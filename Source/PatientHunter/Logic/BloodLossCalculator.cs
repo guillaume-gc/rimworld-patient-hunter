@@ -20,12 +20,12 @@ public static class BloodLossCalculator
     // infinity when it puts none).
     public readonly record struct Stage(float MinBloodLoss, float ConsciousnessCap);
 
-    // Minimum blood loss that makes a creature collapse on its own, or the lethal blood loss when no stage does.
-    public static float MinBloodLossToCollapse(IEnumerable<Stage> stages, float lethalBloodLoss)
+    // Minimum blood loss that downs a creature on its own, or the lethal blood loss when no stage does.
+    public static float MinBloodLossToDown(IEnumerable<Stage> stages, float lethalBloodLoss)
     {
         float minBloodLoss = lethalBloodLoss;
 
-        // Look for the stage that makes the creature collapse at the lowest blood loss, and keep the blood loss it
+        // Look for the stage that downs the creature at the lowest blood loss, and keep the blood loss it
         // starts at.
         foreach (Stage stage in stages)
         {
@@ -53,15 +53,15 @@ public static class BloodLossCalculator
         return int.CreateSaturating(daysLeft * TicksPerDay);
     }
 
-    // Ticks until blood loss makes the creature collapse, or kills it when it never loses consciousness.
-    public static int TicksUntilCollapse(
+    // Ticks until blood loss downs the creature, or kills it when counting until death.
+    public static int TicksLeft(
         float currentBloodLoss,
         float bleedRate,
-        float minBloodLossToCollapse,
+        float minBloodLossToDown,
         float lethalBloodLoss,
-        bool neverLosesConsciousness)
+        bool untilDeath)
     {
-        float targetBloodLoss = neverLosesConsciousness ? lethalBloodLoss : minBloodLossToCollapse;
+        float targetBloodLoss = untilDeath ? lethalBloodLoss : minBloodLossToDown;
         return TicksUntilBloodLoss(currentBloodLoss, bleedRate, targetBloodLoss);
     }
 }

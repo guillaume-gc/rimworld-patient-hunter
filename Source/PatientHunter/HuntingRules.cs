@@ -11,8 +11,8 @@ namespace PatientHunter;
 [StaticConstructorOnStartup]
 public static class HuntingRules
 {
-    // Minimum blood loss that makes a creature that can lose consciousness collapse on its own.
-    internal static readonly float MinBloodLossToCollapse;
+    // Minimum blood loss that downs, on its own, a creature that can lose consciousness.
+    internal static readonly float MinBloodLossToDown;
 
     // Blood loss at which any creature dies.
     private static readonly float LethalBloodLoss;
@@ -26,24 +26,44 @@ public static class HuntingRules
 
         List<HediffStage> gameStages = HediffDefOf.BloodLoss.stages ?? [];
         IEnumerable<BloodLossCalculator.Stage> stages = gameStages.Select(ToCalculatorStage);
-        MinBloodLossToCollapse = BloodLossCalculator.MinBloodLossToCollapse(stages, LethalBloodLoss);
+        MinBloodLossToDown = BloodLossCalculator.MinBloodLossToDown(stages, LethalBloodLoss);
     }
 
-    // True when the prey is expected to collapse from blood loss within the configured threshold, so hunting it
-    // further would only waste ammunition. See HuntDecision for the exceptions.
+    // True when the prey's time left is under the configured threshold, so hunting it further would only waste
+    // ammunition. See HuntDecision for the exceptions.
     public static bool ShouldLeaveToBleedOut(Pawn prey, Pawn hunter) =>
         HuntDecision.ShouldLeaveToBleedOut(new Situation(prey, hunter), PatientHunterMod.Settings.ThresholdTicks);
 
-    // Ticks until the prey is expected to collapse from blood loss, or int.MaxValue for never.
-    internal static int TicksUntilCollapse(Pawn prey)
+    // Tells the player why a prey is left: its time left. The game's Health tab only shows the time until death, which
+    // is much longer than the time until it is downed.
+    internal static string BleedingOutReason(Pawn prey)
+    {
+        string timeLeft = TicksLeft(prey).ToStringTicksToPeriod(allowSeconds: false);
+        string key = CountsUntilDeath(prey) ? "PatientHunter.BleedingOutUntilDeath" : "PatientHunter.BleedingOut";
+        return key.Translate(timeLeft);
+    }
+
+    // These return the ticks until blood loss downs or kills the prey, or int.MaxValue for never. A prey that
+    // never loses consciousness is not downed by blood loss: it is always estimated until it dies.
+    internal static int TicksUntilDowned(Pawn prey) => TicksLeft(prey, untilDeath: prey.RaceProps.alwaysAwake);
+
+    internal static int TicksUntilDeath(Pawn prey) => TicksLeft(prey, untilDeath: true);
+
+    // The time compared with the threshold.
+    private static int TicksLeft(Pawn prey) => TicksLeft(prey, CountsUntilDeath(prey));
+
+    private static bool CountsUntilDeath(Pawn prey) =>
+        !PatientHunterMod.Settings.CountDowned || prey.RaceProps.alwaysAwake;
+
+    private static int TicksLeft(Pawn prey, bool untilDeath)
     {
         HediffSet hediffSet = prey.health.hediffSet;
-        return BloodLossCalculator.TicksUntilCollapse(
+        return BloodLossCalculator.TicksLeft(
             hediffSet.GetFirstHediffOfDef(HediffDefOf.BloodLoss)?.Severity ?? 0f,
             hediffSet.BleedRateTotal,
-            MinBloodLossToCollapse,
+            MinBloodLossToDown,
             LethalBloodLoss,
-            prey.RaceProps.alwaysAwake);
+            untilDeath);
     }
 
     // Converts a blood loss stage of the game into the calculator's own type, which uses no game type.
@@ -72,7 +92,7 @@ public static class HuntingRules
 
         public bool HunterHasRangedWeapon => hunter.equipment?.Primary?.def.IsRangedWeapon == true;
 
-        public int TicksUntilPreyCollapses => TicksUntilCollapse(prey);
+        public int TicksLeft => HuntingRules.TicksLeft(prey);
 
         public bool PreyIsHostileToHunter => prey.HostileTo(hunter);
     }

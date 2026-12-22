@@ -14,7 +14,7 @@ Names that belong to the game, such as `Severity`, `lethalSeverity` or `setMax`,
 | current blood loss | The blood loss of a creature now. | |
 | target blood loss | The blood loss whose time of arrival is being estimated. | |
 | lethal blood loss | The blood loss at which a creature dies. | lethal severity |
-| minimum blood loss to collapse | The lowest blood loss that makes a creature collapse on its own. | collapse severity |
+| minimum blood loss to down | The lowest blood loss that downs a creature on its own. | down severity |
 | bleed rate | How fast blood loss grows, in blood loss gained per in-game day. | |
 | stage | A range of blood loss with its own effects, such as a consciousness cap. It is known by the blood loss it starts at. | |
 | consciousness cap | The highest consciousness that a stage allows. | consciousness max |
@@ -27,11 +27,11 @@ Names that belong to the game, such as `Severity`, `lethalSeverity` or `setMax`,
 |---|---|---|
 | creature | Any living thing in the game, hunted or not. | |
 | prey | The creature being hunted, or designated for hunting. | target |
-| collapse | The event: the creature becomes downed. | go down, pass out |
-| downed | The state after a collapse: alive, but unable to stand. | collapsed, for the state |
-| lose consciousness | Fall below the consciousness needed to stay awake. It is one of the causes of a collapse. | |
-| bleeding out | Expected to collapse from blood loss within the threshold. | dying |
-| minor bleeding | Bleeding too weak for blood loss to grow, so the creature never collapses from it. | bleeding slowly |
+| downed | Alive, but unable to stand. This is the game's word. A creature "is downed" when it enters this state, and something "downs" it. | collapse, go down, pass out |
+| lose consciousness | Fall below the consciousness needed to stay awake. It is one of the ways to be downed. | |
+| time left | The time until blood loss is expected to down a prey, or to kill it if the setting only counts death, or if its race never loses consciousness. | |
+| bleeding out | Said of a prey whose time left is under the threshold. | dying |
+| minor bleeding | Bleeding too weak for blood loss to grow, so the creature is never downed by it. | bleeding slowly |
 | gone | Missing, despawned or dead: there is nothing left to hunt. | |
 | hostile | Treated by the game as an enemy of the hunter. | aggressive |
 | peaceful | Said of a prey that never turns manhunter when hurt. | |
@@ -41,7 +41,7 @@ Names that belong to the game, such as `Severity`, `lethalSeverity` or `setMax`,
 | Word | Meaning | Do not use |
 |---|---|---|
 | hunter | The colonist who hunts. | |
-| threshold | The setting: a prey expected to collapse in less time than this is left. | limit, for this setting |
+| threshold | The setting: a prey whose time left is under it is left. | limit, for this setting |
 | leave (to bleed out) | Stop hunting a prey that is bleeding out, or not start. | abandon, skip |
 | hunting designation | The player's order to hunt a creature. | hunting mark |
 
@@ -50,5 +50,5 @@ Names that belong to the game, such as `Severity`, `lethalSeverity` or `setMax`,
 | Word | Meaning | Do not use |
 |---|---|---|
 | tick | The game's unit of time. Names of values in ticks contain `Ticks`. | |
-| never | Said of an event that is not expected to happen, such as the collapse of a prey with minor bleeding. | |
+| never | Said of an event that is not expected to happen, such as blood loss downing a prey with minor bleeding. | |
 | vanilla | RimWorld without mods: "the vanilla game", or "vanilla" before a noun, as in "the vanilla hunt driver". | base game |

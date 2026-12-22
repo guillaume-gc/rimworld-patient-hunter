@@ -12,7 +12,8 @@ public interface IHuntSituation
     // Only a ranged weapon uses ammunition.
     bool HunterHasRangedWeapon { get; }
 
-    int TicksUntilPreyCollapses { get; }
+    // Until the prey is downed or dies, depending on the settings and on its race.
+    int TicksLeft { get; }
 
     // The most expensive member: read last.
     bool PreyIsHostileToHunter { get; }
@@ -30,6 +31,6 @@ public static class HuntDecision
             return false;
         }
 
-        return situation.TicksUntilPreyCollapses < thresholdTicks && !situation.PreyIsHostileToHunter;
+        return situation.TicksLeft < thresholdTicks && !situation.PreyIsHostileToHunter;
     }
 }

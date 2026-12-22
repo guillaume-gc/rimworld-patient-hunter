@@ -26,7 +26,8 @@ public class PatientHunterMod : Mod
         listing.Begin(inRect);
 
         float thresholdHours = Settings.ThresholdTicks / (float)GenDate.TicksPerHour;
-        listing.Label("PatientHunter.Threshold".Translate(thresholdHours.ToString("0.##")));
+        string thresholdKey = Settings.CountDowned ? "PatientHunter.Threshold" : "PatientHunter.ThresholdUntilDeath";
+        listing.Label(thresholdKey.Translate(thresholdHours.ToString("0.##")));
 
         float minHours = PatientHunterSettings.MinThresholdTicks / (float)GenDate.TicksPerHour;
         float maxHours = PatientHunterSettings.MaxThresholdTicks / (float)GenDate.TicksPerHour;
@@ -34,6 +35,9 @@ public class PatientHunterMod : Mod
 
         float roundedHours = Mathf.Round(sliderHours / ThresholdHoursStep) * ThresholdHoursStep;
         Settings.ThresholdTicks = Mathf.RoundToInt(roundedHours * GenDate.TicksPerHour);
+
+        listing.CheckboxLabeled("PatientHunter.CountDowned".Translate(), ref Settings.CountDowned,
+            "PatientHunter.CountDowned.Tooltip".Translate());
 
         if (Prefs.DevMode)
         {

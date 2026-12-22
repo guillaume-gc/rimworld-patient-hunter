@@ -11,7 +11,7 @@ namespace PatientHunter;
 public static class WorkGiver_HunterHunt_HasJobOnThing_Patch
 {
     // Harmony matches these parameters by name: they cannot be renamed.
-    public static void Postfix(Pawn pawn, Thing t, ref bool __result)
+    public static void Postfix(Pawn pawn, Thing t, bool forced, ref bool __result)
     {
         Pawn hunter = pawn;
         var prey = t as Pawn;
@@ -20,7 +20,13 @@ public static class WorkGiver_HunterHunt_HasJobOnThing_Patch
         if (canHunt && HuntingRules.ShouldLeaveToBleedOut(prey, hunter))
         {
             canHunt = false;
-            JobFailReason.Is("PatientHunter.BleedingOut".Translate());
+
+            // Only the right-click menu shows the reason, and it always asks with forced on. Do not build the text when
+            // hunters look for work on their own, which happens much more often.
+            if (forced)
+            {
+                JobFailReason.Is(HuntingRules.BleedingOutReason(prey));
+            }
         }
     }
 }

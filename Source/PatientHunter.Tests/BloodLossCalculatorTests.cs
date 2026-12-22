@@ -18,50 +18,50 @@ public class BloodLossCalculatorTests
     ];
 
     [Fact]
-    public void MinBloodLossToCollapse_VanillaStages_IsTheStageThatCapsConsciousness()
+    public void MinBloodLossToDown_VanillaStages_IsTheStageThatCapsConsciousness()
     {
-        Assert.Equal(0.60f, BloodLossCalculator.MinBloodLossToCollapse(VanillaStages, lethalBloodLoss: 1f));
+        Assert.Equal(0.60f, BloodLossCalculator.MinBloodLossToDown(VanillaStages, lethalBloodLoss: 1f));
     }
 
     [Fact]
-    public void MinBloodLossToCollapse_NoStageCapsConsciousness_IsLethalBloodLoss()
+    public void MinBloodLossToDown_NoStageCapsConsciousness_IsLethalBloodLoss()
     {
-        Assert.Equal(1f, BloodLossCalculator.MinBloodLossToCollapse([new(0.5f, NoCap)], lethalBloodLoss: 1f));
+        Assert.Equal(1f, BloodLossCalculator.MinBloodLossToDown([new(0.5f, NoCap)], lethalBloodLoss: 1f));
     }
 
     [Fact]
-    public void MinBloodLossToCollapse_NoStages_IsLethalBloodLoss()
+    public void MinBloodLossToDown_NoStages_IsLethalBloodLoss()
     {
-        Assert.Equal(1f, BloodLossCalculator.MinBloodLossToCollapse([], lethalBloodLoss: 1f));
+        Assert.Equal(1f, BloodLossCalculator.MinBloodLossToDown([], lethalBloodLoss: 1f));
     }
 
     [Fact]
-    public void MinBloodLossToCollapse_CapThatStillAllowsBeingAwake_IsIgnored()
+    public void MinBloodLossToDown_CapThatStillAllowsBeingAwake_IsIgnored()
     {
         // 0.3 is the game's limit. It is written out here and in the next test, so that changing the constant by
         // mistake fails one of them.
         BloodLossCalculator.Stage stage = new(0.5f, 0.3f);
-        Assert.Equal(1f, BloodLossCalculator.MinBloodLossToCollapse([stage], lethalBloodLoss: 1f));
+        Assert.Equal(1f, BloodLossCalculator.MinBloodLossToDown([stage], lethalBloodLoss: 1f));
     }
 
     [Fact]
-    public void MinBloodLossToCollapse_CapJustTooLowToBeAwake_IsTheStage()
+    public void MinBloodLossToDown_CapJustTooLowToBeAwake_IsTheStage()
     {
         BloodLossCalculator.Stage stage = new(0.5f, 0.29f);
-        Assert.Equal(0.5f, BloodLossCalculator.MinBloodLossToCollapse([stage], lethalBloodLoss: 1f));
+        Assert.Equal(0.5f, BloodLossCalculator.MinBloodLossToDown([stage], lethalBloodLoss: 1f));
     }
 
     [Fact]
-    public void MinBloodLossToCollapse_SeveralCappingStages_IsTheLowest()
+    public void MinBloodLossToDown_SeveralCappingStages_IsTheLowest()
     {
-        Assert.Equal(0.4f, BloodLossCalculator.MinBloodLossToCollapse([new(0.7f, 0f), new(0.4f, 0.1f)], lethalBloodLoss: 1f));
+        Assert.Equal(0.4f, BloodLossCalculator.MinBloodLossToDown([new(0.7f, 0f), new(0.4f, 0.1f)], lethalBloodLoss: 1f));
     }
 
     [Fact]
-    public void MinBloodLossToCollapse_CappingStageAboveLethalBloodLoss_IsLethalBloodLoss()
+    public void MinBloodLossToDown_CappingStageAboveLethalBloodLoss_IsLethalBloodLoss()
     {
         // The creature dies before it reaches the stage.
-        Assert.Equal(1f, BloodLossCalculator.MinBloodLossToCollapse([new(1.5f, 0.1f)], lethalBloodLoss: 1f));
+        Assert.Equal(1f, BloodLossCalculator.MinBloodLossToDown([new(1.5f, 0.1f)], lethalBloodLoss: 1f));
     }
 
     [Fact]
@@ -121,26 +121,26 @@ public class BloodLossCalculatorTests
     }
 
     [Fact]
-    public void TicksUntilCollapse_CreatureThatCanLoseConsciousness_TargetsCollapse()
+    public void TicksLeft_UntilDowned_TargetsMinBloodLossToDown()
     {
-        int ticks = BloodLossCalculator.TicksUntilCollapse(
+        int ticks = BloodLossCalculator.TicksLeft(
             currentBloodLoss: 0f,
             bleedRate: 0.5f,
-            minBloodLossToCollapse: 0.5f,
+            minBloodLossToDown: 0.5f,
             lethalBloodLoss: 1f,
-            neverLosesConsciousness: false);
+            untilDeath: false);
         Assert.Equal(60000, ticks);
     }
 
     [Fact]
-    public void TicksUntilCollapse_CreatureThatNeverLosesConsciousness_TargetsDeath()
+    public void TicksLeft_UntilDeath_TargetsDeath()
     {
-        int ticks = BloodLossCalculator.TicksUntilCollapse(
+        int ticks = BloodLossCalculator.TicksLeft(
             currentBloodLoss: 0f,
             bleedRate: 0.5f,
-            minBloodLossToCollapse: 0.5f,
+            minBloodLossToDown: 0.5f,
             lethalBloodLoss: 1f,
-            neverLosesConsciousness: true);
+            untilDeath: true);
         Assert.Equal(120000, ticks);
     }
 }
