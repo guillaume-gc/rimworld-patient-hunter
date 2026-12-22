@@ -3,7 +3,7 @@ using Verse;
 
 namespace PatientHunter;
 
-// Runs once the defs are loaded, so the hunt job's driver class is known when patching.
+// Applies the mod's Harmony patches once, when the game starts.
 [StaticConstructorOnStartup]
 public static class HarmonyInit
 {
