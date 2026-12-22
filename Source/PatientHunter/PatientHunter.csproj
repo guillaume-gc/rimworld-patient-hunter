@@ -13,6 +13,8 @@
     <!-- Kept fixed so that a mod referencing this assembly keeps loading after an update. -->
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <!-- packages.lock.json pins every package, transitive ones included; CI restores in locked mode. -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
   </PropertyGroup>
 
   <!-- About/About.xml is the only source of the version: the file and product versions of the assembly follow its modVersion. -->
