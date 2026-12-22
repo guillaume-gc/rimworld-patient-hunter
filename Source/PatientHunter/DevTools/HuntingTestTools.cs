@@ -118,12 +118,14 @@ public static class HuntingTestTools
     private static void MakeBleedOut(Pawn prey)
     {
         float bleedRate = Bleed(prey, FastBleedRate);
-        float ticks = PatientHunterMod.Settings.ThresholdTicks / 2f;
-        float bloodLoss = HuntingRules.MinBloodLossToCollapse - bleedRate * ticks / BloodLossCalculator.TicksPerDay;
-        if (bloodLoss > 0f)
+        float ticksUntilCollapse = PatientHunterMod.Settings.ThresholdTicks / 2f;
+        float daysUntilCollapse = ticksUntilCollapse / BloodLossCalculator.TicksPerDay;
+        float bloodLossLeft = bleedRate * daysUntilCollapse;
+        float currentBloodLoss = HuntingRules.MinBloodLossToCollapse - bloodLossLeft;
+        if (currentBloodLoss > 0f)
         {
             Hediff hediff = HediffMaker.MakeHediff(HediffDefOf.BloodLoss, prey);
-            hediff.Severity = bloodLoss;
+            hediff.Severity = currentBloodLoss;
             prey.health.AddHediff(hediff);
         }
     }
@@ -140,7 +142,9 @@ public static class HuntingTestTools
         float bleedRatePerSeverity = prey.health.hediffSet.BleedRateTotal;
         if (bleedRatePerSeverity > 0f)
         {
-            cut.Severity = Mathf.Min(bleedRate / bleedRatePerSeverity, torso.def.GetMaxHealth(prey) * MaxTorsoDamageShare);
+            float severityForBleedRate = bleedRate / bleedRatePerSeverity;
+            float maxSeverity = torso.def.GetMaxHealth(prey) * MaxTorsoDamageShare;
+            cut.Severity = Mathf.Min(severityForBleedRate, maxSeverity);
             prey.health.hediffSet.DirtyCache();
         }
 
