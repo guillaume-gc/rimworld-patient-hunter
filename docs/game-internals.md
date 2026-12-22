@@ -1,12 +1,16 @@
 # Game internals
 
-How the parts of RimWorld, Combat Extended and Yayo's Combat 3 that this mod relies on behave. Everything here is described in our own words; no game code is copied.
+How the parts of RimWorld, Combat Extended and Yayo's Combat 3 that this mod relies on behave. Everything here is described in our own words; no game code is copied. The words used here are defined in [glossary.md](glossary.md).
 
 Each section says which version it was checked against. Check it again after an update of the game or of these mods, and fix this file if something changed.
 
 ## Vanilla hunting
 
 Checked against RimWorld 1.7 (Steam build 27448281), December 2026.
+
+### Time
+
+The game counts time in ticks: 2,500 per in-game hour and 60,000 per in-game day (`GenDate.TicksPerHour` and `GenDate.TicksPerDay`).
 
 ### The hunt job
 
@@ -63,15 +67,15 @@ When an animal dies:
 - otherwise, if it still has the hunting designation (or is marked for slaughter), the corpse is left allowed;
 - otherwise, the corpse is forbidden when it lies outside the home area.
 
-So an animal that bleeds out while still designated for hunting leaves a corpse that haulers can pick up.
+So an animal that dies from blood loss while still designated for hunting leaves a corpse that haulers can pick up.
 
 ### Bleeding
 
 - The total bleed rate is cached by the creature's health and only recomputed when its injuries change, so reading it every tick is cheap.
-- `HealthUtility.TicksUntilDeathDueToBloodLoss` divides the blood left (1 minus the blood loss severity) by the total bleed rate, times 60,000 ticks. It returns `int.MaxValue` when the creature is not bleeding.
+- `HealthUtility.TicksUntilDeathDueToBloodLoss` divides the blood left (1 minus the blood loss) by the total bleed rate, times 60,000 ticks. It returns `int.MaxValue` when the creature is not bleeding.
 - An injury's bleed rate grows with its severity. Tended, permanent and solid-part injuries do not bleed.
 - An untended injury stops bleeding once it is between 1.5 and 3 in-game days old, depending on its severity.
-- The bleed rate is the blood loss severity gained per in-game day. The blood loss grows only while the total bleed rate is at least 0.1; below that, it slowly recovers. `TicksUntilDeathDueToBloodLoss` ignores this and gives a finite time for any bleeding.
+- The bleed rate is the blood loss gained per in-game day. The blood loss grows only while the total bleed rate is at least 0.1; below that, it slowly recovers. `TicksUntilDeathDueToBloodLoss` ignores this and gives a finite time for any bleeding.
 - The total bleed rate is divided by the creature's health scale, so a larger creature loses blood more slowly from the same wound. The race and the body part also scale it. Creatures that cannot bleed, such as mechanoids, have no bleed rate.
 
 ### Collapsing
@@ -80,14 +84,14 @@ A creature is downed when it is in pain shock, cannot stay awake, or cannot move
 
 - Staying awake needs a consciousness of at least 0.3, unless the race is `alwaysAwake` (some Anomaly entities and Odyssey drones).
 - Pain shock happens when the total pain reaches the creature's pain shock threshold (the `PainShockThreshold` stat, 0.8 by default). Some kinds ignore pain shock, and creatures that are not flesh feel no pain.
-- The `BloodLoss` hediff lowers consciousness by stages: from 0.15, 0.30 and 0.45 severity by offsets, and from 0.60 it caps consciousness at 0.1. Every creature that can lose consciousness is downed by blood loss at 0.60 at the latest; it dies at 1.0. Pain, damaged legs or a damaged brain can down it earlier.
+- The `BloodLoss` hediff lowers consciousness by stages: from 0.15, 0.30 and 0.45 blood loss by offsets, and from 0.60 it caps consciousness at 0.1. Every creature that can lose consciousness collapses from blood loss at 0.60 at the latest; it dies at 1.0. Pain, damaged legs or a damaged brain can make it collapse earlier.
 
 ## Combat Extended
 
 Checked against Combat Extended 17.0 (branch `Development`), December 2026.
 
 - An XML patch replaces the `Hunt` job's `driverClass` with `CombatExtended.JobDriver_Hunt`. It is a separate class, not a subclass of the vanilla driver.
-- Its steps are close to vanilla. It also uses `Toils_Combat.CastVerb` and a private `jobStartTick` field with the same 5,000-tick limit, and fails when the weapon is out of ammunition. Its steps are built with `new Toil()`, so they are not named after their method, and are not pooled.
+- Its steps are close to the vanilla ones. It also uses `Toils_Combat.CastVerb` and a private `jobStartTick` field with the same 5,000-tick limit, and fails when the weapon is out of ammunition. Its steps are built with `new Toil()`, so they are not named after their method, and are not pooled.
 - It walks closer to fire depending on the prey's size. It also takes the hunter's shooting skill into account, but only for prey that can turn manhunter when hurt.
 - It allows melee hunting when the `AllowMeleeHunting` setting is on: its postfix on `WorkGiver_HunterHunt.HasHuntingWeapon` accepts a melee weapon, and the driver then attacks with `Toils_Combat.FollowAndMeleeAttack` instead of firing. The same postfix refuses a ranged weapon that has no ammunition.
 - It only kills downed prey in melee when the prey's execution range is 2 or less. Other downed prey keep being shot.
