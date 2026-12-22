@@ -89,7 +89,7 @@ Releases are built by GitHub Actions (`.github/workflows/release.yml`) when a ve
 
 `--follow-tags` only pushes annotated tags that point to the pushed commits, so local lightweight tags stay local. GitHub does not trigger workflows when more than three tags are pushed at once.
 
-The workflow fails if the tag does not match `modVersion`, or if `CHANGELOG.md` has no section for that version. Otherwise it builds the mod, packages `About/`, `Languages/`, `LICENSE` and `1.7/Assemblies/PatientHunter.dll` into `PatientHunter-1.2.3.zip`, and creates the GitHub release with that section as its notes.
+The workflow fails if the tag does not match `modVersion`, or if `CHANGELOG.md` has no section for that version. Otherwise it builds the mod, packages `About/`, `Languages/`, `LICENSE` and `1.7/Assemblies/PatientHunter.dll` into `PatientHunter-1.2.3.zip`, and creates the GitHub release with that section as its notes. Versions 0.x are published as pre-releases.
 
 The Steam Workshop upload is manual:
 
