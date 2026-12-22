@@ -2,6 +2,17 @@
 
 What changes for players in each version. [CONTRIBUTING.md](CONTRIBUTING.md) says how to write it.
 
+## 0.3.0
+
+### Added
+
+- A setting to choose whether hunters take into account when the prey is downed, or only when it dies. It is on by default, so hunting does not change unless you turn it off.
+
+### Changed
+
+- When you right-click a prey that is bleeding out, the game now says in about how long it will be downed, instead of only "bleeding out". The Health tab shows the time until death, which is much longer.
+- The texts now say "downed", as the game does, instead of "collapse".
+
 ## 0.2.2
 
 ### Changed
