@@ -5,6 +5,8 @@ using Verse;
 
 namespace PatientHunter;
 
+// The mod's settings: loads them at startup and draws the content of their window. HarmonyInit applies the patches.
+// The game uses this class's name in the settings file's name: renaming it would reset the players' settings.
 public class PatientHunterMod : Mod
 {
     private const float ThresholdHoursStep = 0.25f;
@@ -24,14 +26,15 @@ public class PatientHunterMod : Mod
         var listing = new Listing_Standard();
         listing.Begin(inRect);
 
-        float hours = Settings.ThresholdTicks / (float)GenDate.TicksPerHour;
-        listing.Label("PatientHunter.Threshold".Translate(hours.ToString("0.##")));
-        hours = listing.Slider(
-            hours,
-            PatientHunterSettings.MinThresholdTicks / (float)GenDate.TicksPerHour,
-            PatientHunterSettings.MaxThresholdTicks / (float)GenDate.TicksPerHour);
-        hours = Mathf.Round(hours / ThresholdHoursStep) * ThresholdHoursStep;
-        Settings.ThresholdTicks = Mathf.RoundToInt(hours * GenDate.TicksPerHour);
+        float thresholdHours = Settings.ThresholdTicks / (float)GenDate.TicksPerHour;
+        listing.Label("PatientHunter.Threshold".Translate(thresholdHours.ToString("0.##")));
+
+        float minHours = PatientHunterSettings.MinThresholdTicks / (float)GenDate.TicksPerHour;
+        float maxHours = PatientHunterSettings.MaxThresholdTicks / (float)GenDate.TicksPerHour;
+        float sliderHours = listing.Slider(thresholdHours, minHours, maxHours);
+
+        float roundedHours = Mathf.Round(sliderHours / ThresholdHoursStep) * ThresholdHoursStep;
+        Settings.ThresholdTicks = Mathf.RoundToInt(roundedHours * GenDate.TicksPerHour);
 
         if (Prefs.DevMode)
         {
