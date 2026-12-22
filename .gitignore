@@ -8,3 +8,6 @@ obj/
 
 # Per-user IDE files
 *.user
+
+# macOS files
+.DS_Store
