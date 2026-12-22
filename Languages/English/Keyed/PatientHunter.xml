@@ -20,4 +20,8 @@
   <PatientHunter.TestTools.SpawnHostileBleedingOut>Spawn a hostile prey bleeding out</PatientHunter.TestTools.SpawnHostileBleedingOut>
   <PatientHunter.TestTools.ChooseCell>Click the cell where the prey spawns.</PatientHunter.TestTools.ChooseCell>
   <PatientHunter.TestTools.SetUpDone>Hunting test set up and saved as {0}.</PatientHunter.TestTools.SetUpDone>
+  <PatientHunter.TestTools.HuntersSetUp>Hunters set up: {0}. Hunting priorities changed: {1}. Rifles given: {2}. Weapons refilled: {3}. Colonists unable to hunt: {4}.</PatientHunter.TestTools.HuntersSetUp>
+  <PatientHunter.TestTools.HuntersAlreadySetUp>Nothing to do: every colonist who can hunt already has hunting enabled and a ranged weapon. Hunters: {0}. Colonists unable to hunt: {1}.</PatientHunter.TestTools.HuntersAlreadySetUp>
+  <PatientHunter.TestTools.NoHunter>Nothing done: no colonist on this map can hunt. Colonists unable to hunt: {0}.</PatientHunter.TestTools.NoHunter>
+  <PatientHunter.TestTools.NoColonist>Nothing done: there is no colonist on this map.</PatientHunter.TestTools.NoColonist>
 </LanguageData>

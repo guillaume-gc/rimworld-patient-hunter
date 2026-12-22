@@ -56,25 +56,70 @@ public static class HuntingTestTools
     }
 
     // Every free colonist that can hunt gets hunting enabled, and a rifle if they have no ranged weapon: any other weapon
-    // is dropped. Ammunition is left to the ammunition mod.
+    // is dropped. Their weapon is refilled if an ammunition mod is used. A message says what was done, or why
+    // nothing was.
     public static void SetUpHunters(Map map)
     {
-        ThingDef weaponDef = DefDatabase<ThingDef>.GetNamedSilentFail(HuntingWeapon);
+        ThingDef weaponDef = DefDatabase<ThingDef>.GetNamed(HuntingWeapon);
+        int hunters = 0;
+        int unableToHunt = 0;
+        int prioritiesChanged = 0;
+        int riflesGiven = 0;
+        int weaponsRefilled = 0;
         foreach (Pawn colonist in map.mapPawns.FreeColonistsSpawned)
         {
             if (colonist.WorkTypeIsDisabled(WorkTypeDefOf.Hunting))
             {
+                unableToHunt++;
                 continue;
             }
 
-            colonist.workSettings?.SetPriority(WorkTypeDefOf.Hunting, 1);
+            hunters++;
+            if (colonist.workSettings != null)
+            {
+                // Without manual priorities, the game reads every enabled work type as 3: compare what it reads before
+                // and after, rather than with 1, to count only the changes the player can see.
+                int priorityBefore = colonist.workSettings.GetPriority(WorkTypeDefOf.Hunting);
+                colonist.workSettings.SetPriority(WorkTypeDefOf.Hunting, 1);
+                if (colonist.workSettings.GetPriority(WorkTypeDefOf.Hunting) != priorityBefore)
+                {
+                    prioritiesChanged++;
+                }
+            }
+
             if (weaponDef != null && colonist.equipment != null && colonist.equipment.Primary?.def.IsRangedWeapon != true)
             {
                 var weapon = (ThingWithComps)ThingMaker.MakeThing(weaponDef, GenStuff.DefaultStuffFor(weaponDef));
                 colonist.equipment.MakeRoomFor(weapon);
                 colonist.equipment.AddEquipment(weapon);
+                riflesGiven++;
+            }
+
+            if (WeaponRefill.Refill(colonist))
+            {
+                weaponsRefilled++;
             }
         }
+
+        bool changed = prioritiesChanged > 0 || riflesGiven > 0 || weaponsRefilled > 0;
+        Messages.Message(HuntersMessage(changed, hunters, unableToHunt, prioritiesChanged, riflesGiven, weaponsRefilled),
+            changed ? MessageTypeDefOf.TaskCompletion : MessageTypeDefOf.NeutralEvent, historical: false);
+    }
+
+    private static string HuntersMessage(
+        bool changed, int hunters, int unableToHunt, int prioritiesChanged, int riflesGiven, int weaponsRefilled)
+    {
+        if (hunters == 0)
+        {
+            return unableToHunt == 0
+                ? "PatientHunter.TestTools.NoColonist".Translate()
+                : "PatientHunter.TestTools.NoHunter".Translate(unableToHunt);
+        }
+
+        return changed
+            ? "PatientHunter.TestTools.HuntersSetUp".Translate(
+                hunters, prioritiesChanged, riflesGiven, weaponsRefilled, unableToHunt)
+            : "PatientHunter.TestTools.HuntersAlreadySetUp".Translate(hunters, unableToHunt);
     }
 
     // A peaceful prey never turns manhunter when hurt. A prey spawned hostile is manhunter all the same.

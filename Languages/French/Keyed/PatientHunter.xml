@@ -20,4 +20,8 @@
   <PatientHunter.TestTools.SpawnHostileBleedingOut>Créer une proie hostile qui se vide de son sang</PatientHunter.TestTools.SpawnHostileBleedingOut>
   <PatientHunter.TestTools.ChooseCell>Cliquez sur la case où la proie doit apparaître.</PatientHunter.TestTools.ChooseCell>
   <PatientHunter.TestTools.SetUpDone>Test de chasse préparé et sauvegardé sous le nom {0}.</PatientHunter.TestTools.SetUpDone>
+  <PatientHunter.TestTools.HuntersSetUp>Chasseurs prêts : {0}. Priorités de chasse modifiées : {1}. Fusils donnés : {2}. Armes rechargées : {3}. Colons incapables de chasser : {4}.</PatientHunter.TestTools.HuntersSetUp>
+  <PatientHunter.TestTools.HuntersAlreadySetUp>Rien à faire : tous les colons capables de chasser ont déjà la chasse activée et une arme à distance. Chasseurs : {0}. Colons incapables de chasser : {1}.</PatientHunter.TestTools.HuntersAlreadySetUp>
+  <PatientHunter.TestTools.NoHunter>Rien n'a été fait : aucun colon sur cette carte ne peut chasser. Colons incapables de chasser : {0}.</PatientHunter.TestTools.NoHunter>
+  <PatientHunter.TestTools.NoColonist>Rien n'a été fait : il n'y a aucun colon sur cette carte.</PatientHunter.TestTools.NoColonist>
 </LanguageData>
