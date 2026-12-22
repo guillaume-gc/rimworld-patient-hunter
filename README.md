@@ -30,7 +30,7 @@ If the game was running, restart it.
 
 ## Development tools
 
-In development mode, the mod's settings window (Options > Mod options > Patient Hunter) has an "Open the test tools" button, to set up the manual tests in game. It only works in a game with a map; elsewhere it is greyed out. The test tools change the current game, so a warning asks for confirmation before their window opens. The "Peaceful prey: elk instead of muffalos" checkbox, off by default, chooses the animal that the buttons spawn: a muffalo can turn manhunter when hurt, an elk never does. The window offers these buttons:
+In development mode, the mod's settings window (Options > Mod options > Patient Hunter) has an "Open the test tools" button, to set up the manual tests in game. It only works in a game with a map; elsewhere it is greyed out. The test tools change the current game, so a warning asks for confirmation the first time their window opens, and again after a save is loaded. The "Peaceful prey: elk instead of muffalos" checkbox, off by default and kept until RimWorld is closed, chooses the animal that the buttons spawn: a muffalo can turn manhunter when hurt, an elk never does. The window offers these buttons:
 
 - "Set up the hunting test and save it": sets up the hunters, spawns a healthy prey, a prey bleeding out, a prey with minor bleeding and a downed prey near the colonists, and saves the game as `PatientHunter-Test`.
 - "Set up the hunters": enables hunting for every colonist that can hunt, and gives a bolt-action rifle to those without a ranged weapon, who drop any other weapon they hold. It also fills their weapons with ammunition and, with Combat Extended, gives them three magazines in reserve. A message says what was changed, or why nothing was.

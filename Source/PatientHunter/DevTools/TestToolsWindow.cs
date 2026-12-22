@@ -10,8 +10,13 @@ public class TestToolsWindow : Window
 {
     private const float ButtonHeight = 30f;
 
-    // The state of the checkbox: whether the prey to spawn never turn manhunter when hurt.
-    private bool peacefulPrey;
+    // The state of the checkbox: whether the prey to spawn never turn manhunter when hurt. Static, so that it is kept
+    // when the window is closed, until RimWorld is closed.
+    private static bool peacefulPrey;
+
+    // The game in which the player accepted the warning. Loading a save creates another one. A weak reference, so that
+    // a game that is no longer played can be freed from memory.
+    private static readonly System.WeakReference<Game> WarnedGame = new(null);
 
     public override Vector2 InitialSize => new(500f, 460f);
 
@@ -30,7 +35,7 @@ public class TestToolsWindow : Window
     }
 
     // Draws the button of the mod's settings that opens this window. The tools change the current game, so the player
-    // confirms once, before the window opens.
+    // confirms before the window opens, once per game: again after loading a save.
     public static void DoOpenButton(Listing_Standard listing)
     {
         Map map = CurrentMap;
@@ -41,8 +46,15 @@ public class TestToolsWindow : Window
 
         if (Button(listing, "PatientHunter.TestTools.Open", map, "PatientHunter.TestTools.Open.Tooltip"))
         {
-            Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
-                "PatientHunter.TestTools.Warning".Translate(), Open, destructive: true));
+            if (WarnedGame.TryGetTarget(out Game game) && game == Current.Game)
+            {
+                Open();
+            }
+            else
+            {
+                Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
+                    "PatientHunter.TestTools.Warning".Translate(), Open, destructive: true));
+            }
         }
     }
 
@@ -79,6 +91,8 @@ public class TestToolsWindow : Window
     // options window, itself opened from the in-game menu.
     private static void Open()
     {
+        WarnedGame.SetTarget(Current.Game);
+
         Find.WindowStack.TryRemove(typeof(Dialog_ModSettings), doCloseSound: false);
         Find.WindowStack.TryRemove(typeof(Dialog_Options), doCloseSound: false);
         Find.MainTabsRoot.EscapeCurrentTab(playSound: false);
@@ -88,7 +102,7 @@ public class TestToolsWindow : Window
     }
 
     // Lets the player click the cell where the prey spawns.
-    private void SpawnButton(Listing_Standard listing, string labelKey, Map map, HuntingTestTools.PreyState state)
+    private static void SpawnButton(Listing_Standard listing, string labelKey, Map map, HuntingTestTools.PreyState state)
     {
         if (!Button(listing, labelKey, map))
         {
