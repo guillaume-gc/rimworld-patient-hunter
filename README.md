@@ -16,6 +16,16 @@ It is only useful with a mod that adds ammunition (Combat Extended, Yayo's Comba
 - The prey keeps its hunting designation until it dies, so its corpse is not forbidden and haulers bring it back.
 - All animals are handled the same way.
 
+## Development tools
+
+In development mode, the mod's settings window (Options > Mod options > Patient Hunter) has a "Test tools" section, to set up the manual tests in game. Its buttons only work in a game with a map; elsewhere they are greyed out.
+
+- "Set up the hunting test and save it": sets up the hunters, spawns a healthy prey, a prey bleeding out, a prey bleeding slowly and a downed prey near the colonists, and saves the game as `PatientHunter-Test`.
+- "Set up the hunters": enables hunting for every colonist that can hunt, and gives a bolt-action rifle to those without a ranged weapon. Ammunition is left to the ammunition mod.
+- "Spawn a healthy prey", "Spawn a prey bleeding out", "Spawn a prey bleeding slowly", "Spawn a downed prey" and "Spawn a hostile prey bleeding out": close the settings, then spawn a muffalo designated for hunting at the next clicked cell. A prey bleeding out is expected to collapse within half the configured threshold; a prey bleeding slowly loses blood too slowly to ever collapse. A hostile prey is manhunter.
+
+Each spawned prey is described in the debug log, with its bleed rate and the time until it is expected to collapse.
+
 ## Ideas for later
 
 - Hunt the prey again if it comes too close to the edge of the map, so it cannot escape.

@@ -11,10 +11,10 @@ namespace PatientHunter;
 public static class HuntingRules
 {
     // Blood loss severity at which a creature that can lose consciousness collapses.
-    private static readonly float CollapseSeverity;
+    internal static readonly float CollapseSeverity;
 
     // Blood loss severity at which any creature dies.
-    private static readonly float LethalSeverity;
+    internal static readonly float LethalSeverity;
 
     static HuntingRules()
     {

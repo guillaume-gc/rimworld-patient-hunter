@@ -3,4 +3,18 @@
   <PatientHunter.SettingsCategory>Patient Hunter</PatientHunter.SettingsCategory>
   <PatientHunter.Threshold>Stop hunting a prey expected to collapse from blood loss within {0} h</PatientHunter.Threshold>
   <PatientHunter.BleedingOut>bleeding out</PatientHunter.BleedingOut>
+
+  <!-- Test tools, shown in development mode only. -->
+  <PatientHunter.TestTools>Test tools (development mode)</PatientHunter.TestTools>
+  <PatientHunter.TestTools.Description>Set up the situations of the manual tests on the current map. Spawned prey are muffalos designated for hunting; each is described in the debug log.</PatientHunter.TestTools.Description>
+  <PatientHunter.TestTools.NeedGame>Load a game to use the test tools.</PatientHunter.TestTools.NeedGame>
+  <PatientHunter.TestTools.SetUpTest>Set up the hunting test and save it</PatientHunter.TestTools.SetUpTest>
+  <PatientHunter.TestTools.SetUpHunters>Set up the hunters</PatientHunter.TestTools.SetUpHunters>
+  <PatientHunter.TestTools.SpawnHealthy>Spawn a healthy prey</PatientHunter.TestTools.SpawnHealthy>
+  <PatientHunter.TestTools.SpawnBleedingOut>Spawn a prey bleeding out</PatientHunter.TestTools.SpawnBleedingOut>
+  <PatientHunter.TestTools.SpawnBleedingSlowly>Spawn a prey bleeding slowly</PatientHunter.TestTools.SpawnBleedingSlowly>
+  <PatientHunter.TestTools.SpawnDowned>Spawn a downed prey</PatientHunter.TestTools.SpawnDowned>
+  <PatientHunter.TestTools.SpawnHostileBleedingOut>Spawn a hostile prey bleeding out</PatientHunter.TestTools.SpawnHostileBleedingOut>
+  <PatientHunter.TestTools.ChooseCell>Click the cell where the prey spawns.</PatientHunter.TestTools.ChooseCell>
+  <PatientHunter.TestTools.SetUpDone>Hunting test set up and saved as {0}.</PatientHunter.TestTools.SetUpDone>
 </LanguageData>

@@ -1,0 +1,163 @@
+using System.Linq;
+using PatientHunter.Logic;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace PatientHunter.DevTools;
+
+// Sets up the situations of docs/manual-tests.md. The mod's settings window offers these tools in development mode
+// only.
+public static class HuntingTestTools
+{
+    private const string TestSaveName = "PatientHunter-Test";
+    private const string PreyKind = "Muffalo";
+    private const string HuntingWeapon = "Gun_BoltActionRifle";
+
+    // Bleed rates, in blood loss severity per day.
+    private const float FastBleedRate = 0.6f;
+    private const float SlowBleedRate = BloodLoss.MinBleedRateForBloodLoss / 2f;
+
+    // An injury never takes more than this share of the torso's health, so that it cannot destroy it.
+    private const float MaxTorsoDamageShare = 0.6f;
+
+    public enum PreyState
+    {
+        Healthy,
+        BleedingOut,
+        BleedingSlowly,
+        Downed,
+        HostileBleedingOut,
+    }
+
+    // Sets up the hunters, spawns one prey of each calm state near the colonists, and saves the game.
+    public static void SetUpHuntingTest(Map map)
+    {
+        SetUpHunters(map);
+
+        IntVec3 root = map.mapPawns.FreeColonistsSpawned.FirstOrDefault()?.Position ?? map.Center;
+        foreach (PreyState state in new[] { PreyState.Healthy, PreyState.BleedingOut, PreyState.BleedingSlowly, PreyState.Downed })
+        {
+            if (!CellFinder.TryFindRandomCellNear(root, map, 30,
+                    cell => cell.Standable(map) && !cell.Fogged(map) && cell.DistanceTo(root) >= 15f, out IntVec3 cell))
+            {
+                cell = root;
+            }
+
+            SpawnPrey(map, cell, state);
+        }
+
+        // Saved the way the game's save dialog does it.
+        LongEventHandler.QueueLongEvent(() => GameDataSaveLoader.SaveGame(TestSaveName), "SavingLongEvent",
+            doAsynchronously: false, null);
+        Messages.Message("PatientHunter.TestTools.SetUpDone".Translate(TestSaveName), MessageTypeDefOf.TaskCompletion,
+            historical: false);
+    }
+
+    // Every free colonist that can hunt gets hunting enabled, and a rifle if it has no ranged weapon. Ammunition is
+    // left to the ammunition mod.
+    public static void SetUpHunters(Map map)
+    {
+        ThingDef weaponDef = DefDatabase<ThingDef>.GetNamedSilentFail(HuntingWeapon);
+        foreach (Pawn colonist in map.mapPawns.FreeColonistsSpawned)
+        {
+            if (colonist.WorkTypeIsDisabled(WorkTypeDefOf.Hunting))
+            {
+                continue;
+            }
+
+            colonist.workSettings?.SetPriority(WorkTypeDefOf.Hunting, 1);
+            if (weaponDef != null && colonist.equipment != null && colonist.equipment.Primary?.def.IsRangedWeapon != true)
+            {
+                colonist.equipment.DestroyAllEquipment();
+                colonist.equipment.AddEquipment((ThingWithComps)ThingMaker.MakeThing(weaponDef, GenStuff.DefaultStuffFor(weaponDef)));
+            }
+        }
+    }
+
+    public static void SpawnPrey(Map map, IntVec3 cell, PreyState state)
+    {
+        if (!cell.InBounds(map))
+        {
+            return;
+        }
+
+        PawnKindDef kind = DefDatabase<PawnKindDef>.GetNamedSilentFail(PreyKind)
+                           ?? DefDatabase<PawnKindDef>.AllDefs.First(def => def.RaceProps.Animal);
+        Pawn prey = PawnGenerator.GeneratePawn(kind);
+        GenSpawn.Spawn(prey, cell, map);
+
+        switch (state)
+        {
+            case PreyState.BleedingOut:
+            case PreyState.HostileBleedingOut:
+                MakeBleedOut(prey);
+                break;
+            case PreyState.BleedingSlowly:
+                Bleed(prey, SlowBleedRate);
+                break;
+            case PreyState.Downed:
+                HealthUtility.DamageUntilDowned(prey, allowBleedingWounds: false);
+                break;
+        }
+
+        if (state == PreyState.HostileBleedingOut)
+        {
+            prey.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Manhunter, forced: true);
+        }
+
+        if (!prey.Dead)
+        {
+            map.designationManager.AddDesignation(new Designation(prey, DesignationDefOf.Hunt));
+        }
+
+        Report(prey, state);
+    }
+
+    // Bleeds fast, with enough blood loss to collapse within half the configured threshold.
+    private static void MakeBleedOut(Pawn prey)
+    {
+        float bleedRate = Bleed(prey, FastBleedRate);
+        float ticks = PatientHunterMod.Settings.ThresholdTicks / 2f;
+        float bloodLoss = HuntingRules.CollapseSeverity - bleedRate * ticks / BloodLoss.TicksPerDay;
+        if (bloodLoss > 0f)
+        {
+            Hediff hediff = HediffMaker.MakeHediff(HediffDefOf.BloodLoss, prey);
+            hediff.Severity = bloodLoss;
+            prey.health.AddHediff(hediff);
+        }
+    }
+
+    // Cuts the torso so that the prey bleeds at about the given rate, and returns the rate it actually bleeds at.
+    private static float Bleed(Pawn prey, float bleedRate)
+    {
+        BodyPartRecord torso = prey.RaceProps.body.corePart;
+        var cut = (Hediff_Injury)HediffMaker.MakeHediff(HediffDefOf.Cut, prey, torso);
+        cut.Severity = 1f;
+        prey.health.AddHediff(cut, torso);
+
+        // The bleed rate grows linearly with the cut's severity: measure it at 1, then scale.
+        float bleedRatePerSeverity = prey.health.hediffSet.BleedRateTotal;
+        if (bleedRatePerSeverity > 0f)
+        {
+            cut.Severity = Mathf.Min(bleedRate / bleedRatePerSeverity, torso.def.GetMaxHealth(prey) * MaxTorsoDamageShare);
+            prey.health.hediffSet.DirtyCache();
+        }
+
+        return prey.health.hediffSet.BleedRateTotal;
+    }
+
+    private static void Report(Pawn prey, PreyState state)
+    {
+        HediffSet hediffSet = prey.health.hediffSet;
+        int ticks = BloodLoss.TicksUntilCollapse(
+            hediffSet.GetFirstHediffOfDef(HediffDefOf.BloodLoss)?.Severity ?? 0f,
+            hediffSet.BleedRateTotal,
+            HuntingRules.CollapseSeverity,
+            HuntingRules.LethalSeverity,
+            prey.RaceProps.alwaysAwake);
+        string collapse = ticks == int.MaxValue ? "never" : $"in {ticks / (float)GenDate.TicksPerHour:0.#} h";
+        Log.Message($"[Patient Hunter] Spawned {state} prey {prey.LabelShort}: bleed rate {hediffSet.BleedRateTotal:0.###}/day, " +
+                    $"downed {prey.Downed}, dead {prey.Dead}, expected to collapse {collapse}.");
+    }
+}
