@@ -10,19 +10,20 @@ namespace PatientHunter;
 [StaticConstructorOnStartup]
 public static class HuntingRules
 {
-    // Blood loss severity at which a creature that can lose consciousness collapses.
-    internal static readonly float CollapseSeverity;
+    // Minimum blood loss that makes a creature that can lose consciousness collapse on its own.
+    internal static readonly float MinBloodLossToCollapse;
 
-    // Blood loss severity at which any creature dies.
-    internal static readonly float LethalSeverity;
+    // Blood loss at which any creature dies.
+    internal static readonly float LethalBloodLoss;
 
     static HuntingRules()
     {
-        HediffDef bloodLoss = HediffDefOf.BloodLoss;
-        LethalSeverity = bloodLoss.lethalSeverity > 0f ? bloodLoss.lethalSeverity : 1f;
-        CollapseSeverity = BloodLoss.CollapseSeverity(
-            (bloodLoss.stages ?? []).Select(stage => new BloodLoss.Stage(stage.minSeverity, ConsciousnessMax(stage))),
-            LethalSeverity);
+        HediffDef bloodLossDef = HediffDefOf.BloodLoss;
+        LethalBloodLoss = bloodLossDef.lethalSeverity > 0f ? bloodLossDef.lethalSeverity : 1f;
+        MinBloodLossToCollapse = BloodLossCalculator.MinBloodLossToCollapse(
+            (bloodLossDef.stages ?? []).Select(stage =>
+                new BloodLossCalculator.Stage(stage.minSeverity, ConsciousnessCap(stage))),
+            LethalBloodLoss);
     }
 
     // True when the prey is expected to collapse from blood loss within the configured threshold, so hunting it
@@ -30,18 +31,18 @@ public static class HuntingRules
     public static bool ShouldLeaveToBleedOut(Pawn prey, Pawn hunter) =>
         HuntDecision.ShouldLeaveToBleedOut(new Situation(prey, hunter), PatientHunterMod.Settings.ThresholdTicks);
 
-    private static float ConsciousnessMax(HediffStage stage)
+    private static float ConsciousnessCap(HediffStage stage)
     {
-        float max = float.PositiveInfinity;
+        float cap = float.PositiveInfinity;
         foreach (PawnCapacityModifier capMod in stage.capMods ?? [])
         {
-            if (capMod.capacity == PawnCapacityDefOf.Consciousness && capMod.setMax < max)
+            if (capMod.capacity == PawnCapacityDefOf.Consciousness && capMod.setMax < cap)
             {
-                max = capMod.setMax;
+                cap = capMod.setMax;
             }
         }
 
-        return max;
+        return cap;
     }
 
     private readonly struct Situation(Pawn prey, Pawn hunter) : IHuntSituation
@@ -57,11 +58,11 @@ public static class HuntingRules
             get
             {
                 HediffSet hediffSet = prey.health.hediffSet;
-                return BloodLoss.TicksUntilCollapse(
+                return BloodLossCalculator.TicksUntilCollapse(
                     hediffSet.GetFirstHediffOfDef(HediffDefOf.BloodLoss)?.Severity ?? 0f,
                     hediffSet.BleedRateTotal,
-                    CollapseSeverity,
-                    LethalSeverity,
+                    MinBloodLossToCollapse,
+                    LethalBloodLoss,
                     prey.RaceProps.alwaysAwake);
             }
         }

@@ -14,9 +14,9 @@ public static class HuntingTestTools
     private const string PreyKind = "Muffalo";
     private const string HuntingWeapon = "Gun_BoltActionRifle";
 
-    // Bleed rates, in blood loss severity per day.
+    // Bleed rates, in blood loss gained per day.
     private const float FastBleedRate = 0.6f;
-    private const float SlowBleedRate = BloodLoss.MinBleedRateForBloodLoss / 2f;
+    private const float SlowBleedRate = BloodLossCalculator.MinBleedRateForBloodLoss / 2f;
 
     // An injury never takes more than this share of the torso's health, so that it cannot destroy it.
     private const float MaxTorsoDamageShare = 0.6f;
@@ -30,7 +30,7 @@ public static class HuntingTestTools
         HostileBleedingOut,
     }
 
-    // Sets up the hunters, spawns one prey of each calm state near the colonists, and saves the game.
+    // Sets up the hunters, spawns one prey of each state but the hostile one near the colonists, and saves the game.
     public static void SetUpHuntingTest(Map map)
     {
         SetUpHunters(map);
@@ -119,7 +119,7 @@ public static class HuntingTestTools
     {
         float bleedRate = Bleed(prey, FastBleedRate);
         float ticks = PatientHunterMod.Settings.ThresholdTicks / 2f;
-        float bloodLoss = HuntingRules.CollapseSeverity - bleedRate * ticks / BloodLoss.TicksPerDay;
+        float bloodLoss = HuntingRules.MinBloodLossToCollapse - bleedRate * ticks / BloodLossCalculator.TicksPerDay;
         if (bloodLoss > 0f)
         {
             Hediff hediff = HediffMaker.MakeHediff(HediffDefOf.BloodLoss, prey);
@@ -150,11 +150,11 @@ public static class HuntingTestTools
     private static void Report(Pawn prey, PreyState state)
     {
         HediffSet hediffSet = prey.health.hediffSet;
-        int ticks = BloodLoss.TicksUntilCollapse(
+        int ticks = BloodLossCalculator.TicksUntilCollapse(
             hediffSet.GetFirstHediffOfDef(HediffDefOf.BloodLoss)?.Severity ?? 0f,
             hediffSet.BleedRateTotal,
-            HuntingRules.CollapseSeverity,
-            HuntingRules.LethalSeverity,
+            HuntingRules.MinBloodLossToCollapse,
+            HuntingRules.LethalBloodLoss,
             prey.RaceProps.alwaysAwake);
         string collapse = ticks == int.MaxValue ? "never" : $"in {ticks / (float)GenDate.TicksPerHour:0.#} h";
         Log.Message($"[Patient Hunter] Spawned {state} prey {prey.LabelShort}: bleed rate {hediffSet.BleedRateTotal:0.###}/day, " +
