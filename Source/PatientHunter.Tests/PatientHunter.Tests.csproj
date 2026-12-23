@@ -15,6 +15,12 @@
     <Compile Include="../PatientHunter/Logic/**/*.cs" Link="Logic/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
+  <!-- TranslationTests reads these as text, next to the tests. -->
+  <ItemGroup>
+    <None Include="../../Languages/**/*.xml" LinkBase="Languages" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../PatientHunter/**/*.cs" Exclude="../PatientHunter/obj/**;../PatientHunter/bin/**" LinkBase="ModSources" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="xunit.v3" Version="4.0.4" />
   </ItemGroup>
