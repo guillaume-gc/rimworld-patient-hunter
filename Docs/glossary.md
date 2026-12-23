@@ -29,7 +29,7 @@ Names that belong to the game, such as `Severity`, `lethalSeverity` or `setMax`,
 | prey | The creature being hunted, or designated for hunting. | target |
 | downed | Alive, but unable to stand. This is the game's word. A creature "is downed" when it enters this state, and something "downs" it. | collapse, go down, pass out |
 | lose consciousness | Fall below the consciousness needed to stay awake. It is one of the ways to be downed. | |
-| time left | The time until blood loss is expected to down a prey, or to kill it if the setting only counts death, or if its race never loses consciousness. | |
+| time left | The time until blood loss is expected to down a prey, or to kill it if the setting only counts death. | |
 | bleeding out | Said of a prey whose time left is under the threshold. | dying |
 | minor bleeding | Bleeding too weak for blood loss to grow, so the creature is never downed by it. | bleeding slowly |
 | gone | Missing, despawned or dead: there is nothing left to hunt. | |

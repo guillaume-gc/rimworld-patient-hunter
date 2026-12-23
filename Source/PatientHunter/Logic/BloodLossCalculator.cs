@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace PatientHunter.Logic;
 
 // Blood loss arithmetic, kept free of game types so that it can be unit tested. The numbers mirror the vanilla game;
-// docs/game-internals.md describes where they come from, and docs/glossary.md defines the words used here.
+// Docs/game-internals.md describes where they come from, and Docs/glossary.md defines the words used here.
 public static class BloodLossCalculator
 {
     public const int TicksPerHour = 2500;

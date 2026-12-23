@@ -32,6 +32,8 @@ dotnet test --solution PatientHunter.slnx
 
 The hunting logic lives in `Source/PatientHunter/Logic/`, which uses no game type: it works on plain values and on the `IHuntSituation` interface. The test project, `Source/PatientHunter.Tests/`, compiles these files directly, so the tests never load the game's assemblies and run in CI. The rest of the mod connects this logic to the game (see `HuntingRules.cs`) and can only be tested in game.
 
+`TranslationTests.cs` reads the mod's sources and `Languages/`: it checks that every text used by the code exists, and that every language has the same texts with the same parameters.
+
 Keep any code that does not need the game in `Logic/`, with its tests. `global.json` makes `dotnet test` use Microsoft.Testing.Platform, which xUnit v3 relies on.
 
 ## Testing in game
@@ -45,7 +47,7 @@ ln -s "$PWD" "$HOME/Library/Application Support/Steam/steamapps/common/RimWorld/
 
 Enable Harmony, Patient Hunter, and Combat Extended or Yayo's Combat 3 in the mod list. With Yayo's Combat 3, turn its ammunition setting on. Test with each of the two, since they hunt with different job drivers.
 
-The test tools, opened from the mod's settings in development mode and described in the README, set up the test situations. The tests to run in game, before a release and after an update of the game or of these mods, are listed in [docs/manual-tests.md](docs/manual-tests.md).
+The test tools, opened from the mod's settings in development mode and described in the README, set up the test situations. The tests to run in game, before a release and after an update of the game or of these mods, are listed in [Docs/manual-tests.md](Docs/manual-tests.md).
 
 ## Reading the game's code
 
@@ -62,7 +64,7 @@ Combat Extended and Yayo's Combat 3 publish their sources:
 - Combat Extended: https://github.com/CombatExtended-Continued/CombatExtended (branch `Development`).
 - Yayo's Combat 3: https://github.com/emipa606/YayosCombat3.
 
-What has been learnt from these sources is written in [docs/game-internals.md](docs/game-internals.md).
+What has been learnt from these sources is written in [Docs/game-internals.md](Docs/game-internals.md).
 
 ## Changelog
 
@@ -77,7 +79,7 @@ What has been learnt from these sources is written in [docs/game-internals.md](d
 
 Releases are built by GitHub Actions (`.github/workflows/release.yml`) when a version tag is pushed.
 
-1. Run the tests of [docs/manual-tests.md](docs/manual-tests.md).
+1. Run the tests of [Docs/manual-tests.md](Docs/manual-tests.md). Write their results in the section of the new version in [Docs/test-results.md](Docs/test-results.md).
 2. Check that `CHANGELOG.md` has a complete section for the new version.
 3. Set the new version in `modVersion` in `About/About.xml`, and commit it.
 4. Tag that commit with the same version, as an annotated tag, and push it with the branch:

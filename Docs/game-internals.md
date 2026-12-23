@@ -95,7 +95,7 @@ So an animal that dies from blood loss while still designated for hunting leaves
 
 A creature is downed when it is in pain shock, cannot stay awake, or cannot move (unless its race never moves).
 
-- Staying awake needs a consciousness of at least 0.3 (`PawnCapacitiesHandler.CanBeAwake`), unless the race is `alwaysAwake` (some Anomaly entities and Odyssey drones).
+- Staying awake needs a consciousness of at least 0.3 (`PawnCapacitiesHandler.CanBeAwake`), unless the race is `alwaysAwake` (some Anomaly entities and Odyssey drones). None of these can be hunted, because the game does not count them as animals: only a creature added by another mod could be.
 - Pain shock happens when the total pain reaches the creature's pain shock threshold (the `PainShockThreshold` stat, 0.8 by default). Some kinds ignore pain shock, and creatures that are not flesh feel no pain.
 - The `BloodLoss` hediff lowers consciousness by stages: from 0.15, 0.30 and 0.45 blood loss by offsets, and from 0.60 it caps consciousness at 0.1. Every creature that can lose consciousness is downed by blood loss at 0.60 at the latest; it dies at 1.0. Pain, damaged legs or a damaged brain can down it earlier.
 
