@@ -68,7 +68,7 @@ By default, this applies to every animal, whatever the cause of its death: hunte
 
 #### Special cases
 
-- **Downed animal**: not hauled until it dies.
+- **Downed animal**: never hauled, since this feature only concerns corpses.
 - **Wild man designated for hunting**: hauled urgently too, like any prey designated for hunting.
 - **Corpse already in its best storage, or in a place not discovered yet**: not marked.
 
