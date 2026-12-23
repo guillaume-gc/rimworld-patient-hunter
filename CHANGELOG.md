@@ -2,6 +2,16 @@
 
 What changes for players in each version. [CONTRIBUTING.md](CONTRIBUTING.md) says how to write it.
 
+## 0.3.1
+
+### Added
+
+- A button to restore the default settings.
+
+### Changed
+
+- Creatures that never lose consciousness, which only other mods can add, are now hunted until they die, as in the vanilla game.
+
 ## 0.3.0
 
 ### Added
