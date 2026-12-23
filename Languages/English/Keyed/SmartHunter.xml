@@ -7,7 +7,8 @@
   <SmartHunter.ThresholdUntilDeath>Stop hunting a prey expected to die from blood loss within {0} in-game hours</SmartHunter.ThresholdUntilDeath>
   <SmartHunter.CountDowned>Also take into account when the prey is downed</SmartHunter.CountDowned>
   <SmartHunter.CountDowned.Tooltip>On: hunters stop once blood loss is expected to down the prey within the time above. They come back to finish it off when it is downed.\n\nOff: only the death of the prey counts. Hunters shoot longer and use more ammunition, because a prey is downed long before it dies.</SmartHunter.CountDowned.Tooltip>
-  <!-- Only shown with Allow Tool. -->
+  <!-- Greyed out without Allow Tool. -->
+  <SmartHunter.UrgentHauling.NeedsAllowTool>Hauling corpses urgently needs the Allow Tool mod, which is not enabled. The choices below have no effect without it.</SmartHunter.UrgentHauling.NeedsAllowTool>
   <SmartHunter.UrgentHauling>Haul urgently, when they die:</SmartHunter.UrgentHauling>
   <SmartHunter.UrgentHauling.AllAnimals>All animals</SmartHunter.UrgentHauling.AllAnimals>
   <SmartHunter.UrgentHauling.AllExceptColonyAnimals>All animals, except those of the colony</SmartHunter.UrgentHauling.AllExceptColonyAnimals>

@@ -81,7 +81,7 @@ They are in Options > Mod options > Smart Hunter.
 | Leave a prey that is bleeding out | On | When off, hunters hunt every prey as in the vanilla game, and the next two settings are hidden. |
 | Threshold | 6 in-game hours | A prey is left when its estimated time is below this value. A higher value makes hunters stop earlier. |
 | Also take into account when the prey is downed | On | When off, the time is estimated until the prey dies from blood loss instead, so hunters shoot longer. |
-| Haul urgently, when they die | All animals | Only shown with Allow Tool. The other choices are all animals except those of the colony, only prey designated for hunting, and none, which turns this feature off. |
+| Haul urgently, when they die | All animals | Greyed out without Allow Tool, with a message that says why. The other choices are all animals except those of the colony, only prey designated for hunting, and none, which turns this feature off. |
 
 A button restores the default settings.
 

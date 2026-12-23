@@ -35,16 +35,8 @@ public class SmartHunterMod : Mod
 
         listing.GapLine();
 
-        // Has no effect without Allow Tool.
-        if (UrgentHauling.IsActive)
-        {
-            listing.Label("SmartHunter.UrgentHauling".Translate());
-            DoScopeChoice(listing, UrgentHaulingScope.AllAnimals, "SmartHunter.UrgentHauling.AllAnimals");
-            DoScopeChoice(listing, UrgentHaulingScope.AllExceptColonyAnimals, "SmartHunter.UrgentHauling.AllExceptColonyAnimals");
-            DoScopeChoice(listing, UrgentHaulingScope.DesignatedPrey, "SmartHunter.UrgentHauling.DesignatedPrey");
-            DoScopeChoice(listing, UrgentHaulingScope.None, "SmartHunter.UrgentHauling.None");
-            listing.GapLine();
-        }
+        DoUrgentHaulingSettings(listing);
+        listing.GapLine();
 
         if (listing.ButtonText("SmartHunter.RestoreDefaults".Translate()))
         {
@@ -78,9 +70,34 @@ public class SmartHunterMod : Mod
             "SmartHunter.CountDowned.Tooltip".Translate());
     }
 
+    // Greyed out without Allow Tool, with the reason: these settings then have no effect.
+    private static void DoUrgentHaulingSettings(Listing_Standard listing)
+    {
+        Color previousColor = GUI.color;
+        if (!UrgentHauling.IsActive)
+        {
+            listing.Label("SmartHunter.UrgentHauling.NeedsAllowTool".Translate());
+            GUI.color = ColoredText.SubtleGrayColor;
+        }
+
+        listing.Label("SmartHunter.UrgentHauling".Translate());
+        GUI.color = previousColor;
+
+        DoScopeChoice(listing, UrgentHaulingScope.AllAnimals, "SmartHunter.UrgentHauling.AllAnimals");
+        DoScopeChoice(listing, UrgentHaulingScope.AllExceptColonyAnimals, "SmartHunter.UrgentHauling.AllExceptColonyAnimals");
+        DoScopeChoice(listing, UrgentHaulingScope.DesignatedPrey, "SmartHunter.UrgentHauling.DesignatedPrey");
+        DoScopeChoice(listing, UrgentHaulingScope.None, "SmartHunter.UrgentHauling.None");
+    }
+
     private static void DoScopeChoice(Listing_Standard listing, UrgentHaulingScope scope, string labelKey)
     {
-        if (listing.RadioButton(labelKey.Translate(), Settings.UrgentHaulingScope == scope, tabIn: 12f))
+        bool isDisabled = !UrgentHauling.IsActive;
+        bool isChosen = Settings.UrgentHaulingScope == scope;
+        bool isClicked = listing.RadioButton(
+            labelKey.Translate(), isChosen, tabIn: 12f, tooltip: null, tooltipDelay: null, disabled: isDisabled);
+
+        // The game also reports clicks on a disabled button.
+        if (isClicked && !isDisabled)
         {
             Settings.UrgentHaulingScope = scope;
         }

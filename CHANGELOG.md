@@ -12,7 +12,7 @@ What changes for players in each version. [CONTRIBUTING.md](CONTRIBUTING.md) say
 
 - A setting to turn off leaving a prey that is bleeding out: hunters then hunt as in the vanilla game. It is on by default, so hunting does not change unless you turn it off.
 - With the Allow Tool mod, the corpses of animals are marked to be hauled urgently, so they are less likely to rot where they died. This also allows the corpses that the game forbids, outside the home area for example.
-- With Allow Tool, a setting to choose which animals: all of them (the default), all except those of the colony, only prey designated for hunting, or none.
+- With Allow Tool, a setting to choose which animals: all of them (the default), all except those of the colony, only prey designated for hunting, or none. Without Allow Tool, this setting is greyed out, and a message says why.
 
 ## 0.3.2
 

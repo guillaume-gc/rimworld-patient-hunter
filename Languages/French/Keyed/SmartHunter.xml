@@ -7,7 +7,8 @@
   <SmartHunter.ThresholdUntilDeath>Ne plus chasser une proie qui devrait mourir de sa perte de sang en moins de {0} heures de jeu</SmartHunter.ThresholdUntilDeath>
   <SmartHunter.CountDowned>Prendre aussi en compte la mise à terre de la proie</SmartHunter.CountDowned>
   <SmartHunter.CountDowned.Tooltip>Coché : les chasseurs s'arrêtent quand la perte de sang devrait mettre la proie à terre dans le délai ci-dessus. Ils reviennent l'achever une fois à terre.\n\nDécoché : seule la mort de la proie compte. Les chasseurs tirent plus longtemps et utilisent plus de munitions, car une proie est à terre bien avant de mourir.</SmartHunter.CountDowned.Tooltip>
-  <!-- Only shown with Allow Tool. -->
+  <!-- Greyed out without Allow Tool. -->
+  <SmartHunter.UrgentHauling.NeedsAllowTool>Le transport urgent des cadavres nécessite le mod Allow Tool, qui n'est pas activé. Les choix ci-dessous n'ont aucun effet sans lui.</SmartHunter.UrgentHauling.NeedsAllowTool>
   <SmartHunter.UrgentHauling>Transporter en urgence, à leur mort :</SmartHunter.UrgentHauling>
   <SmartHunter.UrgentHauling.AllAnimals>Tous les animaux</SmartHunter.UrgentHauling.AllAnimals>
   <SmartHunter.UrgentHauling.AllExceptColonyAnimals>Tous les animaux, sauf ceux de la colonie</SmartHunter.UrgentHauling.AllExceptColonyAnimals>
