@@ -6,10 +6,10 @@ Run them before a release, and after an update of RimWorld, Combat Extended or Y
 
 ## Setup
 
-- Mods, in this order: Harmony, then Combat Extended or Yayo's Combat 3 (with its ammunition setting on), then Patient Hunter. Run the whole list once with each of the two.
-- Development mode on. Keep the debug log open (the bug icon): nothing may log an error, and Patient Hunter may not log a warning. At startup, a warning about a value that RimWorld may have changed means that this value has to be checked in the game's code before going on.
+- Mods, in this order: Harmony, then Combat Extended or Yayo's Combat 3 (with its ammunition setting on), then Smart Hunter. Run the whole list once with each of the two. Add Allow Tool for test 12.
+- Development mode on. Keep the debug log open (the bug icon): nothing may log an error, and Smart Hunter may not log a warning. At startup, a warning about a value that RimWorld may have changed means that this value has to be checked in the game's code before going on.
 - Launching the game with the `-quicktest` argument starts a new test colony directly, without the menus.
-- Open the test tools with the button in the mod's settings (Options > Mod options > Patient Hunter).
+- Open the test tools with the button in the mod's settings (Options > Mod options > Smart Hunter).
 
 ## Tests
 
@@ -17,7 +17,7 @@ Each test runs with one button of the test tools: press them in order, and check
 
 Hunters stop whatever they are doing, and one of them starts to hunt at once if the game and the mod allow it. Only one hunter hunts a given prey: the others may wander or do other work.
 
-The tests run one at a time, because they share the hunters and the mod's settings. Use at least one hunter, and a map with a stockpile that accepts corpses for test 2.
+The tests run one at a time, because they share the hunters and the mod's settings. Use at least one hunter, and a map with a stockpile that accepts corpses for tests 2 and 12.
 
 The debug log gives the time until each prey is expected to be downed and to die. In a creature's Health tab, the game only shows the time until death, which is much longer.
 
@@ -32,6 +32,8 @@ The debug log gives the time until each prey is expected to be downed and to die
 9. **Loading a save.** The game pauses as soon as a hunter hunts the prey: save, load that save, then unpause. The hunter goes on hunting, then stops as in test 1. Keep the window open until the pause.
 10. **Out of ammunition.** Needs Combat Extended or Yayo's Combat 3. The hunters have two shots left. When a hunter has no ammunition left, the hunt ends without an error in the log.
 11. **Only death counts.** The setting "Also take into account when the prey is downed" is turned off, so being downed is no longer taken into account: a hunter hunts the prey, although it will be downed in 3 hours, then finishes it off.
+12. **Corpse hauled urgently.** Needs Allow Tool, and a stockpile that accepts corpses. The animal, which is no longer designated for hunting, dies by itself after 1 second. Its corpse is marked to be hauled urgently, and a colonist carries it to storage before other work. The mark is then gone.
+13. **Bleeding prey not left.** The setting "Leave a prey that is bleeding out" is turned off: a hunter hunts the prey as in the vanilla game, although it will be downed in 3 hours.
 
 After a change to the texts, also look at the mod's settings and at the test tools in French: every text has to fit. A unit test already checks that no text is missing.
 
@@ -39,8 +41,10 @@ After a change to the texts, also look at the mod's settings and at the test too
 
 ### Mod settings
 
+- **"Leave a prey that is bleeding out"**: on by default. Off, hunters hunt every prey as in the vanilla game, and the next two settings are hidden. It applies at once, including to hunts in progress.
 - **"Stop hunting a prey expected to be downed by blood loss within … in-game hours"**: the threshold, from 0.25 to 12 hours in steps of 0.25, 6 by default. A higher value makes hunters leave a prey earlier and saves more ammunition; a lower value makes them shoot longer. It applies at once, including to hunts in progress.
 - **"Also take into account when the prey is downed"**: on by default. Off, the threshold is compared with the time until the prey dies from blood loss, so hunters shoot longer. A prey is usually downed long before it dies: unless it bleeds very fast, it is downed, then finished off, before it can be left. It applies at once.
+- **"Haul urgently, when they die"**: all animals by default, all animals except those of the colony, only prey designated for hunting, or none. It is only shown with Allow Tool, and applies to the animals that die from then on.
 - **"Restore the default settings"**: sets every setting of the mod back to its default, at once and without asking.
 - **"Open the test tools"**: opens the window below, after a warning that is only shown once until a save is loaded. It is only shown in development mode, as its tooltip says, and greyed out outside a game with a map.
 
