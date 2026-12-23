@@ -11,7 +11,7 @@ Smart Hunter targets RimWorld 1.7. It is designed to work with vanilla combat, C
 
 It has also been used with about a hundred other mods, without any problem found. No incompatible mod is known for now.
 
-[Allow Tool](https://steamcommunity.com/sharedfiles/filedetails/?id=761421485) is optional but recommended: with it, the corpses of animals are hauled urgently. It does not declare support for RimWorld 1.7 yet, so the game may warn that it was made for an older version.
+[Allow Tool](https://steamcommunity.com/sharedfiles/filedetails/?id=761421485) is optional but recommended: with it, the corpses of animals are hauled urgently. The original mod does not declare support for RimWorld 1.7 yet, but there are unofficial versions for 1.7, such as [Allow Tool (1.7 Unofficial)](https://steamcommunity.com/sharedfiles/filedetails/?id=3858930592). Use only one of them.
 
 These mods have not been tested with Smart Hunter, and could cause problems:
 
@@ -24,7 +24,7 @@ These mods have not been tested with Smart Hunter, and could cause problems:
 
 ## Installation
 
-1. Install [Harmony](https://github.com/pardeike/HarmonyRimWorld), and optionally [Allow Tool](https://steamcommunity.com/sharedfiles/filedetails/?id=761421485).
+1. Install [Harmony](https://github.com/pardeike/HarmonyRimWorld), and optionally a version of Allow Tool (see [Compatibility](#compatibility)).
 2. Download the zip from the [releases](https://github.com/guillaume-gc/rimworld-smart-hunter/releases), and unzip it.
 3. Copy the `SmartHunter` folder into the game's `Mods` folder. To update the mod, delete the old folder first.
 4. Enable Harmony, then Smart Hunter, in the mod list. If you use Allow Tool, enable it too, with the mods it requires.
