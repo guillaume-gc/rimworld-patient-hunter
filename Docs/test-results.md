@@ -15,18 +15,18 @@ The vanilla game shares a column with Yayo's Combat 3, and is not tested separat
 
 ## Latest major
 
-Tested with RimWorld 1.7.5041 and Yayo's Combat 3 1.7.1. Not tested with Combat Extended yet.
+Tested with RimWorld 1.7.5041, Yayo's Combat 3 1.7.1 and Combat Extended.
 
 | Test | Vanilla and Yayo's Combat 3 | Combat Extended |
 |---|---|---|
-| 1. Left when bleeding out | ✅ | not run |
-| 2. Not hunted until downed | ✅ | not run |
-| 3. Hunted again when bleeding slows | ✅ | not run |
-| 4. Hunted with minor bleeding | ✅ | not run |
-| 5. Hunted when downed | not run | not run |
-| 6. Hostile prey still shot | ✅ | not run |
-| 7. Melee hunting | n/a | not run |
-| 8. Threshold | ✅ | not run |
-| 9. Loading a save | ✅ | not run |
-| 10. Out of ammunition | ✅ | not run |
-| 11. Only death counts | ✅ | not run |
+| 1. Left when bleeding out | ✅ | ✅ |
+| 2. Not hunted until downed | ✅ | ✅ |
+| 3. Hunted again when bleeding slows | ✅ | ✅ |
+| 4. Hunted with minor bleeding | ✅ | ✅ |
+| 5. Hunted when downed | not run | ✅ |
+| 6. Hostile prey still shot | ✅ | ✅ |
+| 7. Melee hunting | n/a | ✅ |
+| 8. Threshold | ✅ | ✅ |
+| 9. Loading a save | ✅ | ✅ |
+| 10. Out of ammunition | ✅ | ✅ |
+| 11. Only death counts | ✅ | ✅ |
