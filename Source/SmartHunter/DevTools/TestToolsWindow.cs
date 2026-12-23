@@ -20,7 +20,7 @@ public class TestToolsWindow : Window
     // a game that is no longer played can be freed from memory.
     private static readonly System.WeakReference<Game> WarnedGame = new(null);
 
-    public override Vector2 InitialSize => new(640f, 720f);
+    public override Vector2 InitialSize => new(640f, 752f);
 
     // Null outside a game with a map.
     private static Map CurrentMap => Current.ProgramState == ProgramState.Playing ? Find.CurrentMap : null;
@@ -200,6 +200,18 @@ public class TestToolsWindow : Window
     }
 
     // Greyed out, and never pressed, without a map.
-    private static bool Button(Rect rect, string labelKey, Map map) =>
-        Widgets.ButtonText(rect, labelKey.Translate(), active: map != null) && map != null;
+    private static bool Button(Rect rect, string labelKey, Map map)
+    {
+        bool isActive = map != null;
+        Color previousColor = GUI.color;
+        if (!isActive)
+        {
+            // The game ignores clicks on an inactive button, but draws it like any other.
+            GUI.color = ColoredText.SubtleGrayColor;
+        }
+
+        bool isPressed = Widgets.ButtonText(rect, labelKey.Translate(), active: isActive);
+        GUI.color = previousColor;
+        return isPressed && isActive;
+    }
 }
