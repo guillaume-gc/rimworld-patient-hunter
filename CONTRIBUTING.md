@@ -13,10 +13,10 @@
 ## Build
 
 ```sh
-dotnet build PatientHunter.slnx -c Release
+dotnet build SmartHunter.slnx -c Release
 ```
 
-The mod's assembly is written to `1.7/Assemblies/PatientHunter.dll`, which is not committed.
+The mod's assembly is written to `1.7/Assemblies/SmartHunter.dll`, which is not committed.
 
 - Warnings fail the build of the mod: fix them rather than hiding them.
 - The game's assemblies come from the `Krafs.Rimworld.Ref` package, which holds signatures only, so no game file is needed or committed.
@@ -27,10 +27,10 @@ The mod's assembly is written to `1.7/Assemblies/PatientHunter.dll`, which is no
 ## Unit tests
 
 ```sh
-dotnet test --solution PatientHunter.slnx
+dotnet test --solution SmartHunter.slnx
 ```
 
-The hunting logic lives in `Source/PatientHunter/Logic/`, which uses no game type: it works on plain values and on the `IHuntSituation` interface. The test project, `Source/PatientHunter.Tests/`, compiles these files directly, so the tests never load the game's assemblies and run in CI. The rest of the mod connects this logic to the game (see `HuntingRules.cs`) and can only be tested in game.
+The hunting logic lives in `Source/SmartHunter/Logic/`, which uses no game type: it works on plain values and on the `IHuntSituation` interface. The test project, `Source/SmartHunter.Tests/`, compiles these files directly, so the tests never load the game's assemblies and run in CI. The rest of the mod connects this logic to the game (see `HuntingRules.cs`) and can only be tested in game.
 
 `TranslationTests.cs` reads the mod's sources and `Languages/`: it checks that every text used by the code exists, and that every language has the same texts with the same parameters.
 
@@ -42,12 +42,12 @@ Local mods go in the `Mods` folder of the game's install folder. On macOS with S
 
 ```sh
 mkdir -p "$HOME/Library/Application Support/Steam/steamapps/common/RimWorld/RimWorld.app/Mods"
-ln -s "$PWD" "$HOME/Library/Application Support/Steam/steamapps/common/RimWorld/RimWorld.app/Mods/PatientHunter"
+ln -s "$PWD" "$HOME/Library/Application Support/Steam/steamapps/common/RimWorld/RimWorld.app/Mods/SmartHunter"
 ```
 
-Enable Harmony, Patient Hunter, and Combat Extended or Yayo's Combat 3 in the mod list. With Yayo's Combat 3, turn its ammunition setting on. Test with each of the two, since they hunt with different job drivers.
+Enable Harmony, Smart Hunter, and Combat Extended or Yayo's Combat 3 in the mod list. With Yayo's Combat 3, turn its ammunition setting on. Test with each of the two, since they hunt with different job drivers.
 
-In development mode, the mod's settings window (Options > Mod options > Patient Hunter) has an "Open the test tools" button. It only works in a game with a map; elsewhere it is greyed out. The test tools change the current game, so a warning asks for confirmation the first time their window opens, and again after a save is loaded.
+In development mode, the mod's settings window (Options > Mod options > Smart Hunter) has an "Open the test tools" button. It only works in a game with a map; elsewhere it is greyed out. The test tools change the current game, so a warning asks for confirmation the first time their window opens, and again after a save is loaded.
 
 The window has a button for each test, which sets up its situation and shows the expected result. Other buttons reset everything, or spawn a peaceful or a hostile prey at the next clicked cell. The tests to run in game, before a release and after an update of the game or of these mods, are listed in [Docs/manual-tests.md](Docs/manual-tests.md).
 
@@ -93,7 +93,7 @@ Releases are built by GitHub Actions (`.github/workflows/release.yml`) when a ve
 
 `--follow-tags` only pushes annotated tags that point to the pushed commits, so local lightweight tags stay local. GitHub does not trigger workflows when more than three tags are pushed at once.
 
-The workflow fails if the tag does not match `modVersion`, or if `CHANGELOG.md` has no section for that version. Otherwise it builds the mod, packages `About/`, `Languages/`, `LICENSE` and `1.7/Assemblies/PatientHunter.dll` into `PatientHunter-1.2.3.zip`, and creates the GitHub release with that section as its notes. Versions 0.x are published as pre-releases.
+The workflow fails if the tag does not match `modVersion`, or if `CHANGELOG.md` has no section for that version. Otherwise it builds the mod, packages `About/`, `Languages/`, `LICENSE` and `1.7/Assemblies/SmartHunter.dll` into `SmartHunter-1.2.3.zip`, and creates the GitHub release with that section as its notes. Versions 0.x are published as pre-releases.
 
 The Steam Workshop upload is manual:
 

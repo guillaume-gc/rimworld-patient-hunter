@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using HarmonyLib;
-using PatientHunter.Logic;
+using SmartHunter.Logic;
 using RimWorld;
 using Verse;
 
-namespace PatientHunter;
+namespace SmartHunter;
 
 // Warns in the log, once at startup, when a value that BloodLossCalculator copies from the game is no longer the
 // game's. It is only a warning: the mod still works, but its estimates may be wrong.
@@ -18,7 +18,7 @@ public static class GameValueCheck
     {
         foreach (string value in FindChangedValues())
         {
-            Log.Warning($"[Patient Hunter] RimWorld may have changed a value this mod relies on: {value}. " +
+            Log.Warning($"[Smart Hunter] RimWorld may have changed a value this mod relies on: {value}. " +
                         "Hunters may leave a prey too early or too late.");
         }
     }

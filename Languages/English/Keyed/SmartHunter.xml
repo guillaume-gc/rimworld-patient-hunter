@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SmartHunter.SettingsCategory>Smart Hunter</SmartHunter.SettingsCategory>
+  <SmartHunter.LeaveBleedingPrey>Leave a prey that is bleeding out</SmartHunter.LeaveBleedingPrey>
+  <SmartHunter.LeaveBleedingPrey.Tooltip>On: hunters stop hunting a prey that is losing enough blood to be downed or to die soon, and come back once it is downed.\n\nOff: hunters hunt every prey as in the vanilla game.</SmartHunter.LeaveBleedingPrey.Tooltip>
+  <SmartHunter.Threshold>Stop hunting a prey expected to be downed by blood loss within {0} in-game hours</SmartHunter.Threshold>
+  <SmartHunter.ThresholdUntilDeath>Stop hunting a prey expected to die from blood loss within {0} in-game hours</SmartHunter.ThresholdUntilDeath>
+  <SmartHunter.CountDowned>Also take into account when the prey is downed</SmartHunter.CountDowned>
+  <SmartHunter.CountDowned.Tooltip>On: hunters stop once blood loss is expected to down the prey within the time above. They come back to finish it off when it is downed.\n\nOff: only the death of the prey counts. Hunters shoot longer and use more ammunition, because a prey is downed long before it dies.</SmartHunter.CountDowned.Tooltip>
+  <!-- Only shown with Allow Tool. -->
+  <SmartHunter.UrgentHauling>Haul urgently, when they die:</SmartHunter.UrgentHauling>
+  <SmartHunter.UrgentHauling.AllAnimals>All animals</SmartHunter.UrgentHauling.AllAnimals>
+  <SmartHunter.UrgentHauling.AllExceptColonyAnimals>All animals, except those of the colony</SmartHunter.UrgentHauling.AllExceptColonyAnimals>
+  <SmartHunter.UrgentHauling.DesignatedPrey>Only prey designated for hunting</SmartHunter.UrgentHauling.DesignatedPrey>
+  <SmartHunter.UrgentHauling.None>None</SmartHunter.UrgentHauling.None>
+  <SmartHunter.RestoreDefaults>Restore the default settings</SmartHunter.RestoreDefaults>
+  <!-- {0} is a duration written by the game, such as "3 hours". -->
+  <SmartHunter.BleedingOut>will be downed in about {0}</SmartHunter.BleedingOut>
+  <SmartHunter.BleedingOutUntilDeath>will die in about {0}</SmartHunter.BleedingOutUntilDeath>
+
+  <!-- Test tools, shown in development mode only. -->
+  <SmartHunter.TestTools>Test tools (development mode)</SmartHunter.TestTools>
+  <SmartHunter.TestTools.Open>Open the test tools</SmartHunter.TestTools.Open>
+  <SmartHunter.TestTools.Open.Tooltip>Opens a window that sets up situations to test the mod.\n\nThis button is only shown when development mode is on.</SmartHunter.TestTools.Open.Tooltip>
+  <SmartHunter.TestTools.NeedGame>Load a game to use the test tools.</SmartHunter.TestTools.NeedGame>
+  <SmartHunter.TestTools.Warning>The test tools change the current game: they spawn prey, remove every wild animal from the map, set the time to 6 in the morning of the same day, heal colonists, end their mental breaks, change their weapons, ammunition, needs, schedules and work priorities, and restore the default settings of this mod. Save your game first, or use a test colony.\n\nOpen the test tools?</SmartHunter.TestTools.Warning>
+  <SmartHunter.TestTools.Description>Each test runs with one button, and shows its result within seconds: compare it with the expected result shown below, then start the next one. Starting a test resets everything, removes the wild animals from the map, heals and calms colonists, sets the time to 6 in the morning and ends the previous test.</SmartHunter.TestTools.Description>
+  <SmartHunter.TestTools.Reset>Reset everything</SmartHunter.TestTools.Reset>
+  <SmartHunter.TestTools.SpawnPeaceful>Spawn a peaceful prey</SmartHunter.TestTools.SpawnPeaceful>
+  <SmartHunter.TestTools.SpawnHostile>Spawn a hostile prey</SmartHunter.TestTools.SpawnHostile>
+  <SmartHunter.TestTools.ChooseCell>Click the cell where the prey spawns.</SmartHunter.TestTools.ChooseCell>
+  <SmartHunter.TestTools.ResetDone>Everything is reset. Hunters ready: {0}. Weapons given: {1}. Weapons refilled: {2}. Colonists unable to hunt: {3}.</SmartHunter.TestTools.ResetDone>
+  <SmartHunter.TestTools.NoHunter>Nothing to test: no colonist on this map can hunt. Colonists unable to hunt: {0}.</SmartHunter.TestTools.NoHunter>
+  <SmartHunter.TestTools.NoColonist>Nothing to test: there is no colonist on this map.</SmartHunter.TestTools.NoColonist>
+  <SmartHunter.TestTools.TooLate>Too late: the prey is already downed, dead or gone. Start the test again.</SmartHunter.TestTools.TooLate>
+
+  <!-- The tests of Docs/manual-tests.md. -->
+  <SmartHunter.Test.Left>1. Left when bleeding out</SmartHunter.Test.Left>
+  <SmartHunter.Test.Left.Expected>A hunter shoots the prey, then stops at the first wound, or after half an hour at most, and moves on to other work. The prey keeps its hunting designation.</SmartHunter.Test.Left.Expected>
+  <SmartHunter.Test.NotHunted>2. Not hunted until downed</SmartHunter.Test.NotHunted>
+  <SmartHunter.Test.NotHunted.Expected>No hunter takes the prey. Right-click it with a hunter selected: its hunt is unavailable, because it "will be downed in about 1 hour". One hour later it is downed: a hunter finishes it off and carries it to storage.</SmartHunter.Test.NotHunted.Expected>
+  <SmartHunter.Test.BleedingSlows>3. Hunted again when bleeding slows</SmartHunter.Test.BleedingSlows>
+  <SmartHunter.Test.BleedingSlows.Expected>No hunter takes the prey at first. After 10 seconds at normal speed, its bleeding slows by itself: a hunter takes it. Keep this window open until then.</SmartHunter.Test.BleedingSlows.Expected>
+  <SmartHunter.Test.MinorBleeding>4. Hunted with minor bleeding</SmartHunter.Test.MinorBleeding>
+  <SmartHunter.Test.MinorBleeding.Expected>A hunter hunts the prey as in the vanilla game.</SmartHunter.Test.MinorBleeding.Expected>
+  <SmartHunter.Test.Downed>5. Hunted when downed</SmartHunter.Test.Downed>
+  <SmartHunter.Test.Downed.Expected>A hunter comes to finish off the prey.</SmartHunter.Test.Downed.Expected>
+  <SmartHunter.Test.Hostile>6. Hostile prey still shot</SmartHunter.Test.Hostile>
+  <SmartHunter.Test.Hostile.Expected>The hunters keep shooting the prey although it is bleeding out, until it comes close enough to make them flee.</SmartHunter.Test.Hostile.Expected>
+  <SmartHunter.Test.Melee>7. Melee hunting</SmartHunter.Test.Melee>
+  <SmartHunter.Test.Melee.Expected>Turn on melee hunting in Combat Extended's settings first. The hunters attack the prey in melee until it is downed or dead, although it is bleeding out.</SmartHunter.Test.Melee.Expected>
+  <SmartHunter.Test.Threshold>8. Threshold</SmartHunter.Test.Threshold>
+  <SmartHunter.Test.Threshold.Expected>The threshold is now 0.25 hours: a hunter hunts the prey, although it will be downed in 3 hours. With the default threshold, it would be left as in test 2.</SmartHunter.Test.Threshold.Expected>
+  <SmartHunter.Test.Loading>9. Loading a save</SmartHunter.Test.Loading>
+  <SmartHunter.Test.Loading.Expected>The game pauses as soon as a hunter hunts the prey: save, load that save, then unpause. The hunter goes on hunting, then stops as in test 1. Keep this window open until the pause.</SmartHunter.Test.Loading.Expected>
+  <SmartHunter.Test.Loading.Save>Save now, then load that save.</SmartHunter.Test.Loading.Save>
+  <SmartHunter.Test.OutOfAmmunition>10. Out of ammunition</SmartHunter.Test.OutOfAmmunition>
+  <SmartHunter.Test.OutOfAmmunition.Expected>The hunters have two shots left. When a hunter has no ammunition left, the hunt ends without an error in the log.</SmartHunter.Test.OutOfAmmunition.Expected>
+  <SmartHunter.Test.UntilDeath>11. Only death counts</SmartHunter.Test.UntilDeath>
+  <SmartHunter.Test.UntilDeath.Expected>Being downed is no longer taken into account: a hunter hunts the prey, although it will be downed in 3 hours, then finishes it off.</SmartHunter.Test.UntilDeath.Expected>
+  <SmartHunter.Test.HaulUrgently>12. Corpse hauled urgently</SmartHunter.Test.HaulUrgently>
+  <SmartHunter.Test.HaulUrgently.Expected>The animal, which is no longer designated for hunting, dies by itself after 1 second. Its corpse is marked to be hauled urgently, and a colonist carries it to storage before other work. The mark is then gone.</SmartHunter.Test.HaulUrgently.Expected>
+  <SmartHunter.Test.NeverLeft>13. Bleeding prey not left</SmartHunter.Test.NeverLeft>
+  <SmartHunter.Test.NeverLeft.Expected>Leaving a prey that is bleeding out is turned off: a hunter hunts the prey as in the vanilla game, although it will be downed in 3 hours.</SmartHunter.Test.NeverLeft.Expected>
+  <SmartHunter.Test.NeedsAllowTool>Needs Allow Tool.</SmartHunter.Test.NeedsAllowTool>
+  <SmartHunter.Test.NeedsCombatExtended>Needs Combat Extended.</SmartHunter.Test.NeedsCombatExtended>
+  <SmartHunter.Test.NeedsAmmunition>Needs a mod that adds ammunition, with its ammunition setting on.</SmartHunter.Test.NeedsAmmunition>
+</LanguageData>

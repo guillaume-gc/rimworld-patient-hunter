@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using System.Linq;
-using PatientHunter.Logic;
+using SmartHunter.Logic;
 using RimWorld;
 using Verse;
 
-namespace PatientHunter;
+namespace SmartHunter;
 
-// Connects the hunting decision in PatientHunter.Logic to the game's pawns. Static data is read from the defs,
+// Connects the hunting decision in SmartHunter.Logic to the game's pawns. Static data is read from the defs,
 // which are loaded before this class is initialized.
 [StaticConstructorOnStartup]
 public static class HuntingRules
@@ -29,19 +29,20 @@ public static class HuntingRules
         MinBloodLossToDown = BloodLossCalculator.MinBloodLossToDown(stages, LethalBloodLoss);
     }
 
-    // True when the prey's time left is under the configured threshold, so hunting it further would only waste
+    // True when the player lets hunters leave a prey, and its time left is under the configured threshold, so hunting it further would only waste
     // ammunition. See HuntDecision for the exceptions.
     public static bool ShouldLeaveToBleedOut(Pawn prey, Pawn hunter) =>
-        HuntDecision.ShouldLeaveToBleedOut(new Situation(prey, hunter), PatientHunterMod.Settings.ThresholdTicks);
+        SmartHunterMod.Settings.LeaveBleedingPrey
+        && HuntDecision.ShouldLeaveToBleedOut(new Situation(prey, hunter), SmartHunterMod.Settings.ThresholdTicks);
 
     // Tells the player why a prey is left: its time left. The game's Health tab only shows the time until death, which
     // is much longer than the time until it is downed.
     internal static string BleedingOutReason(Pawn prey)
     {
         string timeLeft = TicksLeft(prey).ToStringTicksToPeriod(allowSeconds: false);
-        string key = PatientHunterMod.Settings.CountDowned
-            ? "PatientHunter.BleedingOut"
-            : "PatientHunter.BleedingOutUntilDeath";
+        string key = SmartHunterMod.Settings.CountDowned
+            ? "SmartHunter.BleedingOut"
+            : "SmartHunter.BleedingOutUntilDeath";
         return key.Translate(timeLeft);
     }
 
@@ -52,7 +53,7 @@ public static class HuntingRules
     internal static int TicksUntilDeath(Pawn prey) => TicksLeft(prey, untilDeath: true);
 
     // The time compared with the threshold.
-    private static int TicksLeft(Pawn prey) => TicksLeft(prey, untilDeath: !PatientHunterMod.Settings.CountDowned);
+    private static int TicksLeft(Pawn prey) => TicksLeft(prey, untilDeath: !SmartHunterMod.Settings.CountDowned);
 
     private static int TicksLeft(Pawn prey, bool untilDeath)
     {

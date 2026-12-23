@@ -1,4 +1,4 @@
-namespace PatientHunter.Logic;
+namespace SmartHunter.Logic;
 
 // What the hunting decision needs to know about a hunter and its prey. The game implements it on top of its pawns;
 // tests implement it with plain values. Each member is only read when the decision needs it.

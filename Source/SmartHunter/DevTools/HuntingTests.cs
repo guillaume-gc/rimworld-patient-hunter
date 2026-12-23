@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
-using static PatientHunter.DevTools.HuntingTestTools;
+using static SmartHunter.DevTools.HuntingTestTools;
 
-namespace PatientHunter.DevTools;
+namespace SmartHunter.DevTools;
 
 // A test of Docs/manual-tests.md that runs with one button. The player checks the expected result. start returns false
 // when the test cannot start, because there is no hunter.
@@ -43,42 +43,45 @@ public static class HuntingTests
     // Long enough to see that no hunter takes the prey: 10 seconds at normal speed.
     private const int TicksBeforeBleedingSlows = 600;
 
+    // Long enough to see the prey alive: 1 second at normal speed.
+    private const int TicksBeforeDeath = 60;
+
     public static readonly IReadOnlyList<HuntingTest> All =
     [
-        new("PatientHunter.Test.Left", "PatientHunter.Test.Left.Expected",
+        new("SmartHunter.Test.Left", "SmartHunter.Test.Left.Expected",
             map => Begin(map, PreyState.BleedingOut, JustAboveThreshold)),
 
-        new("PatientHunter.Test.NotHunted", "PatientHunter.Test.NotHunted.Expected",
+        new("SmartHunter.Test.NotHunted", "SmartHunter.Test.NotHunted.Expected",
             map => Begin(map, PreyState.BleedingOut, DownedSoon)),
 
-        new("PatientHunter.Test.BleedingSlows", "PatientHunter.Test.BleedingSlows.Expected",
+        new("SmartHunter.Test.BleedingSlows", "SmartHunter.Test.BleedingSlows.Expected",
             map => Begin(map, PreyState.BleedingOut, UnderThreshold))
         {
             NextIsDue = ticks => ticks >= TicksBeforeBleedingSlows,
             Next = SlowBleeding,
         },
 
-        new("PatientHunter.Test.MinorBleeding", "PatientHunter.Test.MinorBleeding.Expected",
+        new("SmartHunter.Test.MinorBleeding", "SmartHunter.Test.MinorBleeding.Expected",
             map => Begin(map, PreyState.MinorBleeding)),
 
-        new("PatientHunter.Test.Downed", "PatientHunter.Test.Downed.Expected",
+        new("SmartHunter.Test.Downed", "SmartHunter.Test.Downed.Expected",
             map => Begin(map, PreyState.Downed)),
 
-        new("PatientHunter.Test.Hostile", "PatientHunter.Test.Hostile.Expected",
+        new("SmartHunter.Test.Hostile", "SmartHunter.Test.Hostile.Expected",
             map => Begin(map, PreyState.BleedingOut, UnderThreshold, hostile: true)),
 
-        new("PatientHunter.Test.Melee", "PatientHunter.Test.Melee.Expected",
+        new("SmartHunter.Test.Melee", "SmartHunter.Test.Melee.Expected",
             map => Begin(map, PreyState.BleedingOut, UnderThreshold, weapon: MeleeWeapon))
         {
             CanRun = () => HunterAmmunition.UsesCombatExtended,
-            UnavailableKey = "PatientHunter.Test.NeedsCombatExtended",
+            UnavailableKey = "SmartHunter.Test.NeedsCombatExtended",
         },
 
-        new("PatientHunter.Test.Threshold", "PatientHunter.Test.Threshold.Expected",
+        new("SmartHunter.Test.Threshold", "SmartHunter.Test.Threshold.Expected",
             map => Begin(map, PreyState.BleedingOut, UnderThreshold,
-                thresholdTicks: PatientHunterSettings.MinThresholdTicks)),
+                thresholdTicks: SmartHunterSettings.MinThresholdTicks)),
 
-        new("PatientHunter.Test.Loading", "PatientHunter.Test.Loading.Expected",
+        new("SmartHunter.Test.Loading", "SmartHunter.Test.Loading.Expected",
             map => Begin(map, PreyState.BleedingOut, AboveThreshold))
         {
             // Pauses during the hunt, so that the save holds a hunt in progress.
@@ -86,20 +89,33 @@ public static class HuntingTests
             Next = () =>
             {
                 Find.TickManager.Pause();
-                Messages.Message("PatientHunter.Test.Loading.Save".Translate(), MessageTypeDefOf.CautionInput, historical: false);
+                Messages.Message("SmartHunter.Test.Loading.Save".Translate(), MessageTypeDefOf.CautionInput, historical: false);
             },
         },
 
         // A rifle for everyone: a weapon that hunters already had may not use ammunition.
-        new("PatientHunter.Test.OutOfAmmunition", "PatientHunter.Test.OutOfAmmunition.Expected",
+        new("SmartHunter.Test.OutOfAmmunition", "SmartHunter.Test.OutOfAmmunition.Expected",
             map => Begin(map, PreyState.Healthy, weapon: Rifle, fewShots: true))
         {
             CanRun = () => HunterAmmunition.IsUsedBy(Rifle),
-            UnavailableKey = "PatientHunter.Test.NeedsAmmunition",
+            UnavailableKey = "SmartHunter.Test.NeedsAmmunition",
         },
 
-        new("PatientHunter.Test.UntilDeath", "PatientHunter.Test.UntilDeath.Expected",
+        new("SmartHunter.Test.UntilDeath", "SmartHunter.Test.UntilDeath.Expected",
             map => Begin(map, PreyState.BleedingOut, UnderThreshold, countDowned: false)),
+
+        // Bleeding out, so that no hunter is hunting the prey when it dies.
+        new("SmartHunter.Test.HaulUrgently", "SmartHunter.Test.HaulUrgently.Expected",
+            map => Begin(map, PreyState.BleedingOut, UnderThreshold))
+        {
+            NextIsDue = ticks => ticks >= TicksBeforeDeath,
+            Next = KillUndesignatedPrey,
+            CanRun = () => UrgentHauling.IsActive,
+            UnavailableKey = "SmartHunter.Test.NeedsAllowTool",
+        },
+
+        new("SmartHunter.Test.NeverLeft", "SmartHunter.Test.NeverLeft.Expected",
+            map => Begin(map, PreyState.BleedingOut, UnderThreshold, leaveBleedingPrey: false)),
     ];
 
     private static HuntingTest pendingTest;
@@ -140,8 +156,9 @@ public static class HuntingTests
         bool hostile = false,
         string weapon = null,
         bool fewShots = false,
-        int thresholdTicks = PatientHunterSettings.DefaultThresholdTicks,
-        bool countDowned = PatientHunterSettings.DefaultCountDowned)
+        int thresholdTicks = SmartHunterSettings.DefaultThresholdTicks,
+        bool countDowned = SmartHunterSettings.DefaultCountDowned,
+        bool leaveBleedingPrey = SmartHunterSettings.DefaultLeaveBleedingPrey)
     {
         if (!Reset(map, weapon))
         {
@@ -156,8 +173,9 @@ public static class HuntingTests
             }
         }
 
-        PatientHunterMod.Settings.ThresholdTicks = thresholdTicks;
-        PatientHunterMod.Settings.CountDowned = countDowned;
+        SmartHunterMod.Settings.ThresholdTicks = thresholdTicks;
+        SmartHunterMod.Settings.CountDowned = countDowned;
+        SmartHunterMod.Settings.LeaveBleedingPrey = leaveBleedingPrey;
         SpawnPreyNearHunters(map, state, hostile, hoursUntilDowned);
         SendHunters(map);
         return true;

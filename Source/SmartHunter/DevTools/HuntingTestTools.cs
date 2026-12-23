@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using System.Linq;
-using PatientHunter.Logic;
+using SmartHunter.Logic;
 using RimWorld;
 using UnityEngine;
 using Verse;
 using Verse.AI;
 
-namespace PatientHunter.DevTools;
+namespace SmartHunter.DevTools;
 
 // What the tests of HuntingTests are made of: resetting the situation, setting up the hunters and spawning prey.
 public static class HuntingTestTools
@@ -73,7 +73,7 @@ public static class HuntingTestTools
             }
         }
 
-        PatientHunterMod.Settings.RestoreDefaults();
+        SmartHunterMod.Settings.RestoreDefaults();
         return SetUpHunters(map, weaponForAll, showResult);
     }
 
@@ -143,7 +143,7 @@ public static class HuntingTestTools
         Pawn prey = SpawnedPrey.LastOrDefault();
         if (!IsInCurrentGame(prey) || prey.Dead || prey.Downed)
         {
-            Messages.Message("PatientHunter.TestTools.TooLate".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+            Messages.Message("SmartHunter.TestTools.TooLate".Translate(), MessageTypeDefOf.RejectInput, historical: false);
             return;
         }
 
@@ -163,6 +163,23 @@ public static class HuntingTestTools
 
         hediffSet.DirtyCache();
         SendHunters(prey.Map);
+    }
+
+    // Kills the last spawned prey without a killer, once it is no longer designated for hunting, and makes the hunters look
+    // for work.
+    public static void KillUndesignatedPrey()
+    {
+        Pawn prey = SpawnedPrey.LastOrDefault();
+        if (!IsInCurrentGame(prey) || prey.Dead)
+        {
+            Messages.Message("SmartHunter.TestTools.TooLate".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+
+        Map map = prey.Map;
+        map.designationManager.TryRemoveDesignationOn(prey, DesignationDefOf.Hunt);
+        prey.Kill(null);
+        SendHunters(map);
     }
 
     // Whether a hunter has started to hunt the last spawned prey.
@@ -237,8 +254,8 @@ public static class HuntingTestTools
         {
             Messages.Message(
                 unableToHunt == 0
-                    ? "PatientHunter.TestTools.NoColonist".Translate()
-                    : "PatientHunter.TestTools.NoHunter".Translate(unableToHunt),
+                    ? "SmartHunter.TestTools.NoColonist".Translate()
+                    : "SmartHunter.TestTools.NoHunter".Translate(unableToHunt),
                 MessageTypeDefOf.RejectInput, historical: false);
             return false;
         }
@@ -266,7 +283,7 @@ public static class HuntingTestTools
         if (showResult)
         {
             Messages.Message(
-                "PatientHunter.TestTools.ResetDone".Translate(hunters.Count, weaponsGiven, weaponsRefilled, unableToHunt),
+                "SmartHunter.TestTools.ResetDone".Translate(hunters.Count, weaponsGiven, weaponsRefilled, unableToHunt),
                 MessageTypeDefOf.TaskCompletion, historical: false);
         }
 
@@ -407,7 +424,7 @@ public static class HuntingTestTools
     {
         string downed = Delay(HuntingRules.TicksUntilDowned(prey));
         string death = Delay(HuntingRules.TicksUntilDeath(prey));
-        Log.Message($"[Patient Hunter] Spawned {state} prey {prey.LabelShort}: " +
+        Log.Message($"[Smart Hunter] Spawned {state} prey {prey.LabelShort}: " +
                     $"bleed rate {prey.health.hediffSet.BleedRateTotal:0.###}/day, downed {prey.Downed}, dead {prey.Dead}, " +
                     $"expected to be downed {downed}, to die {death}.");
     }

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace PatientHunter.Logic;
+namespace SmartHunter.Logic;
 
 // Blood loss arithmetic, kept free of game types so that it can be unit tested. The numbers mirror the vanilla game;
 // Docs/game-internals.md describes where they come from, and Docs/glossary.md defines the words used here.

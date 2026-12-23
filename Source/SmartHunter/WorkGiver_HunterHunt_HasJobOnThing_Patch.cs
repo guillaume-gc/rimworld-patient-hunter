@@ -3,7 +3,7 @@ using RimWorld;
 using Verse;
 using Verse.AI;
 
-namespace PatientHunter;
+namespace SmartHunter;
 
 // Keeps hunters away from a prey that is bleeding out. The prey keeps its hunting designation, so its corpse is
 // not forbidden to haulers when it dies. Combat Extended's work giver inherits this method without overriding it.

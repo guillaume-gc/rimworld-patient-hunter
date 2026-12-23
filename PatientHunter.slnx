@@ -1,4 +1,0 @@
-<Solution>
-  <Project Path="Source/PatientHunter/PatientHunter.csproj" />
-  <Project Path="Source/PatientHunter.Tests/PatientHunter.Tests.csproj" />
-</Solution>

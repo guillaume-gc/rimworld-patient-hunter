@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using Xunit;
 
-namespace PatientHunter.Tests;
+namespace SmartHunter.Tests;
 
 // The game shows the name of a text that is missing, or its English version, without any error. The project file copies
 // the languages and the mod's sources next to the tests.
@@ -79,7 +79,7 @@ public partial class TranslationTests
         Parameter().Matches(text).Select(match => match.Value).ToHashSet();
 
     [GeneratedRegex("""
-                    "(PatientHunter\.[A-Za-z.]+)"
+                    "(SmartHunter\.[A-Za-z.]+)"
                     """)]
     private static partial Regex KeyInCode();
 

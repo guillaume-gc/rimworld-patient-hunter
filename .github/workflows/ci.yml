@@ -18,6 +18,6 @@ jobs:
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: 10.0.x
-      - run: dotnet restore PatientHunter.slnx --locked-mode
-      - run: dotnet build PatientHunter.slnx -c Release --no-restore
-      - run: dotnet test --solution PatientHunter.slnx -c Release --no-build
+      - run: dotnet restore SmartHunter.slnx --locked-mode
+      - run: dotnet build SmartHunter.slnx -c Release --no-restore
+      - run: dotnet test --solution SmartHunter.slnx -c Release --no-build

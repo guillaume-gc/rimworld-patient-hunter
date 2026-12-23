@@ -1,14 +1,14 @@
 using HarmonyLib;
 using Verse;
 
-namespace PatientHunter;
+namespace SmartHunter;
 
 // Applies the mod's Harmony patches once, when the game starts.
 [StaticConstructorOnStartup]
 public static class HarmonyInit
 {
     // The mod's package id, as in About.xml. Harmony records it as the owner of the patches.
-    public const string ModId = "gc.patienthunter";
+    public const string ModId = "gc.smarthunter";
 
     static HarmonyInit()
     {

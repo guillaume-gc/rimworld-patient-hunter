@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Patient Hunter is a RimWorld mod that saves ammunition when hunting. Its expected behaviour is described in `README.md`.
+Smart Hunter is a RimWorld mod that makes hunting smarter, with features that can each be turned off: leaving a prey that is bleeding out, and hauling corpses urgently. Its expected behaviour is described in `README.md`.
 
 ## Rules
 

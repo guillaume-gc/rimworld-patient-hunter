@@ -2,7 +2,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace PatientHunter.DevTools;
+namespace SmartHunter.DevTools;
 
 // The window with a button for each test of HuntingTests. It stays open without pausing the game or blocking the map, so
 // that the player can watch the test and read its expected result.
@@ -27,7 +27,7 @@ public class TestToolsWindow : Window
 
     private TestToolsWindow()
     {
-        optionalTitle = "PatientHunter.TestTools".Translate();
+        optionalTitle = "SmartHunter.TestTools".Translate();
         doCloseX = true;
         draggable = true;
         forcePause = false;
@@ -43,10 +43,10 @@ public class TestToolsWindow : Window
         Map map = CurrentMap;
         if (map == null)
         {
-            listing.Label("PatientHunter.TestTools.NeedGame".Translate());
+            listing.Label("SmartHunter.TestTools.NeedGame".Translate());
         }
 
-        if (Button(listing, "PatientHunter.TestTools.Open", map, "PatientHunter.TestTools.Open.Tooltip"))
+        if (Button(listing, "SmartHunter.TestTools.Open", map, "SmartHunter.TestTools.Open.Tooltip"))
         {
             if (WarnedGame.TryGetTarget(out Game game) && game == Current.Game)
             {
@@ -55,7 +55,7 @@ public class TestToolsWindow : Window
             else
             {
                 Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
-                    "PatientHunter.TestTools.Warning".Translate(), Open, destructive: true));
+                    "SmartHunter.TestTools.Warning".Translate(), Open, destructive: true));
             }
         }
     }
@@ -66,9 +66,9 @@ public class TestToolsWindow : Window
         listing.Begin(inRect);
 
         Map map = CurrentMap;
-        listing.Label("PatientHunter.TestTools.Description".Translate());
+        listing.Label("SmartHunter.TestTools.Description".Translate());
 
-        if (Button(listing, "PatientHunter.TestTools.Reset", map))
+        if (Button(listing, "SmartHunter.TestTools.Reset", map))
         {
             currentTest = null;
             HuntingTests.Cancel();
@@ -76,8 +76,8 @@ public class TestToolsWindow : Window
         }
 
         (Rect left, Rect right) = Columns(listing);
-        SpawnButton(left, "PatientHunter.TestTools.SpawnPeaceful", map, hostile: false);
-        SpawnButton(right, "PatientHunter.TestTools.SpawnHostile", map, hostile: true);
+        SpawnButton(left, "SmartHunter.TestTools.SpawnPeaceful", map, hostile: false);
+        SpawnButton(right, "SmartHunter.TestTools.SpawnHostile", map, hostile: true);
         listing.GapLine();
 
         for (int i = 0; i < HuntingTests.All.Count; i += 2)
@@ -146,7 +146,7 @@ public class TestToolsWindow : Window
             return;
         }
 
-        Messages.Message("PatientHunter.TestTools.ChooseCell".Translate(), MessageTypeDefOf.SilentInput, historical: false);
+        Messages.Message("SmartHunter.TestTools.ChooseCell".Translate(), MessageTypeDefOf.SilentInput, historical: false);
         // The player can switch to another map before clicking: spawn on the map that was clicked.
         Find.Targeter.BeginTargeting(
             TargetingParameters.ForCell(),

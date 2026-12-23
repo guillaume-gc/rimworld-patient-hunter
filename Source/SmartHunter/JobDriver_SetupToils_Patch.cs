@@ -3,7 +3,7 @@ using RimWorld;
 using Verse;
 using Verse.AI;
 
-namespace PatientHunter;
+namespace SmartHunter;
 
 // SetupToils runs for every job driver when its job starts and when a save is loaded. Patching it, rather than a
 // specific driver, covers the vanilla hunt driver as well as the one Combat Extended replaces it with.

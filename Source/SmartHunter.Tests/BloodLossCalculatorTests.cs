@@ -1,7 +1,7 @@
-using PatientHunter.Logic;
+using SmartHunter.Logic;
 using Xunit;
 
-namespace PatientHunter.Tests;
+namespace SmartHunter.Tests;
 
 public class BloodLossCalculatorTests
 {

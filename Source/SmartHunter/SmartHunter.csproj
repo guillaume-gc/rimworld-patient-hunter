@@ -5,8 +5,8 @@
     <LangVersion>latest</LangVersion>
     <!-- A warning can be a real problem, such as a game method that became obsolete: do not let it go unnoticed. -->
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <RootNamespace>PatientHunter</RootNamespace>
-    <AssemblyName>PatientHunter</AssemblyName>
+    <RootNamespace>SmartHunter</RootNamespace>
+    <AssemblyName>SmartHunter</AssemblyName>
     <OutputPath>../../1.7/Assemblies/</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GenerateDependencyFile>false</GenerateDependencyFile>

@@ -5,7 +5,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace PatientHunter.DevTools;
+namespace SmartHunter.DevTools;
 
 // Fills or empties the weapons of hunters, for the ammunition mods that this mod supports. Each one is recognized
 // by the comp it adds to weapons: without any of them, as in the vanilla game, nothing is done.
@@ -109,7 +109,7 @@ public static class HunterAmmunition
     }
 
     private static void WarnCombatExtendedChanged() =>
-        Log.Warning("[Patient Hunter] Combat Extended has changed: the test tools cannot change its ammunition.");
+        Log.Warning("[Smart Hunter] Combat Extended has changed: the test tools cannot change its ammunition.");
 
     // Yayo's Combat 3 gives weapons the game's own reloadable comp, empty when a weapon is made during a game.
     private static bool RefillReloadable(CompApparelReloadable reloadable)

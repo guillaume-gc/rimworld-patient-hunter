@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SmartHunter.SettingsCategory>Smart Hunter</SmartHunter.SettingsCategory>
+  <SmartHunter.LeaveBleedingPrey>Laisser une proie qui se vide de son sang</SmartHunter.LeaveBleedingPrey>
+  <SmartHunter.LeaveBleedingPrey.Tooltip>Coché : les chasseurs arrêtent de chasser une proie qui perd assez de sang pour être bientôt à terre ou mourir, et reviennent une fois qu'elle est à terre.\n\nDécoché : les chasseurs chassent toutes les proies comme dans le jeu de base.</SmartHunter.LeaveBleedingPrey.Tooltip>
+  <SmartHunter.Threshold>Ne plus chasser une proie qui devrait être à terre à cause de sa perte de sang en moins de {0} heures de jeu</SmartHunter.Threshold>
+  <SmartHunter.ThresholdUntilDeath>Ne plus chasser une proie qui devrait mourir de sa perte de sang en moins de {0} heures de jeu</SmartHunter.ThresholdUntilDeath>
+  <SmartHunter.CountDowned>Prendre aussi en compte la mise à terre de la proie</SmartHunter.CountDowned>
+  <SmartHunter.CountDowned.Tooltip>Coché : les chasseurs s'arrêtent quand la perte de sang devrait mettre la proie à terre dans le délai ci-dessus. Ils reviennent l'achever une fois à terre.\n\nDécoché : seule la mort de la proie compte. Les chasseurs tirent plus longtemps et utilisent plus de munitions, car une proie est à terre bien avant de mourir.</SmartHunter.CountDowned.Tooltip>
+  <!-- Only shown with Allow Tool. -->
+  <SmartHunter.UrgentHauling>Transporter en urgence, à leur mort :</SmartHunter.UrgentHauling>
+  <SmartHunter.UrgentHauling.AllAnimals>Tous les animaux</SmartHunter.UrgentHauling.AllAnimals>
+  <SmartHunter.UrgentHauling.AllExceptColonyAnimals>Tous les animaux, sauf ceux de la colonie</SmartHunter.UrgentHauling.AllExceptColonyAnimals>
+  <SmartHunter.UrgentHauling.DesignatedPrey>Seulement les proies désignées pour la chasse</SmartHunter.UrgentHauling.DesignatedPrey>
+  <SmartHunter.UrgentHauling.None>Aucun</SmartHunter.UrgentHauling.None>
+  <SmartHunter.RestoreDefaults>Rétablir les réglages par défaut</SmartHunter.RestoreDefaults>
+  <!-- {0} is a duration written by the game, such as "3 hours". -->
+  <SmartHunter.BleedingOut>sera à terre dans environ {0}</SmartHunter.BleedingOut>
+  <SmartHunter.BleedingOutUntilDeath>mourra dans environ {0}</SmartHunter.BleedingOutUntilDeath>
+
+  <!-- Test tools, shown in development mode only. -->
+  <SmartHunter.TestTools>Outils de test (mode développement)</SmartHunter.TestTools>
+  <SmartHunter.TestTools.Open>Ouvrir les outils de test</SmartHunter.TestTools.Open>
+  <SmartHunter.TestTools.Open.Tooltip>Ouvre une fenêtre qui prépare des situations pour tester le mod.\n\nCe bouton n'est affiché que si le mode développement est activé.</SmartHunter.TestTools.Open.Tooltip>
+  <SmartHunter.TestTools.NeedGame>Chargez une partie pour utiliser les outils de test.</SmartHunter.TestTools.NeedGame>
+  <SmartHunter.TestTools.Warning>Les outils de test modifient la partie en cours : ils créent des proies, retirent tous les animaux sauvages de la carte, remettent l'heure à 6 h du matin le même jour, soignent les colons, arrêtent leurs crises mentales, changent leurs armes, leurs munitions, leurs besoins, leurs emplois du temps et leurs priorités de travail, et rétablissent les réglages par défaut de ce mod. Sauvegardez d'abord votre partie, ou utilisez une colonie de test.\n\nOuvrir les outils de test ?</SmartHunter.TestTools.Warning>
+  <SmartHunter.TestTools.Description>Chaque test se lance avec un seul bouton et montre son résultat en quelques secondes : comparez-le avec le résultat attendu affiché plus bas, puis lancez le suivant. Lancer un test réinitialise tout, retire les animaux sauvages de la carte, soigne et calme les colons, remet l'heure à 6 h du matin et arrête le test précédent.</SmartHunter.TestTools.Description>
+  <SmartHunter.TestTools.Reset>Tout réinitialiser</SmartHunter.TestTools.Reset>
+  <SmartHunter.TestTools.SpawnPeaceful>Créer une proie pacifique</SmartHunter.TestTools.SpawnPeaceful>
+  <SmartHunter.TestTools.SpawnHostile>Créer une proie hostile</SmartHunter.TestTools.SpawnHostile>
+  <SmartHunter.TestTools.ChooseCell>Cliquez sur la case où la proie doit apparaître.</SmartHunter.TestTools.ChooseCell>
+  <SmartHunter.TestTools.ResetDone>Tout est réinitialisé. Chasseurs prêts : {0}. Armes données : {1}. Armes rechargées : {2}. Colons incapables de chasser : {3}.</SmartHunter.TestTools.ResetDone>
+  <SmartHunter.TestTools.NoHunter>Rien à tester : aucun colon sur cette carte ne peut chasser. Colons incapables de chasser : {0}.</SmartHunter.TestTools.NoHunter>
+  <SmartHunter.TestTools.NoColonist>Rien à tester : il n'y a aucun colon sur cette carte.</SmartHunter.TestTools.NoColonist>
+  <SmartHunter.TestTools.TooLate>Trop tard : la proie est déjà à terre, morte ou partie. Relancez le test.</SmartHunter.TestTools.TooLate>
+
+  <!-- The tests of Docs/manual-tests.md. -->
+  <SmartHunter.Test.Left>1. Laissée quand elle se vide de son sang</SmartHunter.Test.Left>
+  <SmartHunter.Test.Left.Expected>Un chasseur tire sur la proie, puis s'arrête à la première blessure, ou après une demi-heure au plus, et passe à autre chose. La proie garde sa désignation de chasse.</SmartHunter.Test.Left.Expected>
+  <SmartHunter.Test.NotHunted>2. Pas chassée avant d'être à terre</SmartHunter.Test.NotHunted>
+  <SmartHunter.Test.NotHunted.Expected>Aucun chasseur ne prend la proie. Clic droit dessus avec un chasseur sélectionné : sa chasse est indisponible, car elle « sera à terre dans environ 1 heure ». Une heure plus tard, elle est à terre : un chasseur l'achève et la rapporte au stockage.</SmartHunter.Test.NotHunted.Expected>
+  <SmartHunter.Test.BleedingSlows>3. Chassée à nouveau si elle saigne moins</SmartHunter.Test.BleedingSlows>
+  <SmartHunter.Test.BleedingSlows.Expected>Aucun chasseur ne prend la proie au début. Après 10 secondes en vitesse normale, son saignement ralentit tout seul : un chasseur la prend. Gardez cette fenêtre ouverte jusque-là.</SmartHunter.Test.BleedingSlows.Expected>
+  <SmartHunter.Test.MinorBleeding>4. Chassée avec un saignement mineur</SmartHunter.Test.MinorBleeding>
+  <SmartHunter.Test.MinorBleeding.Expected>Un chasseur chasse la proie comme dans le jeu de base.</SmartHunter.Test.MinorBleeding.Expected>
+  <SmartHunter.Test.Downed>5. Chassée quand elle est à terre</SmartHunter.Test.Downed>
+  <SmartHunter.Test.Downed.Expected>Un chasseur vient achever la proie.</SmartHunter.Test.Downed.Expected>
+  <SmartHunter.Test.Hostile>6. Hostile : toujours visée</SmartHunter.Test.Hostile>
+  <SmartHunter.Test.Hostile.Expected>Les chasseurs continuent de tirer sur la proie, même si elle se vide de son sang, jusqu'à ce qu'elle soit assez proche pour les faire fuir.</SmartHunter.Test.Hostile.Expected>
+  <SmartHunter.Test.Melee>7. Chasse en mêlée</SmartHunter.Test.Melee>
+  <SmartHunter.Test.Melee.Expected>Activez d'abord la chasse en mêlée dans les réglages de Combat Extended. Les chasseurs attaquent la proie en mêlée jusqu'à ce qu'elle soit à terre ou morte, même si elle se vide de son sang.</SmartHunter.Test.Melee.Expected>
+  <SmartHunter.Test.Threshold>8. Seuil</SmartHunter.Test.Threshold>
+  <SmartHunter.Test.Threshold.Expected>Le seuil est maintenant de 0,25 heure : un chasseur chasse la proie, même si elle sera à terre dans 3 heures. Avec le seuil par défaut, elle serait laissée comme dans le test 2.</SmartHunter.Test.Threshold.Expected>
+  <SmartHunter.Test.Loading>9. Chargement d'une sauvegarde</SmartHunter.Test.Loading>
+  <SmartHunter.Test.Loading.Expected>Le jeu se met en pause dès qu'un chasseur chasse la proie : sauvegardez, chargez cette sauvegarde, puis enlevez la pause. Le chasseur continue la chasse, puis s'arrête comme dans le test 1. Gardez cette fenêtre ouverte jusqu'à la pause.</SmartHunter.Test.Loading.Expected>
+  <SmartHunter.Test.Loading.Save>Sauvegardez maintenant, puis chargez cette sauvegarde.</SmartHunter.Test.Loading.Save>
+  <SmartHunter.Test.OutOfAmmunition>10. Plus de munitions</SmartHunter.Test.OutOfAmmunition>
+  <SmartHunter.Test.OutOfAmmunition.Expected>Il reste deux tirs aux chasseurs. Quand un chasseur n'a plus de munitions, la chasse se termine sans erreur dans le journal.</SmartHunter.Test.OutOfAmmunition.Expected>
+  <SmartHunter.Test.UntilDeath>11. Seule la mort compte</SmartHunter.Test.UntilDeath>
+  <SmartHunter.Test.UntilDeath.Expected>La mise à terre n'est plus prise en compte : un chasseur chasse la proie, même si elle sera à terre dans 3 heures, puis l'achève.</SmartHunter.Test.UntilDeath.Expected>
+  <SmartHunter.Test.HaulUrgently>12. Corps transporté en urgence</SmartHunter.Test.HaulUrgently>
+  <SmartHunter.Test.HaulUrgently.Expected>L'animal, qui n'est plus désigné pour la chasse, meurt tout seul après 1 seconde. Son corps est marqué à transporter en urgence, et un colon le porte au stockage avant tout autre travail. La marque disparaît ensuite.</SmartHunter.Test.HaulUrgently.Expected>
+  <SmartHunter.Test.NeverLeft>13. Proie qui saigne non laissée</SmartHunter.Test.NeverLeft>
+  <SmartHunter.Test.NeverLeft.Expected>Laisser une proie qui se vide de son sang est désactivé : un chasseur chasse la proie comme dans le jeu de base, même si elle sera à terre dans 3 heures.</SmartHunter.Test.NeverLeft.Expected>
+  <SmartHunter.Test.NeedsAllowTool>Nécessite Allow Tool.</SmartHunter.Test.NeedsAllowTool>
+  <SmartHunter.Test.NeedsCombatExtended>Nécessite Combat Extended.</SmartHunter.Test.NeedsCombatExtended>
+  <SmartHunter.Test.NeedsAmmunition>Nécessite un mod qui ajoute des munitions, avec son réglage de munitions activé.</SmartHunter.Test.NeedsAmmunition>
+</LanguageData>

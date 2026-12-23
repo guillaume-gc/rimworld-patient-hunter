@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Source/SmartHunter/SmartHunter.csproj" />
+  <Project Path="Source/SmartHunter.Tests/SmartHunter.Tests.csproj" />
+</Solution>

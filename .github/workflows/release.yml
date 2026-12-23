@@ -51,30 +51,30 @@ jobs:
 
       # Packages must match packages.lock.json.
       - name: Restore
-        run: dotnet restore PatientHunter.slnx --locked-mode
+        run: dotnet restore SmartHunter.slnx --locked-mode
 
       # The build stamps the version from About/About.xml on the assembly.
       - name: Build
-        run: dotnet build PatientHunter.slnx -c Release --no-restore
+        run: dotnet build SmartHunter.slnx -c Release --no-restore
 
       - name: Test
-        run: dotnet test --solution PatientHunter.slnx -c Release --no-build
+        run: dotnet test --solution SmartHunter.slnx -c Release --no-build
 
       - name: Package
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          mod="dist/PatientHunter"
+          mod="dist/SmartHunter"
           mkdir -p "$mod/1.7/Assemblies"
           cp -r About Languages LICENSE "$mod/"
-          cp 1.7/Assemblies/PatientHunter.dll "$mod/1.7/Assemblies/"
-          (cd dist && zip -r "PatientHunter-${VERSION}.zip" PatientHunter)
+          cp 1.7/Assemblies/SmartHunter.dll "$mod/1.7/Assemblies/"
+          (cd dist && zip -r "SmartHunter-${VERSION}.zip" SmartHunter)
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: package
           path: |
-            dist/PatientHunter-${{ steps.version.outputs.version }}.zip
+            dist/SmartHunter-${{ steps.version.outputs.version }}.zip
             dist/notes.md
           if-no-files-found: error
 
@@ -100,8 +100,8 @@ jobs:
           if [[ "$VERSION" == 0.* ]]; then
             prerelease=(--prerelease)
           fi
-          gh release create "$GITHUB_REF_NAME" "PatientHunter-${VERSION}.zip" \
-            --title "Patient Hunter ${VERSION}" \
+          gh release create "$GITHUB_REF_NAME" "SmartHunter-${VERSION}.zip" \
+            --title "Smart Hunter ${VERSION}" \
             --notes-file notes.md \
             --verify-tag \
             ${prerelease[@]+"${prerelease[@]}"}
