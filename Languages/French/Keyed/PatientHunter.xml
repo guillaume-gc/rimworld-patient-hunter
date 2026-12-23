@@ -5,6 +5,7 @@
   <PatientHunter.ThresholdUntilDeath>Ne plus chasser une proie qui devrait mourir de sa perte de sang en moins de {0} heures de jeu</PatientHunter.ThresholdUntilDeath>
   <PatientHunter.CountDowned>Prendre aussi en compte la mise à terre de la proie</PatientHunter.CountDowned>
   <PatientHunter.CountDowned.Tooltip>Coché : les chasseurs s'arrêtent quand la perte de sang devrait mettre la proie à terre dans le délai ci-dessus. Ils reviennent l'achever une fois à terre.\n\nDécoché : seule la mort de la proie compte. Les chasseurs tirent plus longtemps et utilisent plus de munitions, car une proie est à terre bien avant de mourir.</PatientHunter.CountDowned.Tooltip>
+  <PatientHunter.RestoreDefaults>Rétablir les réglages par défaut</PatientHunter.RestoreDefaults>
   <!-- {0} is a duration written by the game, such as "3 hours". -->
   <PatientHunter.BleedingOut>sera à terre dans environ {0}</PatientHunter.BleedingOut>
   <PatientHunter.BleedingOutUntilDeath>mourra dans environ {0}</PatientHunter.BleedingOutUntilDeath>
@@ -13,21 +14,46 @@
   <PatientHunter.TestTools>Outils de test (mode développement)</PatientHunter.TestTools>
   <PatientHunter.TestTools.Open>Ouvrir les outils de test</PatientHunter.TestTools.Open>
   <PatientHunter.TestTools.Open.Tooltip>Ouvre une fenêtre qui prépare des situations pour tester le mod.\n\nCe bouton n'est affiché que si le mode développement est activé.</PatientHunter.TestTools.Open.Tooltip>
-  <PatientHunter.TestTools.Warning>Les outils de test modifient la partie en cours : ils font apparaître des créatures, donnent des armes aux colons et changent leurs priorités de travail. Sauvegardez d'abord votre partie, ou utilisez une colonie de test.\n\nOuvrir les outils de test ?</PatientHunter.TestTools.Warning>
-  <PatientHunter.TestTools.Description>Prépare les situations des tests manuels sur la carte actuelle. Les proies créées sont désignées pour la chasse ; chacune est décrite dans le journal de débogage.</PatientHunter.TestTools.Description>
-  <PatientHunter.TestTools.PeacefulPrey>Proies pacifiques : des élans au lieu de muffalos</PatientHunter.TestTools.PeacefulPrey>
   <PatientHunter.TestTools.NeedGame>Chargez une partie pour utiliser les outils de test.</PatientHunter.TestTools.NeedGame>
-  <PatientHunter.TestTools.SetUpTest>Préparer le test de chasse et le sauvegarder</PatientHunter.TestTools.SetUpTest>
-  <PatientHunter.TestTools.SetUpHunters>Préparer les chasseurs</PatientHunter.TestTools.SetUpHunters>
-  <PatientHunter.TestTools.SpawnHealthy>Créer une proie en bonne santé</PatientHunter.TestTools.SpawnHealthy>
-  <PatientHunter.TestTools.SpawnBleedingOut>Créer une proie qui se vide de son sang</PatientHunter.TestTools.SpawnBleedingOut>
-  <PatientHunter.TestTools.SpawnMinorBleeding>Créer une proie avec un saignement mineur</PatientHunter.TestTools.SpawnMinorBleeding>
-  <PatientHunter.TestTools.SpawnDowned>Créer une proie à terre</PatientHunter.TestTools.SpawnDowned>
-  <PatientHunter.TestTools.SpawnHostileBleedingOut>Créer une proie hostile qui se vide de son sang</PatientHunter.TestTools.SpawnHostileBleedingOut>
+  <PatientHunter.TestTools.Warning>Les outils de test modifient la partie en cours : ils créent et retirent des proies, changent les armes, les munitions, les besoins et les priorités de travail des colons, et rétablissent les réglages par défaut de ce mod. Sauvegardez d'abord votre partie, ou utilisez une colonie de test.\n\nOuvrir les outils de test ?</PatientHunter.TestTools.Warning>
+  <PatientHunter.TestTools.Description>Chaque test réinitialise tout, puis prépare sa situation près des chasseurs. Regardez ce qui se passe, et comparez avec le résultat attendu affiché plus bas.</PatientHunter.TestTools.Description>
+  <PatientHunter.TestTools.Reset>Tout réinitialiser</PatientHunter.TestTools.Reset>
+  <PatientHunter.TestTools.SpawnPeaceful>Créer une proie pacifique</PatientHunter.TestTools.SpawnPeaceful>
+  <PatientHunter.TestTools.SpawnHostile>Créer une proie hostile</PatientHunter.TestTools.SpawnHostile>
   <PatientHunter.TestTools.ChooseCell>Cliquez sur la case où la proie doit apparaître.</PatientHunter.TestTools.ChooseCell>
-  <PatientHunter.TestTools.SetUpDone>Test de chasse préparé et sauvegardé sous le nom {0}.</PatientHunter.TestTools.SetUpDone>
-  <PatientHunter.TestTools.HuntersSetUp>Chasseurs prêts : {0}. Priorités de chasse modifiées : {1}. Fusils donnés : {2}. Armes rechargées : {3}. Colons incapables de chasser : {4}.</PatientHunter.TestTools.HuntersSetUp>
-  <PatientHunter.TestTools.HuntersAlreadySetUp>Rien à faire : tous les colons capables de chasser ont déjà la chasse activée et une arme à distance. Chasseurs : {0}. Colons incapables de chasser : {1}.</PatientHunter.TestTools.HuntersAlreadySetUp>
-  <PatientHunter.TestTools.NoHunter>Rien n'a été fait : aucun colon sur cette carte ne peut chasser. Colons incapables de chasser : {0}.</PatientHunter.TestTools.NoHunter>
-  <PatientHunter.TestTools.NoColonist>Rien n'a été fait : il n'y a aucun colon sur cette carte.</PatientHunter.TestTools.NoColonist>
+  <PatientHunter.TestTools.ResetDone>Tout est réinitialisé. Chasseurs prêts : {0}. Armes données : {1}. Armes rechargées : {2}. Colons incapables de chasser : {3}.</PatientHunter.TestTools.ResetDone>
+  <PatientHunter.TestTools.NoHunter>Rien à tester : aucun colon sur cette carte ne peut chasser. Colons incapables de chasser : {0}.</PatientHunter.TestTools.NoHunter>
+  <PatientHunter.TestTools.NoColonist>Rien à tester : il n'y a aucun colon sur cette carte.</PatientHunter.TestTools.NoColonist>
+  <PatientHunter.TestTools.TooLate>Trop tard : la proie est déjà à terre, morte ou partie. Relancez le test.</PatientHunter.TestTools.TooLate>
+
+  <!-- The tests of Docs/manual-tests.md. -->
+  <PatientHunter.Test.Left>1. Laissée quand elle se vide de son sang</PatientHunter.Test.Left>
+  <PatientHunter.Test.Left.Expected>Le chasseur tire sur la proie, puis s'arrête quand elle devrait être à terre en moins de 6 heures, et passe à autre chose. La proie garde sa désignation de chasse.</PatientHunter.Test.Left.Expected>
+  <PatientHunter.Test.NotHunted>2. Pas chassée avant d'être à terre</PatientHunter.Test.NotHunted>
+  <PatientHunter.Test.NotHunted.Expected>Aucun chasseur ne prend la proie. Clic droit dessus avec un chasseur sélectionné : sa chasse est indisponible, car elle « sera à terre dans environ 3 heures ». Une fois à terre, un chasseur l'achève et la rapporte au stockage.</PatientHunter.Test.NotHunted.Expected>
+  <PatientHunter.Test.BleedingSlows>3. Chassée à nouveau si elle saigne moins</PatientHunter.Test.BleedingSlows>
+  <PatientHunter.Test.BleedingSlows.Expected>Aucun chasseur ne prend la proie. Utilisez ensuite le bouton ci-dessous avant qu'elle soit à terre : un chasseur la prend.</PatientHunter.Test.BleedingSlows.Expected>
+  <PatientHunter.Test.BleedingSlows.Next>Ralentir le saignement</PatientHunter.Test.BleedingSlows.Next>
+  <PatientHunter.Test.MinorBleeding>4. Chassée avec un saignement mineur</PatientHunter.Test.MinorBleeding>
+  <PatientHunter.Test.MinorBleeding.Expected>Un chasseur chasse la proie comme dans le jeu de base.</PatientHunter.Test.MinorBleeding.Expected>
+  <PatientHunter.Test.Downed>5. Chassée quand elle est à terre</PatientHunter.Test.Downed>
+  <PatientHunter.Test.Downed.Expected>Un chasseur vient achever la proie.</PatientHunter.Test.Downed.Expected>
+  <PatientHunter.Test.Hostile>6. Hostile : toujours visée</PatientHunter.Test.Hostile>
+  <PatientHunter.Test.Hostile.Expected>Les chasseurs continuent de tirer sur la proie, même si elle se vide de son sang, jusqu'à ce qu'elle soit assez proche pour les faire fuir.</PatientHunter.Test.Hostile.Expected>
+  <PatientHunter.Test.Melee>7. Chasse en mêlée</PatientHunter.Test.Melee>
+  <PatientHunter.Test.Melee.Expected>Activez d'abord la chasse en mêlée dans les réglages de Combat Extended. Les chasseurs attaquent la proie en mêlée jusqu'à ce qu'elle soit à terre ou morte, même si elle se vide de son sang.</PatientHunter.Test.Melee.Expected>
+  <PatientHunter.Test.Burst>8. Arrêt pendant une rafale</PatientHunter.Test.Burst>
+  <PatientHunter.Test.Burst.Expected>Comme le test 1, avec une arme à rafales : la rafale en cours se termine, puis le chasseur arrête de viser la proie.</PatientHunter.Test.Burst.Expected>
+  <PatientHunter.Test.Threshold>9. Seuil</PatientHunter.Test.Threshold>
+  <PatientHunter.Test.Threshold.Expected>Le seuil est maintenant de 0,25 heure : le chasseur tire bien plus longtemps que dans le test 1. Utilisez ensuite le bouton ci-dessous : avec 12 heures, il s'arrête bien plus tôt.</PatientHunter.Test.Threshold.Expected>
+  <PatientHunter.Test.Threshold.Next>Suite : seuil de 12 heures</PatientHunter.Test.Threshold.Next>
+  <PatientHunter.Test.Loading>10. Chargement d'une sauvegarde</PatientHunter.Test.Loading>
+  <PatientHunter.Test.Loading.Expected>Sauvegardez pendant qu'un chasseur tire sur la proie, puis chargez cette sauvegarde. Le chasseur s'arrête toujours comme dans le test 1.</PatientHunter.Test.Loading.Expected>
+  <PatientHunter.Test.OutOfAmmunition>11. Plus de munitions</PatientHunter.Test.OutOfAmmunition>
+  <PatientHunter.Test.OutOfAmmunition.Expected>Il reste deux tirs aux chasseurs. Quand un chasseur n'a plus de munitions, la chasse se termine sans erreur dans le journal.</PatientHunter.Test.OutOfAmmunition.Expected>
+  <PatientHunter.Test.UntilDeath>12. Seule la mort compte</PatientHunter.Test.UntilDeath>
+  <PatientHunter.Test.UntilDeath.Expected>La mise à terre n'est plus prise en compte : un chasseur chasse la proie jusqu'à ce qu'elle soit à terre, puis l'achève. Utilisez ensuite le bouton ci-dessous : la nouvelle proie est laissée.</PatientHunter.Test.UntilDeath.Expected>
+  <PatientHunter.Test.UntilDeath.Next>Suite : compter aussi la mise à terre</PatientHunter.Test.UntilDeath.Next>
+  <PatientHunter.Test.NeedsCombatExtended>Nécessite Combat Extended.</PatientHunter.Test.NeedsCombatExtended>
+  <PatientHunter.Test.NeedsAmmunition>Nécessite un mod qui ajoute des munitions, avec son réglage de munitions activé.</PatientHunter.Test.NeedsAmmunition>
 </LanguageData>

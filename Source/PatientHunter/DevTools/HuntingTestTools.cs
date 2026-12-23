@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using PatientHunter.Logic;
 using RimWorld;
@@ -6,14 +7,14 @@ using Verse;
 
 namespace PatientHunter.DevTools;
 
-// Sets up the situations of docs/manual-tests.md. TestToolsWindow offers these tools, in development mode only.
+// What the tests of HuntingTests are made of: resetting the situation, setting up the hunters and spawning prey.
 public static class HuntingTestTools
 {
-    private const string TestSaveName = "PatientHunter-Test";
     // A muffalo can turn manhunter when hurt. An elk never does, and is about as large and as tough.
-    private const string DefaultPreyKind = "Muffalo";
+    private const string HostilePreyKind = "Muffalo";
     private const string PeacefulPreyKind = "Elk";
-    private const string HuntingWeapon = "Gun_BoltActionRifle";
+
+    public const string Rifle = "Gun_BoltActionRifle";
 
     // Bleed rates, in blood loss gained per day.
     private const float FastBleedRate = 0.6f;
@@ -22,123 +23,76 @@ public static class HuntingTestTools
     // An injury never takes more than this share of the torso's health, so that it cannot destroy it.
     private const float MaxTorsoDamageShare = 0.6f;
 
+    // Prey are spawned at this distance from a hunter, in cells: near enough to be shot soon.
+    private const float MinPreyDistance = 15f;
+    private const int MaxPreyDistance = 30;
+
+    // The prey spawned and the weapons given since the last reset. Not saved: after loading a save, they stay in the game.
+    private static readonly List<Pawn> SpawnedPrey = [];
+    private static readonly List<Thing> GivenWeapons = [];
+
     public enum PreyState
     {
         Healthy,
         BleedingOut,
         MinorBleeding,
         Downed,
-        HostileBleedingOut,
     }
 
-    // Sets up the hunters, spawns one prey of each state but the hostile one near the colonists, and saves the game.
-    public static void SetUpHuntingTest(Map map, bool peaceful)
+    // Removes what the tools added, restores the mod's default settings and sets up the hunters. Returns false, after
+    // telling the player why, when there is no hunter.
+    public static bool Reset(Map map, string weaponForAll = null, bool showResult = false)
     {
-        SetUpHunters(map);
-
-        IntVec3 root = map.mapPawns.FreeColonistsSpawned.FirstOrDefault()?.Position ?? map.Center;
-        foreach (PreyState state in new[] { PreyState.Healthy, PreyState.BleedingOut, PreyState.MinorBleeding, PreyState.Downed })
+        foreach (Pawn prey in SpawnedPrey)
         {
-            if (!CellFinder.TryFindRandomCellNear(root, map, 30,
-                    cell => cell.Standable(map) && !cell.Fogged(map) && cell.DistanceTo(root) >= 15f, out IntVec3 cell))
-            {
-                cell = root;
-            }
-
-            SpawnPrey(map, cell, state, peaceful);
+            DestroyIfPresent(prey.Dead ? prey.Corpse : prey);
         }
 
-        // Saved the way the game's save dialog does it.
-        LongEventHandler.QueueLongEvent(() => GameDataSaveLoader.SaveGame(TestSaveName), "SavingLongEvent",
-            doAsynchronously: false, null);
-        Messages.Message("PatientHunter.TestTools.SetUpDone".Translate(TestSaveName), MessageTypeDefOf.TaskCompletion,
-            historical: false);
-    }
-
-    // Every free colonist that can hunt gets hunting enabled, and a rifle if they have no ranged weapon: any other weapon
-    // is dropped. Their weapon is refilled if an ammunition mod is used. A message says what was done, or why
-    // nothing was.
-    public static void SetUpHunters(Map map)
-    {
-        ThingDef weaponDef = DefDatabase<ThingDef>.GetNamed(HuntingWeapon);
-        int hunters = 0;
-        int unableToHunt = 0;
-        int prioritiesChanged = 0;
-        int riflesGiven = 0;
-        int weaponsRefilled = 0;
-        foreach (Pawn colonist in map.mapPawns.FreeColonistsSpawned)
+        foreach (Thing weapon in GivenWeapons)
         {
-            if (colonist.WorkTypeIsDisabled(WorkTypeDefOf.Hunting))
-            {
-                unableToHunt++;
-                continue;
-            }
-
-            hunters++;
-            if (colonist.workSettings != null)
-            {
-                // Without manual priorities, the game reads every enabled work type as 3: compare what it reads before
-                // and after, rather than with 1, to count only the changes the player can see.
-                int priorityBefore = colonist.workSettings.GetPriority(WorkTypeDefOf.Hunting);
-                colonist.workSettings.SetPriority(WorkTypeDefOf.Hunting, 1);
-                if (colonist.workSettings.GetPriority(WorkTypeDefOf.Hunting) != priorityBefore)
-                {
-                    prioritiesChanged++;
-                }
-            }
-
-            if (weaponDef != null && colonist.equipment != null && colonist.equipment.Primary?.def.IsRangedWeapon != true)
-            {
-                var weapon = (ThingWithComps)ThingMaker.MakeThing(weaponDef, GenStuff.DefaultStuffFor(weaponDef));
-                colonist.equipment.MakeRoomFor(weapon);
-                colonist.equipment.AddEquipment(weapon);
-                riflesGiven++;
-            }
-
-            if (WeaponRefill.Refill(colonist))
-            {
-                weaponsRefilled++;
-            }
+            DestroyIfPresent(weapon);
         }
 
-        bool changed = prioritiesChanged > 0 || riflesGiven > 0 || weaponsRefilled > 0;
-        Messages.Message(HuntersMessage(changed, hunters, unableToHunt, prioritiesChanged, riflesGiven, weaponsRefilled),
-            changed ? MessageTypeDefOf.TaskCompletion : MessageTypeDefOf.NeutralEvent, historical: false);
+        SpawnedPrey.Clear();
+        GivenWeapons.Clear();
+        PatientHunterMod.Settings.RestoreDefaults();
+        return SetUpHunters(map, weaponForAll, showResult);
     }
 
-    private static string HuntersMessage(
-        bool changed, int hunters, int unableToHunt, int prioritiesChanged, int riflesGiven, int weaponsRefilled)
+    public static IEnumerable<Pawn> Hunters(Map map) =>
+        map.mapPawns.FreeColonistsSpawned.Where(colonist => !colonist.WorkTypeIsDisabled(WorkTypeDefOf.Hunting));
+
+    // Spawns a prey near a hunter.
+    public static void SpawnPreyNearHunters(Map map, PreyState state, bool hostile = false)
     {
-        if (hunters == 0)
+        IntVec3 root = Hunters(map).FirstOrDefault()?.Position ?? map.Center;
+        if (!CellFinder.TryFindRandomCellNear(root, map, MaxPreyDistance,
+                cell => cell.Standable(map) && !cell.Fogged(map) && cell.DistanceTo(root) >= MinPreyDistance,
+                out IntVec3 preyCell))
         {
-            return unableToHunt == 0
-                ? "PatientHunter.TestTools.NoColonist".Translate()
-                : "PatientHunter.TestTools.NoHunter".Translate(unableToHunt);
+            preyCell = root;
         }
 
-        return changed
-            ? "PatientHunter.TestTools.HuntersSetUp".Translate(
-                hunters, prioritiesChanged, riflesGiven, weaponsRefilled, unableToHunt)
-            : "PatientHunter.TestTools.HuntersAlreadySetUp".Translate(hunters, unableToHunt);
+        SpawnPrey(map, preyCell, state, hostile);
     }
 
-    // A peaceful prey never turns manhunter when hurt. A prey spawned hostile is manhunter all the same.
-    public static void SpawnPrey(Map map, IntVec3 cell, PreyState state, bool peaceful)
+    // Spawns a prey designated for hunting: a manhunter muffalo when hostile, or else an elk.
+    public static void SpawnPrey(Map map, IntVec3 cell, PreyState state, bool hostile)
     {
         if (!cell.InBounds(map))
         {
             return;
         }
 
-        PawnKindDef kind = DefDatabase<PawnKindDef>.GetNamedSilentFail(peaceful ? PeacefulPreyKind : DefaultPreyKind)
+        PawnKindDef kind = DefDatabase<PawnKindDef>.GetNamedSilentFail(hostile ? HostilePreyKind : PeacefulPreyKind)
                            ?? DefDatabase<PawnKindDef>.AllDefs.First(def => def.RaceProps.Animal);
         Pawn prey = PawnGenerator.GeneratePawn(kind);
         GenSpawn.Spawn(prey, cell, map);
+        SpawnedPrey.Add(prey);
 
         switch (state)
         {
             case PreyState.BleedingOut:
-            case PreyState.HostileBleedingOut:
                 MakeBleedOut(prey);
                 break;
             case PreyState.MinorBleeding:
@@ -149,7 +103,7 @@ public static class HuntingTestTools
                 break;
         }
 
-        if (state == PreyState.HostileBleedingOut)
+        if (hostile)
         {
             prey.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Manhunter, forced: true);
         }
@@ -160,6 +114,118 @@ public static class HuntingTestTools
         }
 
         Report(prey, state);
+    }
+
+    // Reduces the injuries of the last spawned prey until its blood loss no longer grows.
+    public static void SlowBleeding()
+    {
+        Pawn prey = SpawnedPrey.LastOrDefault();
+        if (prey == null || !prey.Spawned || prey.Dead || prey.Downed)
+        {
+            Messages.Message("PatientHunter.TestTools.TooLate".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+
+        HediffSet hediffSet = prey.health.hediffSet;
+        float bleedRate = hediffSet.BleedRateTotal;
+        if (bleedRate <= MinorBleedRate)
+        {
+            return;
+        }
+
+        // The bleed rate grows linearly with the severity of the injuries.
+        float severityFactor = MinorBleedRate / bleedRate;
+        foreach (Hediff_Injury injury in hediffSet.hediffs.OfType<Hediff_Injury>())
+        {
+            injury.Severity *= severityFactor;
+        }
+
+        hediffSet.DirtyCache();
+    }
+
+    // Every hunter gets hunting enabled, a weapon, ammunition if an ammunition mod is used, and all their needs filled,
+    // so that they hunt instead of eating or sleeping. The weapon is weaponForAll when given, or else a rifle for those
+    // without a ranged weapon. Any other weapon they hold is dropped.
+    private static bool SetUpHunters(Map map, string weaponForAll, bool showResult)
+    {
+        List<Pawn> hunters = Hunters(map).ToList();
+        int unableToHunt = map.mapPawns.FreeColonistsSpawned.Count - hunters.Count;
+        if (hunters.Count == 0)
+        {
+            Messages.Message(
+                unableToHunt == 0
+                    ? "PatientHunter.TestTools.NoColonist".Translate()
+                    : "PatientHunter.TestTools.NoHunter".Translate(unableToHunt),
+                MessageTypeDefOf.RejectInput, historical: false);
+            return false;
+        }
+
+        int weaponsGiven = 0;
+        int weaponsRefilled = 0;
+        foreach (Pawn hunter in hunters)
+        {
+            hunter.workSettings?.SetPriority(WorkTypeDefOf.Hunting, 1);
+
+            bool needsWeapon = weaponForAll != null || hunter.equipment?.Primary?.def.IsRangedWeapon != true;
+            if (needsWeapon && GiveWeapon(hunter, weaponForAll ?? Rifle))
+            {
+                weaponsGiven++;
+            }
+
+            if (HunterAmmunition.Refill(hunter))
+            {
+                weaponsRefilled++;
+            }
+
+            FillNeeds(hunter);
+        }
+
+        if (showResult)
+        {
+            Messages.Message(
+                "PatientHunter.TestTools.ResetDone".Translate(hunters.Count, weaponsGiven, weaponsRefilled, unableToHunt),
+                MessageTypeDefOf.TaskCompletion, historical: false);
+        }
+
+        return true;
+    }
+
+    private static bool GiveWeapon(Pawn hunter, string weaponDefName)
+    {
+        ThingDef weaponDef = DefDatabase<ThingDef>.GetNamed(weaponDefName);
+        if (weaponDef == null || hunter.equipment == null)
+        {
+            return false;
+        }
+
+        var weapon = (ThingWithComps)ThingMaker.MakeThing(weaponDef, GenStuff.DefaultStuffFor(weaponDef));
+        hunter.equipment.MakeRoomFor(weapon);
+        hunter.equipment.AddEquipment(weapon);
+        GivenWeapons.Add(weapon);
+        return true;
+    }
+
+    // Fills every need: food, rest, recreation, and those that DLCs or other mods add.
+    private static void FillNeeds(Pawn hunter)
+    {
+        if (hunter.needs == null)
+        {
+            return;
+        }
+
+        foreach (Need need in hunter.needs.AllNeeds)
+        {
+            need.CurLevelPercentage = 1f;
+        }
+    }
+
+    // Leaves alone what is no longer on a map of the current game, such as a prey of a game played before.
+    private static void DestroyIfPresent(Thing thing)
+    {
+        if (thing is { Destroyed: false, MapHeld: not null } && Find.Maps.Contains(thing.MapHeld))
+        {
+            thing.Destroy();
+        }
     }
 
     // Bleeds fast, with enough blood loss to be downed within half the configured threshold.
@@ -203,8 +269,9 @@ public static class HuntingTestTools
     {
         string downed = Delay(HuntingRules.TicksUntilDowned(prey));
         string death = Delay(HuntingRules.TicksUntilDeath(prey));
-        Log.Message($"[Patient Hunter] Spawned {state} prey {prey.LabelShort}: bleed rate {prey.health.hediffSet.BleedRateTotal:0.###}/day, " +
-                    $"downed {prey.Downed}, dead {prey.Dead}, expected to be downed {downed}, to die {death}.");
+        Log.Message($"[Patient Hunter] Spawned {state} prey {prey.LabelShort}: " +
+                    $"bleed rate {prey.health.hediffSet.BleedRateTotal:0.###}/day, downed {prey.Downed}, dead {prey.Dead}, " +
+                    $"expected to be downed {downed}, to die {death}.");
     }
 
     private static string Delay(int ticks)

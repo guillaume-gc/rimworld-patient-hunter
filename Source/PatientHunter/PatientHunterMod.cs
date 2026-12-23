@@ -39,6 +39,11 @@ public class PatientHunterMod : Mod
         listing.CheckboxLabeled("PatientHunter.CountDowned".Translate(), ref Settings.CountDowned,
             "PatientHunter.CountDowned.Tooltip".Translate());
 
+        if (listing.ButtonText("PatientHunter.RestoreDefaults".Translate()))
+        {
+            Settings.RestoreDefaults();
+        }
+
         if (Prefs.DevMode)
         {
             listing.GapLine();

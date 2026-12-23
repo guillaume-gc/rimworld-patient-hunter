@@ -5,6 +5,7 @@
   <PatientHunter.ThresholdUntilDeath>Stop hunting a prey expected to die from blood loss within {0} in-game hours</PatientHunter.ThresholdUntilDeath>
   <PatientHunter.CountDowned>Also take into account when the prey is downed</PatientHunter.CountDowned>
   <PatientHunter.CountDowned.Tooltip>On: hunters stop once blood loss is expected to down the prey within the time above. They come back to finish it off when it is downed.\n\nOff: only the death of the prey counts. Hunters shoot longer and use more ammunition, because a prey is downed long before it dies.</PatientHunter.CountDowned.Tooltip>
+  <PatientHunter.RestoreDefaults>Restore the default settings</PatientHunter.RestoreDefaults>
   <!-- {0} is a duration written by the game, such as "3 hours". -->
   <PatientHunter.BleedingOut>will be downed in about {0}</PatientHunter.BleedingOut>
   <PatientHunter.BleedingOutUntilDeath>will die in about {0}</PatientHunter.BleedingOutUntilDeath>
@@ -13,21 +14,46 @@
   <PatientHunter.TestTools>Test tools (development mode)</PatientHunter.TestTools>
   <PatientHunter.TestTools.Open>Open the test tools</PatientHunter.TestTools.Open>
   <PatientHunter.TestTools.Open.Tooltip>Opens a window that sets up situations to test the mod.\n\nThis button is only shown when development mode is on.</PatientHunter.TestTools.Open.Tooltip>
-  <PatientHunter.TestTools.Warning>The test tools change the current game: they spawn creatures, give weapons to colonists and change their work priorities. Save your game first, or use a test colony.\n\nOpen the test tools?</PatientHunter.TestTools.Warning>
-  <PatientHunter.TestTools.Description>Set up the situations of the manual tests on the current map. Spawned prey are designated for hunting; each is described in the debug log.</PatientHunter.TestTools.Description>
-  <PatientHunter.TestTools.PeacefulPrey>Peaceful prey: elk instead of muffalos</PatientHunter.TestTools.PeacefulPrey>
   <PatientHunter.TestTools.NeedGame>Load a game to use the test tools.</PatientHunter.TestTools.NeedGame>
-  <PatientHunter.TestTools.SetUpTest>Set up the hunting test and save it</PatientHunter.TestTools.SetUpTest>
-  <PatientHunter.TestTools.SetUpHunters>Set up the hunters</PatientHunter.TestTools.SetUpHunters>
-  <PatientHunter.TestTools.SpawnHealthy>Spawn a healthy prey</PatientHunter.TestTools.SpawnHealthy>
-  <PatientHunter.TestTools.SpawnBleedingOut>Spawn a prey bleeding out</PatientHunter.TestTools.SpawnBleedingOut>
-  <PatientHunter.TestTools.SpawnMinorBleeding>Spawn a prey with minor bleeding</PatientHunter.TestTools.SpawnMinorBleeding>
-  <PatientHunter.TestTools.SpawnDowned>Spawn a downed prey</PatientHunter.TestTools.SpawnDowned>
-  <PatientHunter.TestTools.SpawnHostileBleedingOut>Spawn a hostile prey bleeding out</PatientHunter.TestTools.SpawnHostileBleedingOut>
+  <PatientHunter.TestTools.Warning>The test tools change the current game: they spawn and remove prey, change the weapons, the ammunition, the needs and the work priorities of colonists, and restore the default settings of this mod. Save your game first, or use a test colony.\n\nOpen the test tools?</PatientHunter.TestTools.Warning>
+  <PatientHunter.TestTools.Description>Each test resets everything, then sets up its situation near the hunters. Watch what happens, and compare it with the expected result shown below.</PatientHunter.TestTools.Description>
+  <PatientHunter.TestTools.Reset>Reset everything</PatientHunter.TestTools.Reset>
+  <PatientHunter.TestTools.SpawnPeaceful>Spawn a peaceful prey</PatientHunter.TestTools.SpawnPeaceful>
+  <PatientHunter.TestTools.SpawnHostile>Spawn a hostile prey</PatientHunter.TestTools.SpawnHostile>
   <PatientHunter.TestTools.ChooseCell>Click the cell where the prey spawns.</PatientHunter.TestTools.ChooseCell>
-  <PatientHunter.TestTools.SetUpDone>Hunting test set up and saved as {0}.</PatientHunter.TestTools.SetUpDone>
-  <PatientHunter.TestTools.HuntersSetUp>Hunters set up: {0}. Hunting priorities changed: {1}. Rifles given: {2}. Weapons refilled: {3}. Colonists unable to hunt: {4}.</PatientHunter.TestTools.HuntersSetUp>
-  <PatientHunter.TestTools.HuntersAlreadySetUp>Nothing to do: every colonist who can hunt already has hunting enabled and a ranged weapon. Hunters: {0}. Colonists unable to hunt: {1}.</PatientHunter.TestTools.HuntersAlreadySetUp>
-  <PatientHunter.TestTools.NoHunter>Nothing done: no colonist on this map can hunt. Colonists unable to hunt: {0}.</PatientHunter.TestTools.NoHunter>
-  <PatientHunter.TestTools.NoColonist>Nothing done: there is no colonist on this map.</PatientHunter.TestTools.NoColonist>
+  <PatientHunter.TestTools.ResetDone>Everything is reset. Hunters ready: {0}. Weapons given: {1}. Weapons refilled: {2}. Colonists unable to hunt: {3}.</PatientHunter.TestTools.ResetDone>
+  <PatientHunter.TestTools.NoHunter>Nothing to test: no colonist on this map can hunt. Colonists unable to hunt: {0}.</PatientHunter.TestTools.NoHunter>
+  <PatientHunter.TestTools.NoColonist>Nothing to test: there is no colonist on this map.</PatientHunter.TestTools.NoColonist>
+  <PatientHunter.TestTools.TooLate>Too late: the prey is already downed, dead or gone. Start the test again.</PatientHunter.TestTools.TooLate>
+
+  <!-- The tests of Docs/manual-tests.md. -->
+  <PatientHunter.Test.Left>1. Left when bleeding out</PatientHunter.Test.Left>
+  <PatientHunter.Test.Left.Expected>The hunter shoots the prey, then stops once it would be downed within 6 hours, and moves on to other work. The prey keeps its hunting designation.</PatientHunter.Test.Left.Expected>
+  <PatientHunter.Test.NotHunted>2. Not hunted until downed</PatientHunter.Test.NotHunted>
+  <PatientHunter.Test.NotHunted.Expected>No hunter takes the prey. Right-click it with a hunter selected: its hunt is unavailable, because it "will be downed in about 3 hours". Once it is downed, a hunter finishes it off and carries it to storage.</PatientHunter.Test.NotHunted.Expected>
+  <PatientHunter.Test.BleedingSlows>3. Hunted again when bleeding slows</PatientHunter.Test.BleedingSlows>
+  <PatientHunter.Test.BleedingSlows.Expected>No hunter takes the prey. Then use the button below before it is downed: a hunter takes it.</PatientHunter.Test.BleedingSlows.Expected>
+  <PatientHunter.Test.BleedingSlows.Next>Slow the bleeding</PatientHunter.Test.BleedingSlows.Next>
+  <PatientHunter.Test.MinorBleeding>4. Hunted with minor bleeding</PatientHunter.Test.MinorBleeding>
+  <PatientHunter.Test.MinorBleeding.Expected>A hunter hunts the prey as in the vanilla game.</PatientHunter.Test.MinorBleeding.Expected>
+  <PatientHunter.Test.Downed>5. Hunted when downed</PatientHunter.Test.Downed>
+  <PatientHunter.Test.Downed.Expected>A hunter comes to finish off the prey.</PatientHunter.Test.Downed.Expected>
+  <PatientHunter.Test.Hostile>6. Hostile prey still shot</PatientHunter.Test.Hostile>
+  <PatientHunter.Test.Hostile.Expected>The hunters keep shooting the prey although it is bleeding out, until it comes close enough to make them flee.</PatientHunter.Test.Hostile.Expected>
+  <PatientHunter.Test.Melee>7. Melee hunting</PatientHunter.Test.Melee>
+  <PatientHunter.Test.Melee.Expected>Turn on melee hunting in Combat Extended's settings first. The hunters attack the prey in melee until it is downed or dead, although it is bleeding out.</PatientHunter.Test.Melee.Expected>
+  <PatientHunter.Test.Burst>8. Stop during a burst</PatientHunter.Test.Burst>
+  <PatientHunter.Test.Burst.Expected>As in test 1, with a weapon that fires in bursts: the burst being fired finishes, then the hunter stops aiming at the prey.</PatientHunter.Test.Burst.Expected>
+  <PatientHunter.Test.Threshold>9. Threshold</PatientHunter.Test.Threshold>
+  <PatientHunter.Test.Threshold.Expected>The threshold is now 0.25 hours: the hunter shoots much longer than in test 1. Then use the button below: with 12 hours, the hunter stops much earlier.</PatientHunter.Test.Threshold.Expected>
+  <PatientHunter.Test.Threshold.Next>Next: threshold of 12 hours</PatientHunter.Test.Threshold.Next>
+  <PatientHunter.Test.Loading>10. Loading a save</PatientHunter.Test.Loading>
+  <PatientHunter.Test.Loading.Expected>Save while a hunter shoots the prey, then load that save. The hunter still stops as in test 1.</PatientHunter.Test.Loading.Expected>
+  <PatientHunter.Test.OutOfAmmunition>11. Out of ammunition</PatientHunter.Test.OutOfAmmunition>
+  <PatientHunter.Test.OutOfAmmunition.Expected>The hunters have two shots left. When a hunter has no ammunition left, the hunt ends without an error in the log.</PatientHunter.Test.OutOfAmmunition.Expected>
+  <PatientHunter.Test.UntilDeath>12. Only death counts</PatientHunter.Test.UntilDeath>
+  <PatientHunter.Test.UntilDeath.Expected>Being downed is no longer taken into account: a hunter hunts the prey until it is downed, then finishes it off. Then use the button below: the new prey is left.</PatientHunter.Test.UntilDeath.Expected>
+  <PatientHunter.Test.UntilDeath.Next>Next: also count being downed</PatientHunter.Test.UntilDeath.Next>
+  <PatientHunter.Test.NeedsCombatExtended>Needs Combat Extended.</PatientHunter.Test.NeedsCombatExtended>
+  <PatientHunter.Test.NeedsAmmunition>Needs a mod that adds ammunition, with its ammunition setting on.</PatientHunter.Test.NeedsAmmunition>
 </LanguageData>

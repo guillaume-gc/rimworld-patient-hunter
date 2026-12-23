@@ -4,21 +4,23 @@ using Verse;
 
 namespace PatientHunter.DevTools;
 
-// The window with the buttons of HuntingTestTools. It stays open without pausing the game or blocking the map, so
-// that several prey can be spawned in a row.
+// The window with a button for each test of HuntingTests. It stays open without pausing the game or blocking the map, so
+// that the player can watch the test and read its expected result.
 public class TestToolsWindow : Window
 {
     private const float ButtonHeight = 30f;
 
-    // The state of the checkbox: whether the prey to spawn never turn manhunter when hurt. Static, so that it is kept
-    // when the window is closed, until RimWorld is closed.
-    private static bool peacefulPrey;
+    private const float ColumnGap = 10f;
+
+    // The last started test, or null. Static, so that its expected result is still shown when the window is reopened, or
+    // after loading a save.
+    private static HuntingTest currentTest;
 
     // The game in which the player accepted the warning. Loading a save creates another one. A weak reference, so that
     // a game that is no longer played can be freed from memory.
     private static readonly System.WeakReference<Game> WarnedGame = new(null);
 
-    public override Vector2 InitialSize => new(500f, 460f);
+    public override Vector2 InitialSize => new(640f, 640f);
 
     // Null outside a game with a map.
     private static Map CurrentMap => Current.ProgramState == ProgramState.Playing ? Find.CurrentMap : null;
@@ -65,24 +67,38 @@ public class TestToolsWindow : Window
 
         Map map = CurrentMap;
         listing.Label("PatientHunter.TestTools.Description".Translate());
-        listing.CheckboxLabeled("PatientHunter.TestTools.PeacefulPrey".Translate(), ref peacefulPrey);
 
-        if (Button(listing, "PatientHunter.TestTools.SetUpTest", map))
+        if (Button(listing, "PatientHunter.TestTools.Reset", map))
         {
-            HuntingTestTools.SetUpHuntingTest(map, peacefulPrey);
+            currentTest = null;
+            HuntingTestTools.Reset(map, showResult: true);
         }
 
-        if (Button(listing, "PatientHunter.TestTools.SetUpHunters", map))
+        (Rect left, Rect right) = Columns(listing);
+        SpawnButton(left, "PatientHunter.TestTools.SpawnPeaceful", map, hostile: false);
+        SpawnButton(right, "PatientHunter.TestTools.SpawnHostile", map, hostile: true);
+        listing.GapLine();
+
+        for (int i = 0; i < HuntingTests.All.Count; i += 2)
         {
-            HuntingTestTools.SetUpHunters(map);
+            (left, right) = Columns(listing);
+            TestButton(left, HuntingTests.All[i], map);
+            if (i + 1 < HuntingTests.All.Count)
+            {
+                TestButton(right, HuntingTests.All[i + 1], map);
+            }
         }
 
-        SpawnButton(listing, "PatientHunter.TestTools.SpawnHealthy", map, HuntingTestTools.PreyState.Healthy);
-        SpawnButton(listing, "PatientHunter.TestTools.SpawnBleedingOut", map, HuntingTestTools.PreyState.BleedingOut);
-        SpawnButton(listing, "PatientHunter.TestTools.SpawnMinorBleeding", map, HuntingTestTools.PreyState.MinorBleeding);
-        SpawnButton(listing, "PatientHunter.TestTools.SpawnDowned", map, HuntingTestTools.PreyState.Downed);
-        SpawnButton(listing, "PatientHunter.TestTools.SpawnHostileBleedingOut", map,
-            HuntingTestTools.PreyState.HostileBleedingOut);
+        if (currentTest != null)
+        {
+            listing.GapLine();
+            listing.Label(currentTest.LabelKey.Translate());
+            listing.Label(currentTest.ExpectedKey.Translate());
+            if (currentTest.Next != null && Button(listing, currentTest.NextLabelKey, map))
+            {
+                currentTest.Next(map);
+            }
+        }
 
         listing.End();
     }
@@ -101,33 +117,65 @@ public class TestToolsWindow : Window
         Find.WindowStack.Add(new TestToolsWindow());
     }
 
-    // Lets the player click the cell where the prey spawns.
-    private static void SpawnButton(Listing_Standard listing, string labelKey, Map map, HuntingTestTools.PreyState state)
+    private static void TestButton(Rect rect, HuntingTest test, Map map)
     {
-        if (!Button(listing, labelKey, map))
+        bool canRun = test.CanRun == null || test.CanRun();
+        if (!canRun)
+        {
+            TooltipHandler.TipRegion(rect, test.UnavailableKey.Translate());
+        }
+
+        if (Button(rect, test.LabelKey, canRun ? map : null))
+        {
+            currentTest = test;
+            test.Start(map);
+        }
+    }
+
+    // Lets the player click the cell where the prey spawns.
+    private static void SpawnButton(Rect rect, string labelKey, Map map, bool hostile)
+    {
+        if (!Button(rect, labelKey, map))
         {
             return;
         }
 
         Messages.Message("PatientHunter.TestTools.ChooseCell".Translate(), MessageTypeDefOf.SilentInput, historical: false);
-        bool peaceful = peacefulPrey;
         // The player can switch to another map before clicking: spawn on the map that was clicked.
         Find.Targeter.BeginTargeting(
             TargetingParameters.ForCell(),
-            target => HuntingTestTools.SpawnPrey(Find.CurrentMap, target.Cell, state, peaceful),
+            target => HuntingTestTools.SpawnPrey(
+                Find.CurrentMap, target.Cell, HuntingTestTools.PreyState.Healthy, hostile),
             requiresCastedSelected: false);
     }
 
-    // Greyed out, and never pressed, without a map.
+    // The next row of the listing, split into two buttons side by side.
+    private static (Rect Left, Rect Right) Columns(Listing_Standard listing)
+    {
+        Rect row = Row(listing);
+        float width = (row.width - ColumnGap) / 2f;
+        return (new Rect(row.x, row.y, width, row.height), new Rect(row.xMax - width, row.y, width, row.height));
+    }
+
+    private static Rect Row(Listing_Standard listing)
+    {
+        Rect row = listing.GetRect(ButtonHeight);
+        listing.Gap(listing.verticalSpacing);
+        return row;
+    }
+
     private static bool Button(Listing_Standard listing, string labelKey, Map map, string tooltipKey = null)
     {
-        Rect rect = listing.GetRect(ButtonHeight);
-        listing.Gap(listing.verticalSpacing);
+        Rect rect = Row(listing);
         if (tooltipKey != null)
         {
             TooltipHandler.TipRegion(rect, tooltipKey.Translate());
         }
 
-        return Widgets.ButtonText(rect, labelKey.Translate(), active: map != null) && map != null;
+        return Button(rect, labelKey, map);
     }
+
+    // Greyed out, and never pressed, without a map.
+    private static bool Button(Rect rect, string labelKey, Map map) =>
+        Widgets.ButtonText(rect, labelKey.Translate(), active: map != null) && map != null;
 }
