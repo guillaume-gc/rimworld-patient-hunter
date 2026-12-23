@@ -49,7 +49,7 @@ For example, with the default threshold of 6 in-game hours, a prey expected to b
 
 The prey keeps its hunting designation until it dies, so its corpse is not forbidden and haulers bring it back.
 
-When the player right-clicks a prey that is left, with a hunter selected, prioritizing its hunt is unavailable. The reason says in about how long the prey is expected to be downed, or to die if the settings only count death.
+When the player right-clicks a prey that is left, with a hunter selected, prioritizing its hunt is unavailable.
 
 #### Special cases
 
@@ -58,12 +58,10 @@ When the player right-clicks a prey that is left, with a hunter selected, priori
 - **Hostile prey**, such as an animal that turned on the hunter after being wounded: never left. The hunter keeps shooting it until it comes close enough for the hunter's hostility response to make them flee.
 - **Hunter without a ranged weapon**, such as a melee hunter with Combat Extended: hunts as in the vanilla game, since no ammunition is used.
 - **Burst**: when the hunter stops, the aimed shot is cancelled, but a burst already being fired is not interrupted. Some ammunition can therefore still be wasted.
-- **Creature that never loses consciousness**: blood loss never downs it, so it is hunted until it dies, as in the vanilla game. This has not been tested in game: only another mod could add such a creature that can be hunted.
-- **Game update**: when the game starts, a warning is written in the log if a value of the game that the estimate relies on seems to have changed. The mod keeps working, but its estimates may be wrong.
 
 ### Haul corpses urgently
 
-This feature needs [Allow Tool](#compatibility). Without it, corpses are hauled as in the vanilla game, and the setting of this feature is greyed out.
+This feature needs [Allow Tool](#compatibility). Without it, corpses are hauled as in the vanilla game.
 
 When an animal dies on the map, its corpse is marked to be hauled urgently, so colonists haul it before other work. The corpse is also allowed, even where the game would forbid it, such as outside the home area.
 
@@ -71,7 +69,6 @@ By default, this applies to every animal, whatever the cause of its death: hunte
 
 #### Special cases
 
-- **Downed animal**: never hauled, since this feature only concerns corpses.
 - **Wild man designated for hunting**: hauled urgently too, like any prey designated for hunting.
 - **Corpse already in its best storage, or in a place not discovered yet**: not marked.
 
@@ -81,12 +78,10 @@ They are in Options > Mod options > Smart Hunter.
 
 | Setting | Default | Effect |
 |---|---|---|
-| Leave a prey that is bleeding out | On | When off, hunters hunt every prey as in the vanilla game, and the next two settings are hidden. |
+| Leave a prey that is bleeding out | On | When off, hunters hunt every prey as in the vanilla game. |
 | Threshold | 6 in-game hours | A prey is left when its estimated time is below this value. A higher value makes hunters stop earlier. |
 | Also take into account when the prey is downed | On | When off, the time is estimated until the prey dies from blood loss instead, so hunters shoot longer. |
 | Haul urgently, when they die | All animals | Chooses whose corpses are hauled urgently: all animals, all animals except those of the colony, only prey designated for hunting, or none, which turns this feature off. |
-
-A button restores the default settings.
 
 ## Known issues
 
