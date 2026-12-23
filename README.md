@@ -25,7 +25,7 @@ If the game was running, restart it.
 - A creature that is never downed by blood loss, because its race never loses consciousness, is ignored by the mod: it is hunted until it dies, as in the vanilla game. This has not been tested in game: neither RimWorld nor its DLCs have such a creature that can be hunted, only another mod could add one.
 - A prey hostile to the hunter, such as an animal that turned on it after being wounded, is never left to bleed out: the hunter keeps shooting it, as in the vanilla game, until the prey comes close enough for the hunter's hostility response to make it flee.
 - A hunter without a ranged weapon, such as a melee hunter with Combat Extended, uses no ammunition: it hunts as in the vanilla game.
-- When the hunter stops, the aimed shot is cancelled, but the rest of a burst already being fired still goes out.
+- When the hunter stops, the aimed shot is cancelled, but the mod does not interrupt a burst already being fired: its remaining shots still go out. Some ammunition can therefore still be wasted, for example with a weapon that fires in bursts.
 - The prey keeps its hunting designation until it dies, so its corpse is not forbidden and haulers bring it back.
 - All animals are handled the same way.
 - When the game starts, a warning is written in the log if a value of the game that the estimate relies on seems to have changed, after an update of RimWorld for example. The mod keeps working, but its estimates may be wrong.
