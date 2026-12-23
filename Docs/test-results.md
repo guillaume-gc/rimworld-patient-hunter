@@ -26,8 +26,7 @@ Tested with RimWorld 1.7.5041 and Yayo's Combat 3 1.7.1. Not tested with Combat 
 | 5. Hunted when downed | not run | not run |
 | 6. Hostile prey still shot | ✅ | not run |
 | 7. Melee hunting | n/a | not run |
-| 8. Stop during a burst | not run | not run |
-| 9. Threshold | ✅ | not run |
-| 10. Loading a save | ✅ | not run |
-| 11. Out of ammunition | ✅ | not run |
-| 12. Only death counts | ✅ | not run |
+| 8. Threshold | ✅ | not run |
+| 9. Loading a save | ✅ | not run |
+| 10. Out of ammunition | ✅ | not run |
+| 11. Only death counts | ✅ | not run |
