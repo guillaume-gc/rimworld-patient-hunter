@@ -13,6 +13,9 @@ It has also been used with about a hundred other mods, without any problem found
 
 [Allow Tool](https://steamcommunity.com/sharedfiles/filedetails/?id=761421485) is optional but recommended: with it, the corpses of animals are hauled urgently. The original mod does not declare support for RimWorld 1.7 yet, but there are unofficial versions for 1.7, such as [Allow Tool (1.7 Unofficial)](https://steamcommunity.com/sharedfiles/filedetails/?id=3858930592). Use only one of them.
 
+- Smart Hunter works the same way with the original and with this unofficial version. However, the original may have problems of its own on RimWorld 1.7, so the unofficial version is the safer choice.
+- Allow Tool can be placed before or after Smart Hunter in the mod list.
+
 These mods have not been tested with Smart Hunter, and could cause problems:
 
 | Mod | Possible problem |
