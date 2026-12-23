@@ -1,6 +1,6 @@
 # Test results
 
-The results of the [manual tests](manual-tests.md), for each maintained version of the mod. For now, only the latest version is maintained. 
+The results of the [manual tests](manual-tests.md), for each maintained version of the mod. For now, only the latest version is maintained.
 
 Update the results before each release.
 
