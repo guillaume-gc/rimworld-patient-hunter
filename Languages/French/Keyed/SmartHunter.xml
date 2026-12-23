@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <SmartHunter.SettingsCategory>Smart Hunter</SmartHunter.SettingsCategory>
+  <!-- {0} is the version of the mod, such as "1.2.3". -->
+  <SmartHunter.Version>Version {0}</SmartHunter.Version>
   <SmartHunter.LeaveBleedingPrey>Laisser une proie qui se vide de son sang</SmartHunter.LeaveBleedingPrey>
   <SmartHunter.LeaveBleedingPrey.Tooltip>Coché : les chasseurs arrêtent de chasser une proie qui perd assez de sang pour être bientôt à terre ou mourir, et reviennent une fois qu'elle est à terre.\n\nDécoché : les chasseurs chassent toutes les proies comme dans le jeu de base.</SmartHunter.LeaveBleedingPrey.Tooltip>
   <SmartHunter.Threshold>Ne plus chasser une proie qui devrait être à terre à cause de sa perte de sang en moins de {0} heures de jeu</SmartHunter.Threshold>

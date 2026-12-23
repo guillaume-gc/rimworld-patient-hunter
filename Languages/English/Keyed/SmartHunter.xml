@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <SmartHunter.SettingsCategory>Smart Hunter</SmartHunter.SettingsCategory>
+  <!-- {0} is the version of the mod, such as "1.2.3". -->
+  <SmartHunter.Version>Version {0}</SmartHunter.Version>
   <SmartHunter.LeaveBleedingPrey>Leave a prey that is bleeding out</SmartHunter.LeaveBleedingPrey>
   <SmartHunter.LeaveBleedingPrey.Tooltip>On: hunters stop hunting a prey that is losing enough blood to be downed or to die soon, and come back once it is downed.\n\nOff: hunters hunt every prey as in the vanilla game.</SmartHunter.LeaveBleedingPrey.Tooltip>
   <SmartHunter.Threshold>Stop hunting a prey expected to be downed by blood loss within {0} in-game hours</SmartHunter.Threshold>

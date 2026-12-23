@@ -49,6 +49,7 @@ After a change to the texts, also look at the mod's settings and at the test too
 
 ### Mod settings
 
+- **Version**: in small grey text under the mod's name, the same as `modVersion` in `About/About.xml`.
 - **"Leave a prey that is bleeding out"**: on by default. Off, hunters hunt every prey as in the vanilla game, and the next two settings are hidden. It applies at once, including to hunts in progress.
 - **"Stop hunting a prey expected to be downed by blood loss within … in-game hours"**: the threshold, from 0.25 to 12 hours in steps of 0.25, 6 by default. A higher value makes hunters leave a prey earlier and saves more ammunition; a lower value makes them shoot longer. It applies at once, including to hunts in progress.
 - **"Also take into account when the prey is downed"**: on by default. Off, the threshold is compared with the time until the prey dies from blood loss, so hunters shoot longer. A prey is usually downed long before it dies: unless it bleeds very fast, it is downed, then finished off, before it can be left. It applies at once.

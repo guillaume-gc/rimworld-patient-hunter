@@ -26,6 +26,8 @@ public class SmartHunterMod : Mod
         var listing = new Listing_Standard();
         listing.Begin(inRect);
 
+        DoVersion(listing);
+
         listing.CheckboxLabeled("SmartHunter.LeaveBleedingPrey".Translate(), ref Settings.LeaveBleedingPrey,
             "SmartHunter.LeaveBleedingPrey.Tooltip".Translate());
         if (Settings.LeaveBleedingPrey)
@@ -50,6 +52,28 @@ public class SmartHunterMod : Mod
         }
 
         listing.End();
+    }
+
+    // The game draws the mod's name just above the settings: the version comes first, to be right under it.
+    private void DoVersion(Listing_Standard listing)
+    {
+        // The game no longer finds the mod's metadata if its folder was removed while the game runs.
+        string version = Content.ModMetaData?.ModVersion;
+        if (version.NullOrEmpty())
+        {
+            return;
+        }
+
+        GameFont previousFont = Text.Font;
+        Color previousColor = GUI.color;
+        Text.Font = GameFont.Tiny;
+        GUI.color = ColoredText.SubtleGrayColor;
+
+        listing.Label("SmartHunter.Version".Translate(version));
+
+        GUI.color = previousColor;
+        Text.Font = previousFont;
+        listing.Gap();
     }
 
     // Only shown when hunters leave a prey that is bleeding out.
