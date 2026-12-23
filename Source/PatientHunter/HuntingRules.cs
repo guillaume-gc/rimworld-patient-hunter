@@ -39,21 +39,20 @@ public static class HuntingRules
     internal static string BleedingOutReason(Pawn prey)
     {
         string timeLeft = TicksLeft(prey).ToStringTicksToPeriod(allowSeconds: false);
-        string key = CountsUntilDeath(prey) ? "PatientHunter.BleedingOutUntilDeath" : "PatientHunter.BleedingOut";
+        string key = PatientHunterMod.Settings.CountDowned
+            ? "PatientHunter.BleedingOut"
+            : "PatientHunter.BleedingOutUntilDeath";
         return key.Translate(timeLeft);
     }
 
-    // These return the ticks until blood loss downs or kills the prey, or int.MaxValue for never. A prey that
-    // never loses consciousness is not downed by blood loss: it is always estimated until it dies.
-    internal static int TicksUntilDowned(Pawn prey) => TicksLeft(prey, untilDeath: prey.RaceProps.alwaysAwake);
+    // These return the ticks until blood loss downs or kills the prey, or int.MaxValue for never. They are not meant for
+    // a prey that never loses consciousness: HuntDecision excludes it first.
+    internal static int TicksUntilDowned(Pawn prey) => TicksLeft(prey, untilDeath: false);
 
     internal static int TicksUntilDeath(Pawn prey) => TicksLeft(prey, untilDeath: true);
 
     // The time compared with the threshold.
-    private static int TicksLeft(Pawn prey) => TicksLeft(prey, CountsUntilDeath(prey));
-
-    private static bool CountsUntilDeath(Pawn prey) =>
-        !PatientHunterMod.Settings.CountDowned || prey.RaceProps.alwaysAwake;
+    private static int TicksLeft(Pawn prey) => TicksLeft(prey, untilDeath: !PatientHunterMod.Settings.CountDowned);
 
     private static int TicksLeft(Pawn prey, bool untilDeath)
     {
@@ -89,6 +88,8 @@ public static class HuntingRules
         public bool PreyIsGone => prey == null || !prey.Spawned || prey.Dead;
 
         public bool PreyIsDowned => prey.Downed;
+
+        public bool PreyNeverLosesConsciousness => prey.RaceProps.alwaysAwake;
 
         public bool HunterHasRangedWeapon => hunter.equipment?.Primary?.def.IsRangedWeapon == true;
 

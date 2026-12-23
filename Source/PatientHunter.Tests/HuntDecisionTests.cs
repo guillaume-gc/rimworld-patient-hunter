@@ -14,6 +14,7 @@ public class HuntDecisionTests
     {
         public bool PreyIsGone { get; init; }
         public bool PreyIsDowned { get; init; }
+        public bool PreyNeverLosesConsciousness { get; init; }
         public bool HunterHasRangedWeapon { get; init; } = true;
         public int TicksLeft { get; init; } = ThresholdTicks / 2;
 
@@ -35,6 +36,7 @@ public class HuntDecisionTests
     {
         public bool PreyIsGone => true;
         public bool PreyIsDowned => throw new InvalidOperationException();
+        public bool PreyNeverLosesConsciousness => throw new InvalidOperationException();
         public bool HunterHasRangedWeapon => true;
         public int TicksLeft => throw new InvalidOperationException();
         public bool PreyIsHostileToHunter => throw new InvalidOperationException();
@@ -79,6 +81,13 @@ public class HuntDecisionTests
     public void DownedPrey_IsHunted()
     {
         Assert.False(HuntDecision.ShouldLeaveToBleedOut(new FakeSituation { PreyIsDowned = true }, ThresholdTicks));
+    }
+
+    [Fact]
+    public void PreyThatNeverLosesConsciousness_IsHunted()
+    {
+        var situation = new FakeSituation { PreyNeverLosesConsciousness = true };
+        Assert.False(HuntDecision.ShouldLeaveToBleedOut(situation, ThresholdTicks));
     }
 
     [Fact]

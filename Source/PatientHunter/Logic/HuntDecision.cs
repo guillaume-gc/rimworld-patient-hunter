@@ -12,7 +12,10 @@ public interface IHuntSituation
     // Only a ranged weapon uses ammunition.
     bool HunterHasRangedWeapon { get; }
 
-    // Until the prey is downed or dies, depending on the settings and on its race.
+    // Blood loss never downs such a prey: it is hunted until it dies, as in the vanilla game.
+    bool PreyNeverLosesConsciousness { get; }
+
+    // Until the prey is downed or dies, depending on the settings.
     int TicksLeft { get; }
 
     // The most expensive member: read last.
@@ -26,7 +29,8 @@ public static class HuntDecision
     public static bool ShouldLeaveToBleedOut<TSituation>(TSituation situation, int thresholdTicks)
         where TSituation : IHuntSituation
     {
-        if (situation.PreyIsGone || situation.PreyIsDowned || !situation.HunterHasRangedWeapon)
+        if (situation.PreyIsGone || situation.PreyIsDowned || situation.PreyNeverLosesConsciousness
+            || !situation.HunterHasRangedWeapon)
         {
             return false;
         }

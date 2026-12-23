@@ -15,12 +15,14 @@ If the game was running, restart it.
 
 ## Behaviour
 
-- During a hunt, estimate how long the prey has before blood loss downs it: from its current blood loss and bleed rate, until the blood loss at which the game makes a creature lose consciousness. A prey whose race never loses consciousness is estimated until it dies from blood loss instead. A prey with minor bleeding, too weak for its blood loss to grow, is never expected to be downed.
+- During a hunt, estimate how long the prey has before blood loss downs it: from its current blood loss and bleed rate, until the blood loss at which the game makes a creature lose consciousness. A prey with minor bleeding, too weak for its blood loss to grow, is never expected to be downed.
 - A setting, on by default, takes into account when the prey is downed. When it is off, every prey is estimated until it dies from blood loss instead, so hunters shoot longer.
+- A button restores the default settings.
 - If the estimated time is below a configurable threshold, 6 in-game hours by default, the hunter stops the hunt, as if the prey were dead, and moves on to another prey or to other work. Otherwise, it keeps wounding the prey.
 - A prey whose estimated time is below the threshold is not hunted again, by this hunter or any other. If its bleeding slows down and the estimate rises above the threshold, it can be hunted again.
 - When the player right-clicks such a prey with a hunter selected, prioritizing its hunt is unavailable. The reason says in about how long the prey is expected to be downed, or to die when that is what is estimated.
 - A downed prey is always hunted and killed, as in the vanilla game, whatever its estimated time. A prey can be downed earlier than estimated, from pain or other injuries: it is then hunted as any downed prey.
+- A creature that is never downed by blood loss, because its race never loses consciousness, is ignored by the mod: it is hunted until it dies, as in the vanilla game. This has not been tested in game: neither RimWorld nor its DLCs have such a creature that can be hunted, only another mod could add one.
 - A prey hostile to the hunter, such as an animal that turned on it after being wounded, is never left to bleed out: the hunter keeps shooting it, as in the vanilla game, until the prey comes close enough for the hunter's hostility response to make it flee.
 - A hunter without a ranged weapon, such as a melee hunter with Combat Extended, uses no ammunition: it hunts as in the vanilla game.
 - When the hunter stops, the aimed shot is cancelled, but the rest of a burst already being fired still goes out.
@@ -30,13 +32,9 @@ If the game was running, restart it.
 
 ## Development tools
 
-In development mode, the mod's settings window (Options > Mod options > Patient Hunter) has an "Open the test tools" button, to set up the manual tests in game. It only works in a game with a map; elsewhere it is greyed out. The test tools change the current game, so a warning asks for confirmation the first time their window opens, and again after a save is loaded. The "Peaceful prey: elk instead of muffalos" checkbox, off by default and kept until RimWorld is closed, chooses the animal that the buttons spawn: a muffalo can turn manhunter when hurt, an elk never does. The window offers these buttons:
+In development mode, the mod's settings window (Options > Mod options > Patient Hunter) has an "Open the test tools" button. It only works in a game with a map; elsewhere it is greyed out. The test tools change the current game, so a warning asks for confirmation the first time their window opens, and again after a save is loaded.
 
-- "Set up the hunting test and save it": sets up the hunters, spawns a healthy prey, a prey bleeding out, a prey with minor bleeding and a downed prey near the colonists, and saves the game as `PatientHunter-Test`.
-- "Set up the hunters": enables hunting for every colonist that can hunt, and gives a bolt-action rifle to those without a ranged weapon, who drop any other weapon they hold. It also fills their weapons with ammunition and, with Combat Extended, gives them three magazines in reserve. A message says what was changed, or why nothing was.
-- "Spawn a healthy prey", "Spawn a prey bleeding out", "Spawn a prey with minor bleeding", "Spawn a downed prey" and "Spawn a hostile prey bleeding out": spawn a prey designated for hunting at the next clicked cell. A prey bleeding out is expected to be downed within half the configured threshold; a prey with minor bleeding loses too little blood to ever be downed by it. A hostile prey is manhunter.
-
-Each spawned prey is described in the debug log, with its bleed rate and the times until it is expected to be downed and to die.
+The window has a button for each test of [Docs/manual-tests.md](Docs/manual-tests.md), which sets up its situation and shows the expected result. Other buttons reset everything, or spawn a peaceful or a hostile prey at the next clicked cell.
 
 ## Ideas for later
 
