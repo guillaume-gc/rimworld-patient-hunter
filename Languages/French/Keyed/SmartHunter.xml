@@ -74,6 +74,9 @@
   <SmartHunter.Test.HaulColonyAnimal.Expected>Tous les animaux sont transportés en urgence. Un animal de la colonie meurt tout seul après 1 seconde. Son corps est marqué à transporter en urgence, et un colon le porte au stockage avant tout autre travail.</SmartHunter.Test.HaulColonyAnimal.Expected>
   <SmartHunter.Test.ColonyAnimalNotHauled>18. Animal de la colonie : sans urgence</SmartHunter.Test.ColonyAnimalNotHauled>
   <SmartHunter.Test.ColonyAnimalNotHauled.Expected>Tous les animaux sauf ceux de la colonie sont transportés en urgence. Un animal de la colonie meurt tout seul après 1 seconde. Son corps n'est pas marqué à transporter en urgence.</SmartHunter.Test.ColonyAnimalNotHauled.Expected>
+  <SmartHunter.Test.WithoutAllowTool>19. Sans Allow Tool</SmartHunter.Test.WithoutAllowTool>
+  <SmartHunter.Test.WithoutAllowTool.Expected>Tous les animaux sont réglés pour être transportés en urgence, mais Allow Tool n'est pas activé. Un animal sauvage meurt tout seul après 1 seconde. Rien d'autre ne se passe : son corps n'est pas marqué, il est transporté ou laissé comme dans le jeu de base, et le journal ne contient aucune erreur.</SmartHunter.Test.WithoutAllowTool.Expected>
+  <SmartHunter.Test.NeedsNoAllowTool>Fonctionne seulement sans Allow Tool : désactivez-le, puis relancez le jeu.</SmartHunter.Test.NeedsNoAllowTool>
   <SmartHunter.Test.NeedsAllowTool>Nécessite Allow Tool.</SmartHunter.Test.NeedsAllowTool>
   <SmartHunter.Test.NeedsCombatExtended>Nécessite Combat Extended.</SmartHunter.Test.NeedsCombatExtended>
   <SmartHunter.Test.NeedsAmmunition>Nécessite un mod qui ajoute des munitions, avec son réglage de munitions activé.</SmartHunter.Test.NeedsAmmunition>

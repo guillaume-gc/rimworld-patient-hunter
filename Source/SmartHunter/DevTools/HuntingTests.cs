@@ -127,6 +127,10 @@ public static class HuntingTests
 
         UrgentHaulingTest("SmartHunter.Test.ColonyAnimalNotHauled", "SmartHunter.Test.ColonyAnimalNotHauled.Expected",
             AnimalRole.ColonyAnimal, UrgentHaulingScope.AllExceptColonyAnimals),
+
+        // With the setting that would mark the corpse if Allow Tool was enabled.
+        UrgentHaulingTest("SmartHunter.Test.WithoutAllowTool", "SmartHunter.Test.WithoutAllowTool.Expected",
+            AnimalRole.WildAnimal, UrgentHaulingScope.AllAnimals, withAllowTool: false),
     ];
 
     private static HuntingTest pendingTest;
@@ -159,16 +163,16 @@ public static class HuntingTests
     }
 
     // A test in which an animal dies by itself. It is bleeding out, so that no hunter is hunting it when it dies, even when
-    // it is designated for hunting.
+    // it is designated for hunting. withAllowTool tells whether the test needs Allow Tool, or needs it to be disabled.
     private static HuntingTest UrgentHaulingTest(
-        string labelKey, string expectedKey, AnimalRole role, UrgentHaulingScope scope) =>
+        string labelKey, string expectedKey, AnimalRole role, UrgentHaulingScope scope, bool withAllowTool = true) =>
         new(labelKey, expectedKey,
             map => Begin(map, PreyState.BleedingOut, UnderThreshold, role: role, urgentHaulingScope: scope))
         {
             NextIsDue = ticks => ticks >= TicksBeforeDeath,
             Next = KillAnimal,
-            CanRun = () => UrgentHauling.IsActive,
-            UnavailableKey = "SmartHunter.Test.NeedsAllowTool",
+            CanRun = () => UrgentHauling.IsActive == withAllowTool,
+            UnavailableKey = withAllowTool ? "SmartHunter.Test.NeedsAllowTool" : "SmartHunter.Test.NeedsNoAllowTool",
         };
 
     // Resets everything, applies the settings of the test, spawns its animal and sends the hunters to work. Returns false

@@ -37,3 +37,4 @@ Tested with RimWorld 1.7.5041, Yayo's Combat 3 1.7.1 and Combat Extended.
 | 16. Wild animal not hauled urgently | not run | not run |
 | 17. Colony animal hauled urgently | not run | not run |
 | 18. Colony animal not hauled urgently | not run | not run |
+| 19. Without Allow Tool | not run | not run |

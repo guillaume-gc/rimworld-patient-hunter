@@ -74,6 +74,9 @@
   <SmartHunter.Test.HaulColonyAnimal.Expected>All animals are hauled urgently. An animal of the colony dies by itself after 1 second. Its corpse is marked to be hauled urgently, and a colonist carries it to storage before other work.</SmartHunter.Test.HaulColonyAnimal.Expected>
   <SmartHunter.Test.ColonyAnimalNotHauled>18. Colony animal not hauled urgently</SmartHunter.Test.ColonyAnimalNotHauled>
   <SmartHunter.Test.ColonyAnimalNotHauled.Expected>All animals except those of the colony are hauled urgently. An animal of the colony dies by itself after 1 second. Its corpse is not marked to be hauled urgently.</SmartHunter.Test.ColonyAnimalNotHauled.Expected>
+  <SmartHunter.Test.WithoutAllowTool>19. Without Allow Tool</SmartHunter.Test.WithoutAllowTool>
+  <SmartHunter.Test.WithoutAllowTool.Expected>All animals are set to be hauled urgently, but Allow Tool is not enabled. A wild animal dies by itself after 1 second. Nothing else happens: its corpse is not marked, it is hauled or left as in the vanilla game, and the log has no error.</SmartHunter.Test.WithoutAllowTool.Expected>
+  <SmartHunter.Test.NeedsNoAllowTool>Only runs without Allow Tool: disable it, then restart the game.</SmartHunter.Test.NeedsNoAllowTool>
   <SmartHunter.Test.NeedsAllowTool>Needs Allow Tool.</SmartHunter.Test.NeedsAllowTool>
   <SmartHunter.Test.NeedsCombatExtended>Needs Combat Extended.</SmartHunter.Test.NeedsCombatExtended>
   <SmartHunter.Test.NeedsAmmunition>Needs a mod that adds ammunition, with its ammunition setting on.</SmartHunter.Test.NeedsAmmunition>

@@ -6,7 +6,7 @@ Run them before a release, and after an update of RimWorld, Combat Extended or Y
 
 ## Setup
 
-- Mods, in this order: Harmony, then Combat Extended or Yayo's Combat 3 (with its ammunition setting on), then Smart Hunter. Run the whole list once with each of the two. Add Allow Tool for tests 12 and 14 to 18.
+- Mods, in this order: Harmony, then Combat Extended or Yayo's Combat 3 (with its ammunition setting on), then Smart Hunter. Run the whole list once with each of the two. Add Allow Tool for tests 12 and 14 to 18, and disable it for test 19.
 - Development mode on. Keep the debug log open (the bug icon): nothing may log an error, and Smart Hunter may not log a warning. At startup, a warning about a value that RimWorld may have changed means that this value has to be checked in the game's code before going on.
 - Launching the game with the `-quicktest` argument starts a new test colony directly, without the menus.
 - Open the test tools with the button in the mod's settings (Options > Mod options > Smart Hunter).
@@ -39,6 +39,7 @@ The debug log gives the time until each prey is expected to be downed and to die
 16. **Wild animal not hauled urgently.** As test 15, but the setting is "Only prey designated for hunting": the corpse is not marked to be hauled urgently.
 17. **Colony animal hauled urgently.** The setting is "All animals". An animal of the colony dies by itself after 1 second. Its corpse is marked and hauled as in test 12.
 18. **Colony animal not hauled urgently.** As test 17, but the setting is "All animals, except those of the colony": the corpse is not marked to be hauled urgently.
+19. **Without Allow Tool.** Only runs when Allow Tool is disabled. The setting is "All animals". A wild animal dies by itself after 1 second. Nothing else happens: its corpse is not marked, it is hauled or left as in the vanilla game, and the debug log has no error. In the mod's settings, the choices under "Haul urgently, when they die" are greyed out.
 
 Tests 12 and 14 to 18 need Allow Tool. They check the setting "Haul urgently, when they die", which each of them changes. When a corpse is not marked, a colonist may still haul it, as in the vanilla game: look at the mark, not at the hauling.
 
@@ -61,4 +62,4 @@ After a change to the texts, also look at the mod's settings and at the test too
 - **"Back to the settings"**: closes the test tools and opens the mod's settings, which pause the game. Closing the settings returns to the game. A running test goes on once the test tools are opened again.
 - **"Spawn a peaceful prey"**: spawns a healthy elk designated for hunting, on the next clicked cell, and sends a hunter that is not already hunting, healed first if they are downed or in a mental break. An elk never turns manhunter when hurt. The tests use elk too.
 - **"Spawn a hostile prey"**: the same with a manhunter muffalo, which attacks the colonists. Test 6 uses one that is bleeding out.
-- **The buttons of the tests**: see [Tests](#tests). They change the weapons of the hunters and the mod's settings when the test needs it: "Reset everything" restores the settings and takes back the weapons given. A test that needs a missing mod is greyed out, and its tooltip says why.
+- **The buttons of the tests**: see [Tests](#tests). They change the weapons of the hunters and the mod's settings when the test needs it: "Reset everything" restores the settings and takes back the weapons given. A test that needs a missing mod, or a mod to be disabled, is greyed out, and its tooltip says why.
