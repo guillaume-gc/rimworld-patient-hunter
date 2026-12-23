@@ -47,7 +47,9 @@ ln -s "$PWD" "$HOME/Library/Application Support/Steam/steamapps/common/RimWorld/
 
 Enable Harmony, Patient Hunter, and Combat Extended or Yayo's Combat 3 in the mod list. With Yayo's Combat 3, turn its ammunition setting on. Test with each of the two, since they hunt with different job drivers.
 
-The test tools, opened from the mod's settings in development mode and described in the README, set up the test situations. The tests to run in game, before a release and after an update of the game or of these mods, are listed in [Docs/manual-tests.md](Docs/manual-tests.md).
+In development mode, the mod's settings window (Options > Mod options > Patient Hunter) has an "Open the test tools" button. It only works in a game with a map; elsewhere it is greyed out. The test tools change the current game, so a warning asks for confirmation the first time their window opens, and again after a save is loaded.
+
+The window has a button for each test, which sets up its situation and shows the expected result. Other buttons reset everything, or spawn a peaceful or a hostile prey at the next clicked cell. The tests to run in game, before a release and after an update of the game or of these mods, are listed in [Docs/manual-tests.md](Docs/manual-tests.md).
 
 ## Reading the game's code
 
