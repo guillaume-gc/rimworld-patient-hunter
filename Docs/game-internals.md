@@ -83,6 +83,10 @@ When an animal dies:
 
 So an animal that dies from blood loss while still designated for hunting leaves a corpse that haulers can pick up.
 
+### Meat and leather
+
+The `MeatAmount` and `LeatherAmount` stats are multiplied by 0.66 when the creature has at least one wound that is not healed, however many there are (`StatPart_NotCarefullySlaughtered`). The cut that finishes off a downed prey does not count. They are also multiplied by the share of the body that is not missing (`StatPart_NaturalNotMissingBodyPartsCoverage`). This mod therefore does not avoid the first loss, and can only reduce the second one, by firing fewer shots.
+
 ### Bleeding
 
 - The total bleed rate is cached by the creature's health and only recomputed when its injuries change, so reading it every tick is cheap.
