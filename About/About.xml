@@ -20,7 +20,7 @@
   <loadAfter>
     <li>brrainz.harmony</li>
   </loadAfter>
-  <description>Saves ammunition when hunting: the hunter wounds the prey until blood loss is expected to down it, then stops hunting it and moves on, as if the prey were already dead. Once the prey is downed, a hunter comes back to finish it.
+  <description>In the vanilla game, hunters keep shooting a prey even when its wounds are already enough to down it. With this mod, they stop, move on to another prey or to other work, and come back to kill it once it is downed.
 
-Only useful with a mod that adds ammunition, such as Combat Extended or Yayo's Combat 3.</description>
+This saves time, and ammunition with a mod such as Combat Extended or Yayo's Combat 3.</description>
 </ModMetaData>
