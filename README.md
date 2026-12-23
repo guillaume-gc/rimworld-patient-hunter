@@ -1,8 +1,16 @@
 # RimWorld Patient Hunter
 
-RimWorld mod that saves ammunition when hunting. The hunter wounds the prey until blood loss is expected to down it, then stops hunting it and moves on, as if the prey were already dead. Once the prey is downed, a hunter comes back to finish it, as in the vanilla game.
+In the vanilla game, a hunter keeps shooting a prey until it is downed or dead, even when its wounds are already enough to down it. This costs time and ammunition for nothing.
 
-It is only useful with a mod that adds ammunition (Combat Extended, Yayo's Combat 3), because ammunition is unlimited in the vanilla game. It targets RimWorld 1.7.
+With this mod, hunters stop shooting a prey once it is losing enough blood to be downed soon, and move on to another prey or to other work. Once the prey is downed, a hunter comes back to kill it and bring it home.
+
+Hunters are free sooner and use less ammunition, which is useful with a mod such as Combat Extended or Yayo's Combat 3. Fewer shots also destroy fewer body parts, which sometimes leaves a little more meat and leather.
+
+An ammunition mod is not required.
+
+## Compatibility
+
+Patient Hunter targets RimWorld 1.7. It has been tested in game with Combat Extended and with Yayo's Combat 3: see the [test results](Docs/test-results.md).
 
 ## Installation
 
@@ -15,31 +23,52 @@ If the game was running, restart it.
 
 ## Behaviour
 
-- During a hunt, estimate how long the prey has before blood loss downs it: from its current blood loss and bleed rate, until the blood loss at which the game makes a creature lose consciousness. A prey with minor bleeding, too weak for its blood loss to grow, is never expected to be downed.
-- A setting, on by default, takes into account when the prey is downed. When it is off, every prey is estimated until it dies from blood loss instead, so hunters shoot longer.
-- A button restores the default settings.
-- If the estimated time is below a configurable threshold, 6 in-game hours by default, the hunter stops the hunt, as if the prey were dead, and moves on to another prey or to other work. Otherwise, it keeps wounding the prey.
-- A prey whose estimated time is below the threshold is not hunted again, by this hunter or any other. If its bleeding slows down and the estimate rises above the threshold, it can be hunted again.
-- When the player right-clicks such a prey with a hunter selected, prioritizing its hunt is unavailable. The reason says in about how long the prey is expected to be downed, or to die when that is what is estimated.
-- A downed prey is always hunted and killed, as in the vanilla game, whatever its estimated time. A prey can be downed earlier than estimated, from pain or other injuries: it is then hunted as any downed prey.
-- A creature that is never downed by blood loss, because its race never loses consciousness, is ignored by the mod: it is hunted until it dies, as in the vanilla game. This has not been tested in game: neither RimWorld nor its DLCs have such a creature that can be hunted, only another mod could add one.
-- A prey hostile to the hunter, such as an animal that turned on it after being wounded, is never left to bleed out: the hunter keeps shooting it, as in the vanilla game, until the prey comes close enough for the hunter's hostility response to make it flee.
-- A hunter without a ranged weapon, such as a melee hunter with Combat Extended, uses no ammunition: it hunts as in the vanilla game.
-- When the hunter stops, the aimed shot is cancelled, but the mod does not interrupt a burst already being fired: its remaining shots still go out. Some ammunition can therefore still be wasted, for example with a weapon that fires in bursts.
-- The prey keeps its hunting designation until it dies, so its corpse is not forbidden and haulers bring it back.
-- All animals are handled the same way.
-- When the game starts, a warning is written in the log if a value of the game that the estimate relies on seems to have changed, after an update of RimWorld for example. The mod keeps working, but its estimates may be wrong.
+For example, with the default threshold of 6 in-game hours, a prey expected to be downed in 5 hours is left. A prey expected to be downed in 10 hours is still hunted.
 
-## Development tools
+### How a hunt goes
 
-In development mode, the mod's settings window (Options > Mod options > Patient Hunter) has an "Open the test tools" button. It only works in a game with a map; elsewhere it is greyed out. The test tools change the current game, so a warning asks for confirmation the first time their window opens, and again after a save is loaded.
+1. During a hunt, the mod estimates how long the prey has before blood loss downs it, from its current blood loss and bleed rate.
+2. Once this time is below the threshold, the hunter stops the hunt and moves on to another prey or to other work.
+3. No hunter hunts this prey while its time stays below the threshold. If its bleeding slows down and the time rises above the threshold, it can be hunted again.
+4. Once the prey is downed, a hunter comes back to kill it, as in the vanilla game. This can happen earlier than estimated, because of pain or other injuries.
 
-The window has a button for each test of [Docs/manual-tests.md](Docs/manual-tests.md), which sets up its situation and shows the expected result. Other buttons reset everything, or spawn a peaceful or a hostile prey at the next clicked cell.
+The prey keeps its hunting designation until it dies, so its corpse is not forbidden and haulers bring it back.
+
+When the player right-clicks a prey that is left, with a hunter selected, prioritizing its hunt is unavailable. The reason says in about how long the prey is expected to be downed, or to die if the settings only count death.
+
+### Settings
+
+They are in Options > Mod options > Patient Hunter.
+
+| Setting | Default | Effect |
+|---|---|---|
+| Threshold | 6 in-game hours | A prey is left when its estimated time is below this value. A higher value makes hunters stop earlier. |
+| Take into account when the prey is downed | On | When off, the time is estimated until the prey dies from blood loss instead, so hunters shoot longer. |
+
+A button restores the default settings.
+
+### Special cases
+
+- **Downed prey**: always hunted and killed, whatever its estimated time.
+- **Minor bleeding**: too weak for blood loss to grow, so the prey is never expected to be downed. It is hunted as in the vanilla game.
+- **Hostile prey**, such as an animal that turned on the hunter after being wounded: never left. The hunter keeps shooting it until it comes close enough for the hunter's hostility response to make them flee.
+- **Hunter without a ranged weapon**, such as a melee hunter with Combat Extended: hunts as in the vanilla game, since no ammunition is used.
+- **Burst**: when the hunter stops, the aimed shot is cancelled, but a burst already being fired is not interrupted. Some ammunition can therefore still be wasted.
+- **Creature that never loses consciousness**: blood loss never downs it, so it is hunted until it dies, as in the vanilla game. This has not been tested in game: only another mod could add such a creature that can be hunted.
+- **Game update**: when the game starts, a warning is written in the log if a value of the game that the estimate relies on seems to have changed. The mod keeps working, but its estimates may be wrong.
+
+## Known issues
+
+- A prey that is left can leave the map before it is downed. It is then lost, as in the vanilla game when a wounded animal escapes. A lower threshold makes this less likely, because hunters shoot longer.
 
 ## Ideas for later
 
 - Hunt the prey again if it comes too close to the edge of the map, so it cannot escape.
 - Exceptions per species or danger level.
+
+## Use of AI
+
+This mod was written with the help of an AI assistant. The code has been reviewed by its author, and is checked by automated tests and by [tests in game](Docs/test-results.md). The mod contains no AI-generated art.
 
 ## License
 
