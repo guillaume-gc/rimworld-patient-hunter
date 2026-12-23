@@ -60,7 +60,7 @@ When the player right-clicks a prey that is left, with a hunter selected, priori
 
 ### Haul corpses urgently
 
-This feature needs [Allow Tool](#compatibility). Without it, corpses are hauled as in the vanilla game.
+This feature needs [Allow Tool](#compatibility). Without it, corpses are hauled as in the vanilla game, and the setting of this feature is greyed out.
 
 When an animal dies on the map, its corpse is marked to be hauled urgently, so colonists haul it before other work. The corpse is also allowed, even where the game would forbid it, such as outside the home area.
 
@@ -81,7 +81,7 @@ They are in Options > Mod options > Smart Hunter.
 | Leave a prey that is bleeding out | On | When off, hunters hunt every prey as in the vanilla game, and the next two settings are hidden. |
 | Threshold | 6 in-game hours | A prey is left when its estimated time is below this value. A higher value makes hunters stop earlier. |
 | Also take into account when the prey is downed | On | When off, the time is estimated until the prey dies from blood loss instead, so hunters shoot longer. |
-| Haul urgently, when they die | All animals | Greyed out without Allow Tool, with a message that says why. The other choices are all animals except those of the colony, only prey designated for hunting, and none, which turns this feature off. |
+| Haul urgently, when they die | All animals | Chooses whose corpses are hauled urgently: all animals, all animals except those of the colony, only prey designated for hunting, or none, which turns this feature off. |
 
 A button restores the default settings.
 
