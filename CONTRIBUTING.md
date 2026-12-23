@@ -79,7 +79,7 @@ What has been learnt from these sources is written in [Docs/game-internals.md](D
 
 Releases are built by GitHub Actions (`.github/workflows/release.yml`) when a version tag is pushed.
 
-1. Run the tests of [Docs/manual-tests.md](Docs/manual-tests.md). Write their results in the section of the new version in [Docs/test-results.md](Docs/test-results.md).
+1. Run the tests of [Docs/manual-tests.md](Docs/manual-tests.md). Write their results in [Docs/test-results.md](Docs/test-results.md).
 2. Check that `CHANGELOG.md` has a complete section for the new version.
 3. Set the new version in `modVersion` in `About/About.xml`, and commit it.
 4. Tag that commit with the same version, as an annotated tag, and push it with the branch:
