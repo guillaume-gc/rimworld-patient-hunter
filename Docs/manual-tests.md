@@ -31,7 +31,7 @@ The debug log gives the time until each prey is expected to be downed and to die
 8. **Threshold.** The threshold is now 0.25 hours: a hunter hunts the prey, although it will be downed in 3 hours. With the default threshold, it would be left as in test 2.
 9. **Loading a save.** The game pauses as soon as a hunter hunts the prey: save, load that save, then unpause. The hunter goes on hunting, then stops as in test 1. Keep the window open until the pause.
 10. **Out of ammunition.** Needs Combat Extended or Yayo's Combat 3. The hunters have two shots left. When a hunter has no ammunition left, the hunt ends without an error in the log.
-11. **Only death counts.** The setting "Also take into account when the prey is downed" is turned off, so being downed is no longer taken into account: a hunter hunts the prey, although it will be downed in 3 hours, then finishes it off.
+11. **Only death counts.** The setting "Also take into account when the prey is downed" is turned off, so being downed is no longer taken into account, and the threshold is now 1.5 hours: a hunter hunts the prey, although it will be downed in 1 hour, then finishes it off. The threshold is lower than the default because each wound brings death closer: with 6 hours, the prey could be left before it is downed.
 12. **Prey hauled urgently.** The setting is "Only prey designated for hunting". The prey dies by itself after 1 second. Its corpse is marked to be hauled urgently, and a colonist carries it to storage before other work. The mark is then gone.
 13. **Bleeding prey not left.** The setting "Leave a prey that is bleeding out" is turned off: a hunter hunts the prey as in the vanilla game, although it will be downed in 3 hours.
 14. **Prey not hauled urgently.** As test 12, but the setting is "None": the corpse is not marked to be hauled urgently. It is hauled as in the vanilla game.
@@ -39,7 +39,7 @@ The debug log gives the time until each prey is expected to be downed and to die
 16. **Wild animal not hauled urgently.** As test 15, but the setting is "Only prey designated for hunting": the corpse is not marked to be hauled urgently.
 17. **Colony animal hauled urgently.** The setting is "All animals". An animal of the colony dies by itself after 1 second. Its corpse is marked and hauled as in test 12.
 18. **Colony animal not hauled urgently.** As test 17, but the setting is "All animals, except those of the colony": the corpse is not marked to be hauled urgently.
-19. **Without Allow Tool.** Only runs when Allow Tool is disabled. The setting is "All animals". A wild animal dies by itself after 1 second. Nothing else happens: its corpse is not marked, it is hauled or left as in the vanilla game, and the debug log has no error. In the mod's settings, the choices under "Haul urgently, when they die" are greyed out.
+19. **No urgent hauling without Allow Tool.** Only runs when Allow Tool is disabled. The setting is "All animals". A wild animal dies by itself after 1 second. Nothing else happens: its corpse is not marked, it is hauled or left as in the vanilla game, and the debug log has no error. In the mod's settings, the choices under "Haul urgently, when they die" are greyed out.
 
 Tests 12 and 14 to 18 need Allow Tool. They check the setting "Haul urgently, when they die", which each of them changes. When a corpse is not marked, a colonist may still haul it, as in the vanilla game: look at the mark, not at the hauling.
 

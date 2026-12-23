@@ -59,7 +59,7 @@
   <SmartHunter.Test.OutOfAmmunition>10. Plus de munitions</SmartHunter.Test.OutOfAmmunition>
   <SmartHunter.Test.OutOfAmmunition.Expected>Il reste deux tirs aux chasseurs. Quand un chasseur n'a plus de munitions, la chasse se termine sans erreur dans le journal.</SmartHunter.Test.OutOfAmmunition.Expected>
   <SmartHunter.Test.UntilDeath>11. Seule la mort compte</SmartHunter.Test.UntilDeath>
-  <SmartHunter.Test.UntilDeath.Expected>La mise à terre n'est plus prise en compte : un chasseur chasse la proie, même si elle sera à terre dans 3 heures, puis l'achève.</SmartHunter.Test.UntilDeath.Expected>
+  <SmartHunter.Test.UntilDeath.Expected>La mise à terre n'est plus prise en compte, et le seuil est maintenant de 1,5 heure : un chasseur chasse la proie, même si elle sera à terre dans 1 heure, puis l'achève.</SmartHunter.Test.UntilDeath.Expected>
   <SmartHunter.Test.HaulPrey>12. Proie : en urgence</SmartHunter.Test.HaulPrey>
   <SmartHunter.Test.HaulPrey.Expected>Seules les proies désignées pour la chasse sont transportées en urgence. La proie meurt toute seule après 1 seconde. Son corps est marqué à transporter en urgence, et un colon le porte au stockage avant tout autre travail. La marque disparaît ensuite.</SmartHunter.Test.HaulPrey.Expected>
   <SmartHunter.Test.NeverLeft>13. Proie qui saigne non laissée</SmartHunter.Test.NeverLeft>
@@ -74,7 +74,7 @@
   <SmartHunter.Test.HaulColonyAnimal.Expected>Tous les animaux sont transportés en urgence. Un animal de la colonie meurt tout seul après 1 seconde. Son corps est marqué à transporter en urgence, et un colon le porte au stockage avant tout autre travail.</SmartHunter.Test.HaulColonyAnimal.Expected>
   <SmartHunter.Test.ColonyAnimalNotHauled>18. Animal de la colonie : sans urgence</SmartHunter.Test.ColonyAnimalNotHauled>
   <SmartHunter.Test.ColonyAnimalNotHauled.Expected>Tous les animaux sauf ceux de la colonie sont transportés en urgence. Un animal de la colonie meurt tout seul après 1 seconde. Son corps n'est pas marqué à transporter en urgence.</SmartHunter.Test.ColonyAnimalNotHauled.Expected>
-  <SmartHunter.Test.WithoutAllowTool>19. Sans Allow Tool</SmartHunter.Test.WithoutAllowTool>
+  <SmartHunter.Test.WithoutAllowTool>19. Pas d'urgence sans Allow Tool</SmartHunter.Test.WithoutAllowTool>
   <SmartHunter.Test.WithoutAllowTool.Expected>Tous les animaux sont réglés pour être transportés en urgence, mais Allow Tool n'est pas activé. Un animal sauvage meurt tout seul après 1 seconde. Rien d'autre ne se passe : son corps n'est pas marqué, il est transporté ou laissé comme dans le jeu de base, et le journal ne contient aucune erreur.</SmartHunter.Test.WithoutAllowTool.Expected>
   <SmartHunter.Test.NeedsNoAllowTool>Fonctionne seulement sans Allow Tool : désactivez-le, puis relancez le jeu.</SmartHunter.Test.NeedsNoAllowTool>
   <SmartHunter.Test.NeedsAllowTool>Nécessite Allow Tool.</SmartHunter.Test.NeedsAllowTool>

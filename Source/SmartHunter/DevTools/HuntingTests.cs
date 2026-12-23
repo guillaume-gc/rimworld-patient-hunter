@@ -41,6 +41,10 @@ public static class HuntingTests
     private const float UnderThreshold = 3f;
     private const float DownedSoon = 1f;
 
+    // For the test that only counts death: above DownedSoon, so that the prey would be left if being downed counted, but low
+    // enough that the wounds of the hunt do not bring its death under the threshold before it is downed.
+    private const int UntilDeathThresholdTicks = BloodLossCalculator.TicksPerHour * 3 / 2;
+
     // Long enough to see that no hunter takes the prey: 10 seconds at normal speed.
     private const int TicksBeforeBleedingSlows = 600;
 
@@ -103,7 +107,8 @@ public static class HuntingTests
         },
 
         new("SmartHunter.Test.UntilDeath", "SmartHunter.Test.UntilDeath.Expected",
-            map => Begin(map, PreyState.BleedingOut, UnderThreshold, countDowned: false)),
+            map => Begin(map, PreyState.BleedingOut, DownedSoon,
+                thresholdTicks: UntilDeathThresholdTicks, countDowned: false)),
 
         UrgentHaulingTest("SmartHunter.Test.HaulPrey", "SmartHunter.Test.HaulPrey.Expected",
             AnimalRole.DesignatedPrey, UrgentHaulingScope.DesignatedPrey),

@@ -59,7 +59,7 @@
   <SmartHunter.Test.OutOfAmmunition>10. Out of ammunition</SmartHunter.Test.OutOfAmmunition>
   <SmartHunter.Test.OutOfAmmunition.Expected>The hunters have two shots left. When a hunter has no ammunition left, the hunt ends without an error in the log.</SmartHunter.Test.OutOfAmmunition.Expected>
   <SmartHunter.Test.UntilDeath>11. Only death counts</SmartHunter.Test.UntilDeath>
-  <SmartHunter.Test.UntilDeath.Expected>Being downed is no longer taken into account: a hunter hunts the prey, although it will be downed in 3 hours, then finishes it off.</SmartHunter.Test.UntilDeath.Expected>
+  <SmartHunter.Test.UntilDeath.Expected>Being downed is no longer taken into account, and the threshold is now 1.5 hours: a hunter hunts the prey, although it will be downed in 1 hour, then finishes it off.</SmartHunter.Test.UntilDeath.Expected>
   <SmartHunter.Test.HaulPrey>12. Prey hauled urgently</SmartHunter.Test.HaulPrey>
   <SmartHunter.Test.HaulPrey.Expected>Only prey designated for hunting are hauled urgently. The prey dies by itself after 1 second. Its corpse is marked to be hauled urgently, and a colonist carries it to storage before other work. The mark is then gone.</SmartHunter.Test.HaulPrey.Expected>
   <SmartHunter.Test.NeverLeft>13. Bleeding prey not left</SmartHunter.Test.NeverLeft>
@@ -74,7 +74,7 @@
   <SmartHunter.Test.HaulColonyAnimal.Expected>All animals are hauled urgently. An animal of the colony dies by itself after 1 second. Its corpse is marked to be hauled urgently, and a colonist carries it to storage before other work.</SmartHunter.Test.HaulColonyAnimal.Expected>
   <SmartHunter.Test.ColonyAnimalNotHauled>18. Colony animal not hauled urgently</SmartHunter.Test.ColonyAnimalNotHauled>
   <SmartHunter.Test.ColonyAnimalNotHauled.Expected>All animals except those of the colony are hauled urgently. An animal of the colony dies by itself after 1 second. Its corpse is not marked to be hauled urgently.</SmartHunter.Test.ColonyAnimalNotHauled.Expected>
-  <SmartHunter.Test.WithoutAllowTool>19. Without Allow Tool</SmartHunter.Test.WithoutAllowTool>
+  <SmartHunter.Test.WithoutAllowTool>19. No urgent hauling without Allow Tool</SmartHunter.Test.WithoutAllowTool>
   <SmartHunter.Test.WithoutAllowTool.Expected>All animals are set to be hauled urgently, but Allow Tool is not enabled. A wild animal dies by itself after 1 second. Nothing else happens: its corpse is not marked, it is hauled or left as in the vanilla game, and the log has no error.</SmartHunter.Test.WithoutAllowTool.Expected>
   <SmartHunter.Test.NeedsNoAllowTool>Only runs without Allow Tool: disable it, then restart the game.</SmartHunter.Test.NeedsNoAllowTool>
   <SmartHunter.Test.NeedsAllowTool>Needs Allow Tool.</SmartHunter.Test.NeedsAllowTool>
