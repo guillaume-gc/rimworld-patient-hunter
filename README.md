@@ -33,9 +33,11 @@ If the game was running, restart it.
 
 ## Behaviour
 
+### Leave a prey that is bleeding out
+
 For example, with the default threshold of 6 in-game hours, a prey expected to be downed in 5 hours is left. A prey expected to be downed in 10 hours is still hunted.
 
-### How a hunt goes
+#### How a hunt goes
 
 1. During a hunt, the mod estimates how long the prey has before blood loss downs it, from its current blood loss and bleed rate.
 2. Once this time is below the threshold, the hunter stops the hunt and moves on to another prey or to other work.
@@ -44,9 +46,31 @@ For example, with the default threshold of 6 in-game hours, a prey expected to b
 
 The prey keeps its hunting designation until it dies, so its corpse is not forbidden and haulers bring it back.
 
-With [Allow Tool](https://steamcommunity.com/sharedfiles/filedetails/?id=761421485), the corpses of animals are also marked to be hauled urgently, so they are less likely to rot where they died. By default, this applies to every animal that dies on the map, whatever the cause. A setting can exclude the animals of the colony, keep only the prey designated for hunting, or turn this off. A downed animal is not hauled until it dies.
-
 When the player right-clicks a prey that is left, with a hunter selected, prioritizing its hunt is unavailable. The reason says in about how long the prey is expected to be downed, or to die if the settings only count death.
+
+#### Special cases
+
+- **Downed prey**: always hunted and killed, whatever its estimated time.
+- **Minor bleeding**: too weak for blood loss to grow, so the prey is never expected to be downed. It is hunted as in the vanilla game.
+- **Hostile prey**, such as an animal that turned on the hunter after being wounded: never left. The hunter keeps shooting it until it comes close enough for the hunter's hostility response to make them flee.
+- **Hunter without a ranged weapon**, such as a melee hunter with Combat Extended: hunts as in the vanilla game, since no ammunition is used.
+- **Burst**: when the hunter stops, the aimed shot is cancelled, but a burst already being fired is not interrupted. Some ammunition can therefore still be wasted.
+- **Creature that never loses consciousness**: blood loss never downs it, so it is hunted until it dies, as in the vanilla game. This has not been tested in game: only another mod could add such a creature that can be hunted.
+- **Game update**: when the game starts, a warning is written in the log if a value of the game that the estimate relies on seems to have changed. The mod keeps working, but its estimates may be wrong.
+
+### Haul corpses urgently
+
+This feature needs [Allow Tool](#compatibility). Without it, corpses are hauled as in the vanilla game.
+
+When an animal dies on the map, its corpse is marked to be hauled urgently, so colonists haul it before other work. The corpse is also allowed, even where the game would forbid it, such as outside the home area.
+
+By default, this applies to every animal, whatever the cause of its death: hunted or not, wild or from the colony. A setting can exclude the animals of the colony, keep only the prey designated for hunting, or turn this off.
+
+#### Special cases
+
+- **Downed animal**: not hauled until it dies.
+- **Wild man designated for hunting**: hauled urgently too, like any prey designated for hunting.
+- **Corpse already in its best storage, or in a place not discovered yet**: not marked.
 
 ### Settings
 
@@ -60,16 +84,6 @@ They are in Options > Mod options > Smart Hunter.
 | Haul urgently, when they die | All animals | Only shown with Allow Tool. The other choices are all animals except those of the colony, only prey designated for hunting, and none, which turns this feature off. |
 
 A button restores the default settings.
-
-### Special cases
-
-- **Downed prey**: always hunted and killed, whatever its estimated time.
-- **Minor bleeding**: too weak for blood loss to grow, so the prey is never expected to be downed. It is hunted as in the vanilla game.
-- **Hostile prey**, such as an animal that turned on the hunter after being wounded: never left. The hunter keeps shooting it until it comes close enough for the hunter's hostility response to make them flee.
-- **Hunter without a ranged weapon**, such as a melee hunter with Combat Extended: hunts as in the vanilla game, since no ammunition is used.
-- **Burst**: when the hunter stops, the aimed shot is cancelled, but a burst already being fired is not interrupted. Some ammunition can therefore still be wasted.
-- **Creature that never loses consciousness**: blood loss never downs it, so it is hunted until it dies, as in the vanilla game. This has not been tested in game: only another mod could add such a creature that can be hunted.
-- **Game update**: when the game starts, a warning is written in the log if a value of the game that the estimate relies on seems to have changed. The mod keeps working, but its estimates may be wrong.
 
 ## Known issues
 
