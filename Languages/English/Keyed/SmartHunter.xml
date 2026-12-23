@@ -24,7 +24,7 @@
   <SmartHunter.TestTools.Open>Open the test tools</SmartHunter.TestTools.Open>
   <SmartHunter.TestTools.Open.Tooltip>Opens a window that sets up situations to test the mod.\n\nThis button is only shown when development mode is on.</SmartHunter.TestTools.Open.Tooltip>
   <SmartHunter.TestTools.NeedGame>Load a game to use the test tools.</SmartHunter.TestTools.NeedGame>
-  <SmartHunter.TestTools.Warning>The test tools change the current game: they spawn prey, remove every wild animal from the map, set the time to 6 in the morning of the same day, heal colonists, end their mental breaks, change their weapons, ammunition, needs, schedules and work priorities, and restore the default settings of this mod. Save your game first, or use a test colony.\n\nOpen the test tools?</SmartHunter.TestTools.Warning>
+  <SmartHunter.TestTools.Warning>The test tools change the current game in ways that cannot be undone: they remove every wild animal from the map, change the weapons of your colonists, and much more.\n\nSave your game first, or use a test colony.\n\nOpen the test tools?</SmartHunter.TestTools.Warning>
   <SmartHunter.TestTools.Description>Each test runs with one button, and shows its result within seconds: compare it with the expected result shown below, then start the next one. Starting a test resets everything, removes the wild animals from the map, heals and calms colonists, sets the time to 6 in the morning and ends the previous test.</SmartHunter.TestTools.Description>
   <SmartHunter.TestTools.Reset>Reset everything</SmartHunter.TestTools.Reset>
   <SmartHunter.TestTools.BackToSettings>Back to the settings</SmartHunter.TestTools.BackToSettings>
