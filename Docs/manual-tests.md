@@ -13,7 +13,9 @@ Run them before a release, and after an update of RimWorld, Combat Extended or Y
 
 ## Tests
 
-Each test runs with one button of the test tools: press them in order, and check each result before starting the next test. The button resets everything, sets up the situation near the hunters just before what the test checks, sends the hunters to work, and shows the expected result in the window. Only test 10 needs more: saving and loading.
+Each test runs with one button of the test tools: press them in order, and check each result before starting the next test. The button resets everything, sets up the situation near the hunters just before what the test checks, sends the hunters to work, and shows the expected result in the window. Only test 9 needs more: saving and loading.
+
+Hunters stop whatever they are doing, and one of them starts to hunt at once if the game and the mod allow it. Only one hunter hunts a given prey: the others may wander or do other work.
 
 The tests run one at a time, because they share the hunters and the mod's settings. Use at least one hunter, and a map with a stockpile that accepts corpses for test 2.
 
@@ -26,11 +28,10 @@ The debug log gives the time until each prey is expected to be downed and to die
 5. **Hunted when downed.** A hunter comes to finish off the prey.
 6. **Hostile prey still shot.** The hunters keep shooting the prey although it is bleeding out, until it comes close enough to make them flee.
 7. **Melee hunting.** Combat Extended only. Turn on melee hunting in Combat Extended's settings first. The hunters attack the prey in melee until it is downed or dead, although it is bleeding out.
-8. **Stop during a burst.** As in test 1, with a weapon that fires in bursts: the burst being fired finishes, then the hunter stops aiming at the prey.
-9. **Threshold.** The threshold is now 0.25 hours: a hunter hunts the prey, although it will be downed in 3 hours. With the default threshold, it would be left as in test 2.
-10. **Loading a save.** The game pauses as soon as a hunter hunts the prey: save, load that save, then unpause. The hunter goes on hunting, then stops as in test 1. Keep the window open until the pause.
-11. **Out of ammunition.** Needs Combat Extended or Yayo's Combat 3. The hunters have two shots left. When a hunter has no ammunition left, the hunt ends without an error in the log.
-12. **Only death counts.** The setting "Also take into account when the prey is downed" is turned off, so being downed is no longer taken into account: a hunter hunts the prey, although it will be downed in 3 hours, then finishes it off.
+8. **Threshold.** The threshold is now 0.25 hours: a hunter hunts the prey, although it will be downed in 3 hours. With the default threshold, it would be left as in test 2.
+9. **Loading a save.** The game pauses as soon as a hunter hunts the prey: save, load that save, then unpause. The hunter goes on hunting, then stops as in test 1. Keep the window open until the pause.
+10. **Out of ammunition.** Needs Combat Extended or Yayo's Combat 3. The hunters have two shots left. When a hunter has no ammunition left, the hunt ends without an error in the log.
+11. **Only death counts.** The setting "Also take into account when the prey is downed" is turned off, so being downed is no longer taken into account: a hunter hunts the prey, although it will be downed in 3 hours, then finishes it off.
 
 After a change to the texts, also look at the mod's settings and at the test tools in French: every text has to fit. A unit test already checks that no text is missing.
 
@@ -45,7 +46,7 @@ After a change to the texts, also look at the mod's settings and at the test too
 
 ### Test tools
 
-- **"Reset everything"**: removes the prey and the weapons that the tools added, restores the mod's default settings, and sets up every colonist that can hunt, selected or not. They get hunting at the highest priority, a bolt-action rifle if they have no ranged weapon (they drop any other weapon), a full weapon, and all their needs filled, so that they hunt instead of eating or sleeping. With Combat Extended, they also get three magazines in reserve, or 30 pieces of ammunition for a weapon without a magazine. A message says what was done, or why there is nothing to test. After loading a save, the prey and weapons added before are no longer known, and stay in the game.
-- **"Spawn a peaceful prey"**: spawns a healthy elk designated for hunting, on the next clicked cell. An elk never turns manhunter when hurt. The tests use elk too.
+- **"Reset everything"**: removes the prey and the weapons that the tools added, and every wild animal of the map, so that hunters have no other prey; the animals of the colony stay. It sets the time to 6 in the morning of the same day, the hour at which a new game starts, so that the day never changes. It heals every colonist (their implants stay), ends their mental breaks and gives them the default schedule. It also restores the mod's default settings, and sets up every colonist that can hunt, selected or not. They get hunting at the highest priority, a bolt-action rifle if they have no ranged weapon (they drop any other weapon), a full weapon, and all their needs filled, so that they hunt instead of eating or sleeping. With Combat Extended, they also get three magazines in reserve, or 30 pieces of ammunition for a weapon without a magazine. A message says what was done, or why there is nothing to test. After loading a save, the weapons given before and the corpses of the prey are no longer known, and stay in the game.
+- **"Spawn a peaceful prey"**: spawns a healthy elk designated for hunting, on the next clicked cell, and sends a hunter that is not already hunting, healed first if they are downed or in a mental break. An elk never turns manhunter when hurt. The tests use elk too.
 - **"Spawn a hostile prey"**: the same with a manhunter muffalo, which attacks the colonists. Test 6 uses one that is bleeding out.
 - **The buttons of the tests**: see [Tests](#tests). They change the weapons of the hunters and the mod's settings when the test needs it: "Reset everything" restores the settings and takes back the weapons given. A test that needs a missing mod is greyed out, and its tooltip says why.

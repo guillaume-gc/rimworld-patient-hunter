@@ -15,8 +15,8 @@
   <PatientHunter.TestTools.Open>Ouvrir les outils de test</PatientHunter.TestTools.Open>
   <PatientHunter.TestTools.Open.Tooltip>Ouvre une fenêtre qui prépare des situations pour tester le mod.\n\nCe bouton n'est affiché que si le mode développement est activé.</PatientHunter.TestTools.Open.Tooltip>
   <PatientHunter.TestTools.NeedGame>Chargez une partie pour utiliser les outils de test.</PatientHunter.TestTools.NeedGame>
-  <PatientHunter.TestTools.Warning>Les outils de test modifient la partie en cours : ils créent et retirent des proies, changent les armes, les munitions, les besoins et les priorités de travail des colons, et rétablissent les réglages par défaut de ce mod. Sauvegardez d'abord votre partie, ou utilisez une colonie de test.\n\nOuvrir les outils de test ?</PatientHunter.TestTools.Warning>
-  <PatientHunter.TestTools.Description>Chaque test se lance avec un seul bouton et montre son résultat en quelques secondes : comparez-le avec le résultat attendu affiché plus bas, puis lancez le suivant. Lancer un test réinitialise tout et arrête le précédent.</PatientHunter.TestTools.Description>
+  <PatientHunter.TestTools.Warning>Les outils de test modifient la partie en cours : ils créent des proies, retirent tous les animaux sauvages de la carte, remettent l'heure à 6 h du matin le même jour, soignent les colons, arrêtent leurs crises mentales, changent leurs armes, leurs munitions, leurs besoins, leurs emplois du temps et leurs priorités de travail, et rétablissent les réglages par défaut de ce mod. Sauvegardez d'abord votre partie, ou utilisez une colonie de test.\n\nOuvrir les outils de test ?</PatientHunter.TestTools.Warning>
+  <PatientHunter.TestTools.Description>Chaque test se lance avec un seul bouton et montre son résultat en quelques secondes : comparez-le avec le résultat attendu affiché plus bas, puis lancez le suivant. Lancer un test réinitialise tout, retire les animaux sauvages de la carte, soigne et calme les colons, remet l'heure à 6 h du matin et arrête le test précédent.</PatientHunter.TestTools.Description>
   <PatientHunter.TestTools.Reset>Tout réinitialiser</PatientHunter.TestTools.Reset>
   <PatientHunter.TestTools.SpawnPeaceful>Créer une proie pacifique</PatientHunter.TestTools.SpawnPeaceful>
   <PatientHunter.TestTools.SpawnHostile>Créer une proie hostile</PatientHunter.TestTools.SpawnHostile>
@@ -41,16 +41,14 @@
   <PatientHunter.Test.Hostile.Expected>Les chasseurs continuent de tirer sur la proie, même si elle se vide de son sang, jusqu'à ce qu'elle soit assez proche pour les faire fuir.</PatientHunter.Test.Hostile.Expected>
   <PatientHunter.Test.Melee>7. Chasse en mêlée</PatientHunter.Test.Melee>
   <PatientHunter.Test.Melee.Expected>Activez d'abord la chasse en mêlée dans les réglages de Combat Extended. Les chasseurs attaquent la proie en mêlée jusqu'à ce qu'elle soit à terre ou morte, même si elle se vide de son sang.</PatientHunter.Test.Melee.Expected>
-  <PatientHunter.Test.Burst>8. Arrêt pendant une rafale</PatientHunter.Test.Burst>
-  <PatientHunter.Test.Burst.Expected>Comme le test 1, avec une arme à rafales : la rafale en cours se termine, puis le chasseur arrête de viser la proie.</PatientHunter.Test.Burst.Expected>
-  <PatientHunter.Test.Threshold>9. Seuil</PatientHunter.Test.Threshold>
+  <PatientHunter.Test.Threshold>8. Seuil</PatientHunter.Test.Threshold>
   <PatientHunter.Test.Threshold.Expected>Le seuil est maintenant de 0,25 heure : un chasseur chasse la proie, même si elle sera à terre dans 3 heures. Avec le seuil par défaut, elle serait laissée comme dans le test 2.</PatientHunter.Test.Threshold.Expected>
-  <PatientHunter.Test.Loading>10. Chargement d'une sauvegarde</PatientHunter.Test.Loading>
+  <PatientHunter.Test.Loading>9. Chargement d'une sauvegarde</PatientHunter.Test.Loading>
   <PatientHunter.Test.Loading.Expected>Le jeu se met en pause dès qu'un chasseur chasse la proie : sauvegardez, chargez cette sauvegarde, puis enlevez la pause. Le chasseur continue la chasse, puis s'arrête comme dans le test 1. Gardez cette fenêtre ouverte jusqu'à la pause.</PatientHunter.Test.Loading.Expected>
   <PatientHunter.Test.Loading.Save>Sauvegardez maintenant, puis chargez cette sauvegarde.</PatientHunter.Test.Loading.Save>
-  <PatientHunter.Test.OutOfAmmunition>11. Plus de munitions</PatientHunter.Test.OutOfAmmunition>
+  <PatientHunter.Test.OutOfAmmunition>10. Plus de munitions</PatientHunter.Test.OutOfAmmunition>
   <PatientHunter.Test.OutOfAmmunition.Expected>Il reste deux tirs aux chasseurs. Quand un chasseur n'a plus de munitions, la chasse se termine sans erreur dans le journal.</PatientHunter.Test.OutOfAmmunition.Expected>
-  <PatientHunter.Test.UntilDeath>12. Seule la mort compte</PatientHunter.Test.UntilDeath>
+  <PatientHunter.Test.UntilDeath>11. Seule la mort compte</PatientHunter.Test.UntilDeath>
   <PatientHunter.Test.UntilDeath.Expected>La mise à terre n'est plus prise en compte : un chasseur chasse la proie, même si elle sera à terre dans 3 heures, puis l'achève.</PatientHunter.Test.UntilDeath.Expected>
   <PatientHunter.Test.NeedsCombatExtended>Nécessite Combat Extended.</PatientHunter.Test.NeedsCombatExtended>
   <PatientHunter.Test.NeedsAmmunition>Nécessite un mod qui ajoute des munitions, avec son réglage de munitions activé.</PatientHunter.Test.NeedsAmmunition>

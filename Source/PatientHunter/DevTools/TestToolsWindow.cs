@@ -150,8 +150,12 @@ public class TestToolsWindow : Window
         // The player can switch to another map before clicking: spawn on the map that was clicked.
         Find.Targeter.BeginTargeting(
             TargetingParameters.ForCell(),
-            target => HuntingTestTools.SpawnPrey(
-                Find.CurrentMap, target.Cell, HuntingTestTools.PreyState.Healthy, hostile),
+            target =>
+            {
+                Map clickedMap = Find.CurrentMap;
+                HuntingTestTools.SpawnPrey(clickedMap, target.Cell, HuntingTestTools.PreyState.Healthy, hostile);
+                HuntingTestTools.SendHunters(clickedMap);
+            },
             requiresCastedSelected: false);
     }
 

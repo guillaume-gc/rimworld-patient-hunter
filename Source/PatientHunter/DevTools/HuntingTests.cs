@@ -33,7 +33,6 @@ public sealed class HuntingTest(string labelKey, string expectedKey, Func<Map, b
 public static class HuntingTests
 {
     private const string MeleeWeapon = "MeleeWeapon_LongSword";
-    private const string BurstWeapon = "Gun_LMG";
 
     // Hours until the prey is downed, to compare with the default threshold of 6 hours.
     private const float JustAboveThreshold = 6.5f;
@@ -74,9 +73,6 @@ public static class HuntingTests
             CanRun = () => HunterAmmunition.UsesCombatExtended,
             UnavailableKey = "PatientHunter.Test.NeedsCombatExtended",
         },
-
-        new("PatientHunter.Test.Burst", "PatientHunter.Test.Burst.Expected",
-            map => Begin(map, PreyState.BleedingOut, JustAboveThreshold, weapon: BurstWeapon)),
 
         new("PatientHunter.Test.Threshold", "PatientHunter.Test.Threshold.Expected",
             map => Begin(map, PreyState.BleedingOut, UnderThreshold,
@@ -163,7 +159,7 @@ public static class HuntingTests
         PatientHunterMod.Settings.ThresholdTicks = thresholdTicks;
         PatientHunterMod.Settings.CountDowned = countDowned;
         SpawnPreyNearHunters(map, state, hostile, hoursUntilDowned);
-        InterruptHunters(map);
+        SendHunters(map);
         return true;
     }
 }

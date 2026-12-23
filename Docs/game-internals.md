@@ -12,6 +12,8 @@ Checked against RimWorld 1.7 (Steam build 27448281), December 2026.
 
 The game counts time in ticks: 2,500 per in-game hour and 60,000 per in-game day (`GenDate.TicksPerHour` and `GenDate.TicksPerDay`).
 
+The date and the hour come from `TickManager.TicksAbs`, which is `TicksGame + gameStartAbsTick`. Cooldowns, jobs and cached values use `TicksGame`. To change the hour, the test tools change `gameStartAbsTick`: lowering `TicksGame` would leave all of these in the future.
+
 ### The hunt job
 
 `RimWorld.JobDriver_Hunt` runs the `Hunt` job. Its steps, in order:

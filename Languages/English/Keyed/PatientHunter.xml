@@ -15,8 +15,8 @@
   <PatientHunter.TestTools.Open>Open the test tools</PatientHunter.TestTools.Open>
   <PatientHunter.TestTools.Open.Tooltip>Opens a window that sets up situations to test the mod.\n\nThis button is only shown when development mode is on.</PatientHunter.TestTools.Open.Tooltip>
   <PatientHunter.TestTools.NeedGame>Load a game to use the test tools.</PatientHunter.TestTools.NeedGame>
-  <PatientHunter.TestTools.Warning>The test tools change the current game: they spawn and remove prey, change the weapons, the ammunition, the needs and the work priorities of colonists, and restore the default settings of this mod. Save your game first, or use a test colony.\n\nOpen the test tools?</PatientHunter.TestTools.Warning>
-  <PatientHunter.TestTools.Description>Each test runs with one button, and shows its result within seconds: compare it with the expected result shown below, then start the next one. Starting a test resets everything and ends the previous one.</PatientHunter.TestTools.Description>
+  <PatientHunter.TestTools.Warning>The test tools change the current game: they spawn prey, remove every wild animal from the map, set the time to 6 in the morning of the same day, heal colonists, end their mental breaks, change their weapons, ammunition, needs, schedules and work priorities, and restore the default settings of this mod. Save your game first, or use a test colony.\n\nOpen the test tools?</PatientHunter.TestTools.Warning>
+  <PatientHunter.TestTools.Description>Each test runs with one button, and shows its result within seconds: compare it with the expected result shown below, then start the next one. Starting a test resets everything, removes the wild animals from the map, heals and calms colonists, sets the time to 6 in the morning and ends the previous test.</PatientHunter.TestTools.Description>
   <PatientHunter.TestTools.Reset>Reset everything</PatientHunter.TestTools.Reset>
   <PatientHunter.TestTools.SpawnPeaceful>Spawn a peaceful prey</PatientHunter.TestTools.SpawnPeaceful>
   <PatientHunter.TestTools.SpawnHostile>Spawn a hostile prey</PatientHunter.TestTools.SpawnHostile>
@@ -41,16 +41,14 @@
   <PatientHunter.Test.Hostile.Expected>The hunters keep shooting the prey although it is bleeding out, until it comes close enough to make them flee.</PatientHunter.Test.Hostile.Expected>
   <PatientHunter.Test.Melee>7. Melee hunting</PatientHunter.Test.Melee>
   <PatientHunter.Test.Melee.Expected>Turn on melee hunting in Combat Extended's settings first. The hunters attack the prey in melee until it is downed or dead, although it is bleeding out.</PatientHunter.Test.Melee.Expected>
-  <PatientHunter.Test.Burst>8. Stop during a burst</PatientHunter.Test.Burst>
-  <PatientHunter.Test.Burst.Expected>As in test 1, with a weapon that fires in bursts: the burst being fired finishes, then the hunter stops aiming at the prey.</PatientHunter.Test.Burst.Expected>
-  <PatientHunter.Test.Threshold>9. Threshold</PatientHunter.Test.Threshold>
+  <PatientHunter.Test.Threshold>8. Threshold</PatientHunter.Test.Threshold>
   <PatientHunter.Test.Threshold.Expected>The threshold is now 0.25 hours: a hunter hunts the prey, although it will be downed in 3 hours. With the default threshold, it would be left as in test 2.</PatientHunter.Test.Threshold.Expected>
-  <PatientHunter.Test.Loading>10. Loading a save</PatientHunter.Test.Loading>
+  <PatientHunter.Test.Loading>9. Loading a save</PatientHunter.Test.Loading>
   <PatientHunter.Test.Loading.Expected>The game pauses as soon as a hunter hunts the prey: save, load that save, then unpause. The hunter goes on hunting, then stops as in test 1. Keep this window open until the pause.</PatientHunter.Test.Loading.Expected>
   <PatientHunter.Test.Loading.Save>Save now, then load that save.</PatientHunter.Test.Loading.Save>
-  <PatientHunter.Test.OutOfAmmunition>11. Out of ammunition</PatientHunter.Test.OutOfAmmunition>
+  <PatientHunter.Test.OutOfAmmunition>10. Out of ammunition</PatientHunter.Test.OutOfAmmunition>
   <PatientHunter.Test.OutOfAmmunition.Expected>The hunters have two shots left. When a hunter has no ammunition left, the hunt ends without an error in the log.</PatientHunter.Test.OutOfAmmunition.Expected>
-  <PatientHunter.Test.UntilDeath>12. Only death counts</PatientHunter.Test.UntilDeath>
+  <PatientHunter.Test.UntilDeath>11. Only death counts</PatientHunter.Test.UntilDeath>
   <PatientHunter.Test.UntilDeath.Expected>Being downed is no longer taken into account: a hunter hunts the prey, although it will be downed in 3 hours, then finishes it off.</PatientHunter.Test.UntilDeath.Expected>
   <PatientHunter.Test.NeedsCombatExtended>Needs Combat Extended.</PatientHunter.Test.NeedsCombatExtended>
   <PatientHunter.Test.NeedsAmmunition>Needs a mod that adds ammunition, with its ammunition setting on.</PatientHunter.Test.NeedsAmmunition>

@@ -28,9 +28,13 @@ public static class HuntingTestTools
     private const float MinPreyDistance = 15f;
     private const int MaxPreyDistance = 30;
 
-    // The prey spawned and the weapons given since the last reset. Not saved: after loading a save, they stay in the game.
+    // The prey spawned and the weapons given since the last reset. Not saved: after loading a save, the weapons and the
+    // corpses of the prey stay in the game.
     private static readonly List<Pawn> SpawnedPrey = [];
     private static readonly List<Thing> GivenWeapons = [];
+
+    // The hour at which a new game starts.
+    private const int StartHour = 6;
 
     public enum PreyState
     {
@@ -40,8 +44,9 @@ public static class HuntingTestTools
         Downed,
     }
 
-    // Removes what the tools added, restores the mod's default settings and sets up the hunters. Returns false, after
-    // telling the player why, when there is no hunter.
+    // Removes what could keep a test from running: what the tools added, the wild animals, the time of day, and the wounds,
+    // mental states and schedules of the colonists. Then restores the mod's default settings and sets up the hunters.
+    // Returns false, after telling the player why, when there is no hunter.
     public static bool Reset(Map map, string weaponForAll = null, bool showResult = false)
     {
         foreach (Pawn prey in SpawnedPrey)
@@ -56,6 +61,18 @@ public static class HuntingTestTools
 
         SpawnedPrey.Clear();
         GivenWeapons.Clear();
+        RemoveWildAnimals(map);
+        SetClockToMorning(map);
+        foreach (Pawn colonist in map.mapPawns.FreeColonistsSpawned.ToList())
+        {
+            MakeAble(colonist);
+            if (colonist.timetable != null)
+            {
+                // The game's default schedule.
+                colonist.timetable = new Pawn_TimetableTracker(colonist);
+            }
+        }
+
         PatientHunterMod.Settings.RestoreDefaults();
         return SetUpHunters(map, weaponForAll, showResult);
     }
@@ -66,9 +83,11 @@ public static class HuntingTestTools
     // Spawns a prey near a hunter.
     public static void SpawnPreyNearHunters(Map map, PreyState state, bool hostile, float hoursUntilDowned)
     {
-        IntVec3 root = Hunters(map).FirstOrDefault()?.Position ?? map.Center;
+        Pawn nearbyHunter = Hunters(map).FirstOrDefault();
+        IntVec3 root = nearbyHunter?.Position ?? map.Center;
         if (!CellFinder.TryFindRandomCellNear(root, map, MaxPreyDistance,
-                cell => cell.Standable(map) && !cell.Fogged(map) && cell.DistanceTo(root) >= MinPreyDistance,
+                cell => cell.Standable(map) && !cell.Fogged(map) && cell.DistanceTo(root) >= MinPreyDistance
+                        && (nearbyHunter == null || nearbyHunter.CanReach(cell, PathEndMode.OnCell, Danger.Deadly)),
                 out IntVec3 preyCell))
         {
             preyCell = root;
@@ -143,6 +162,7 @@ public static class HuntingTestTools
         }
 
         hediffSet.DirtyCache();
+        SendHunters(prey.Map);
     }
 
     // Whether a hunter has started to hunt the last spawned prey.
@@ -153,14 +173,23 @@ public static class HuntingTestTools
             hunter.CurJobDef == JobDefOf.Hunt && hunter.CurJob.targetA.Thing == prey);
     }
 
-    // Makes the hunters look for work at once, instead of finishing what they are doing.
-    public static void InterruptHunters(Map map)
+    // Interrupts what the hunters are doing, and gives the last spawned prey to the first one allowed to hunt it. Left to
+    // choose, a hunter could wander, relax or do other work first, depending on their schedule and work priorities.
+    public static void SendHunters(Map map)
     {
+        Pawn prey = SpawnedPrey.LastOrDefault();
         foreach (Pawn hunter in Hunters(map).ToList())
         {
-            if (hunter.Downed || hunter.InMentalState)
+            // Several prey can be spawned in a row: a hunt in progress goes on, unless its prey was removed.
+            bool isHunting = hunter.CurJobDef == JobDefOf.Hunt && hunter.CurJob.targetA.Thing is { Destroyed: false };
+            if (isHunting)
             {
                 continue;
+            }
+
+            if (hunter.Downed || hunter.InMentalState)
+            {
+                MakeAble(hunter);
             }
 
             if (hunter.Drafted)
@@ -168,11 +197,33 @@ public static class HuntingTestTools
                 hunter.drafter.Drafted = false;
             }
 
-            if (hunter.CurJob != null)
+            Job hunt = IsInCurrentGame(prey) && prey.Spawned ? HuntAllowedByTheGame(hunter, prey) : null;
+            if (hunt != null)
+            {
+                hunter.jobs.StartJob(hunt, JobCondition.InterruptForced);
+            }
+            else if (hunter.CurJob != null)
             {
                 hunter.jobs.EndCurrentJob(JobCondition.InterruptForced);
             }
         }
+    }
+
+    // Asks the game's own work giver, which this mod patches: null for a prey that has to be left, or that another hunter
+    // already hunts.
+    private static Job HuntAllowedByTheGame(Pawn hunter, Pawn prey)
+    {
+        foreach (WorkGiverDef workGiverDef in WorkTypeDefOf.Hunting.workGiversByPriority)
+        {
+            if (workGiverDef.Worker is WorkGiver_Scanner workGiver
+                && !workGiver.ShouldSkip(hunter)
+                && workGiver.HasJobOnThing(hunter, prey))
+            {
+                return workGiver.JobOnThing(hunter, prey);
+            }
+        }
+
+        return null;
     }
 
     // Every hunter gets hunting enabled, a weapon, ammunition if an ammunition mod is used, and all their needs filled,
@@ -254,6 +305,59 @@ public static class HuntingTestTools
     // False for what was added before loading a save: it belongs to a game that is no longer played.
     private static bool IsInCurrentGame(Thing thing) =>
         thing is { Destroyed: false, MapHeld: not null } && Find.Maps.Contains(thing.MapHeld);
+
+    // Sets the clock to 6 in the morning of the same day, so that starting many tests does not make days go by. It moves the
+    // date of the game's start, not the ticks counted since: going back on these would leave cooldowns and cached values
+    // in the future, and block them for hours.
+    private static void SetClockToMorning(Map map)
+    {
+        TickManager tickManager = Find.TickManager;
+        int ticksSinceMorning = GenLocalDate.DayTick(map) - StartHour * GenDate.TicksPerHour;
+        int gameStartTick = tickManager.gameStartAbsTick - ticksSinceMorning;
+
+        // The game takes 0 for "not set".
+        tickManager.gameStartAbsTick = gameStartTick == 0 ? 1 : gameStartTick;
+    }
+
+    // Heals the colonist, and ends their mental state and stun.
+    private static void MakeAble(Pawn colonist)
+    {
+        // Does not return the parts replaced by an artificial one.
+        foreach (Hediff_MissingPart missingPart in colonist.health.hediffSet.GetMissingPartsCommonAncestors().ToList())
+        {
+            colonist.health.RestorePart(missingPart.Part);
+        }
+
+        // Wounds, illnesses, blood loss, addictions. The game marks what cannot be cured, such as the effects of genes.
+        foreach (Hediff hediff in colonist.health.hediffSet.hediffs.ToList())
+        {
+            bool isCurable = hediff.def.isBad && hediff.def.everCurableByItem;
+            bool isBodyPart = hediff.def.countsAsAddedPartOrImplant || hediff is Hediff_AddedPart or Hediff_MissingPart;
+
+            // Removing one can remove others.
+            if (isCurable && !isBodyPart && colonist.health.hediffSet.hediffs.Contains(hediff))
+            {
+                colonist.health.RemoveHediff(hediff);
+            }
+        }
+
+        colonist.MentalState?.RecoverFromState();
+        colonist.stances?.stunner?.StopStun();
+    }
+
+    // So that hunters have no other prey than the one of the test. This also removes the prey spawned before loading a
+    // save. The animals of the colony, or of visitors, have a faction: they stay.
+    private static void RemoveWildAnimals(Map map)
+    {
+        // A copy, because destroying an animal removes it from the game's list.
+        foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned.ToList())
+        {
+            if (pawn.RaceProps.Animal && pawn.Faction == null)
+            {
+                DestroyIfPresent(pawn);
+            }
+        }
+    }
 
     private static void DestroyIfPresent(Thing thing)
     {
