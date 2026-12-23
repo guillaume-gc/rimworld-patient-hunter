@@ -67,7 +67,7 @@ Each time a wild animal is hurt by a colonist, it can turn manhunter. The base c
 
 Each time a wild animal is hurt without turning manhunter, it can flee from the shooter. When it flees away from the center of the map, it has one chance in two of choosing an exit instead, if there is one close enough: it then leaves the map when it reaches it. Some flying animals can also leave by flying away.
 
-A prey that leaves the map is lost, even when it is bleeding out: it was shot, but there is nothing to collect. This is how the vanilla game works. Patient Hunter does nothing about it for now: hunting the prey again near the edge of the map is one of the "Ideas for later" of the README.
+A prey that leaves the map is lost, even when it is bleeding out: it was shot, but there is nothing to collect. This is how the vanilla game works. Smart Hunter does nothing about it for now: hunting the prey again near the edge of the map is one of the "Ideas for later" of the README.
 
 ### Ending a job while firing
 
@@ -82,6 +82,8 @@ When an animal dies:
 - otherwise, the corpse is forbidden when it lies outside the home area.
 
 So an animal that dies from blood loss while still designated for hunting leaves a corpse that haulers can pick up.
+
+`Pawn.Kill` removes the designations of the animal, so the hunting designation can only be read before it runs. When it returns, `Pawn.Corpse` is the corpse, if there is one.
 
 ### Meat and leather
 
@@ -134,3 +136,13 @@ Checked against Yayo's Combat 3 by Mlie (`Mlie.YayosCombat3`), version for RimWo
 - At startup, it adds the game's own `CompApparelReloadable` to ranged weapons, whose charges are the ammunition in the weapon. In the vanilla game, this comp is for apparel.
 - A weapon made during a game starts empty: a postfix on `CompApparelVerbOwner_Charged.PostPostMake` sets its charges to 0.
 - A postfix makes `CompApparelVerbOwner.Wearer` return the creature holding the weapon. `CompApparelReloadable.ReloadFrom` needs it to play its sound.
+
+## Allow Tool
+
+Checked against Allow Tool 3.14.0 (`UnlimitedHugs.AllowTool`, its assembly for RimWorld 1.6: it does not declare support for 1.7), December 2026.
+
+- Things to haul urgently have the designation `HaulUrgentlyDesignation`. A work giver of the `HaulingUrgent` work type hauls those that are also in the game's list of things to haul (`ListerHaulables`). It skips what another colonist has reserved, such as a corpse that its hunter is about to carry.
+- Every 60 ticks, it removes the designation from what is not in that list. A living creature never is, even downed: only its corpse can be marked.
+- It removes the designation when the thing is put down in storage.
+- It shows an alert when a marked thing has no storage to go to.
+- The remake for RimWorld 1.7 by hiroaki-yamamoto (`hyamatan.AllowTool`) uses the same designation name. Keyz' Allow Utilities uses another one, `KAU_HaulUrgentlyDesignation`, which this mod does not look for.
