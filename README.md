@@ -10,7 +10,18 @@ An ammunition mod is not required.
 
 ## Compatibility
 
-Patient Hunter targets RimWorld 1.7. It has been tested in game with Combat Extended and with Yayo's Combat 3: see the [test results](Docs/test-results.md).
+Patient Hunter targets RimWorld 1.7. It is designed to work with vanilla combat, Combat Extended and with Yayo's Combat 3, and has been tested in game with both: see the [test results](Docs/test-results.md).
+
+It has also been used with about a hundred other mods, without any problem found. No incompatible mod is known for now.
+
+These mods have not been tested with Patient Hunter, and could cause problems:
+
+| Mod | Possible problem |
+|---|---|
+| [Automatic Hunting](https://steamcommunity.com/sharedfiles/filedetails/?id=3340648302) | It gives hunts to colonists by itself: a hunter could start hunting a prey that is left again and again. |
+| [Hunting Squad](https://steamcommunity.com/sharedfiles/filedetails/?id=1771088625) | The same, since it also automates hunting. |
+| [Just A Flesh Wound](https://steamcommunity.com/sharedfiles/filedetails/?id=2260055393) | It changes how wounds bleed over time: the estimated time could be less accurate. |
+| [More Injuries](https://steamcommunity.com/sharedfiles/filedetails/?id=3348840185) | It adds a shock caused by blood loss: a prey could be downed earlier than estimated. |
 
 ## Installation
 
