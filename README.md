@@ -2,20 +2,16 @@
 
 Makes hunting in RimWorld smarter. Each feature can be turned off in the settings.
 
-- **Leave a prey that is bleeding out.** In the vanilla game, a hunter keeps shooting a prey until it is downed or dead, even when its wounds are already enough to down it. With this mod, hunters stop shooting a prey once it is losing enough blood to be downed soon, and move on to another prey or to other work. Once the prey is downed, a hunter comes back to kill it and bring it home.
+- **Leave a prey that is bleeding out.** In the vanilla game, a hunter keeps shooting a prey until it is downed or dead, even when its wounds are already enough to down it. With this mod, hunters stop shooting a prey once it is losing enough blood to be downed soon, and move on to another prey or to other work. This saves time, and ammunition with a mod such as Combat Extended or Yayo's Combat 3.
 - **Haul corpses urgently.** With the [Allow Tool](https://steamcommunity.com/sharedfiles/filedetails/?id=761421485) mod, the corpses of animals are hauled before other work, so they are less likely to rot where they died.
-
-Hunters are free sooner and use less ammunition, which is useful with a mod such as Combat Extended or Yayo's Combat 3. Fewer shots also destroy fewer body parts, which sometimes leaves a little more meat and leather.
-
-An ammunition mod is not required.
-
-This mod was called Patient Hunter before version 0.4.0.
 
 ## Compatibility
 
-Smart Hunter targets RimWorld 1.7. It is designed to work with vanilla combat, Combat Extended and with Yayo's Combat 3, and has been tested in game with both: see the [test results](Docs/test-results.md).
+Smart Hunter targets RimWorld 1.7. It is designed to work with vanilla combat, Combat Extended and Yayo's Combat 3.
 
 It has also been used with about a hundred other mods, without any problem found. No incompatible mod is known for now.
+
+[Allow Tool](https://steamcommunity.com/sharedfiles/filedetails/?id=761421485) is optional but recommended: with it, the corpses of animals are hauled urgently. It does not declare support for RimWorld 1.7 yet, so the game may warn that it was made for an older version.
 
 These mods have not been tested with Smart Hunter, and could cause problems:
 
@@ -26,14 +22,12 @@ These mods have not been tested with Smart Hunter, and could cause problems:
 | [Just A Flesh Wound](https://steamcommunity.com/sharedfiles/filedetails/?id=2260055393) | It changes how wounds bleed over time: the estimated time could be less accurate. |
 | [More Injuries](https://steamcommunity.com/sharedfiles/filedetails/?id=3348840185) | It adds a shock caused by blood loss: a prey could be downed earlier than estimated. |
 
-[Allow Tool](https://steamcommunity.com/sharedfiles/filedetails/?id=761421485) is optional: with it, the corpses of animals are hauled urgently. This has not been tested in game yet.
-
 ## Installation
 
-1. Install [Harmony](https://github.com/pardeike/HarmonyRimWorld).
+1. Install [Harmony](https://github.com/pardeike/HarmonyRimWorld), and optionally [Allow Tool](https://steamcommunity.com/sharedfiles/filedetails/?id=761421485).
 2. Download the zip from the [releases](https://github.com/guillaume-gc/rimworld-smart-hunter/releases), and unzip it.
-3. Copy the `SmartHunter` folder, the one that directly contains `About`, into the game's `Mods` folder. To update the mod, delete the old folder first.
-4. Enable Harmony, then Smart Hunter, in the mod list.
+3. Copy the `SmartHunter` folder into the game's `Mods` folder. To update the mod, delete the old folder first.
+4. Enable Harmony, then Smart Hunter, in the mod list. If you use Allow Tool, enable it too, with the mods it requires.
 
 If the game was running, restart it.
 
@@ -62,7 +56,7 @@ They are in Options > Mod options > Smart Hunter.
 |---|---|---|
 | Leave a prey that is bleeding out | On | When off, hunters hunt every prey as in the vanilla game, and the next two settings are hidden. |
 | Threshold | 6 in-game hours | A prey is left when its estimated time is below this value. A higher value makes hunters stop earlier. |
-| Take into account when the prey is downed | On | When off, the time is estimated until the prey dies from blood loss instead, so hunters shoot longer. |
+| Also take into account when the prey is downed | On | When off, the time is estimated until the prey dies from blood loss instead, so hunters shoot longer. |
 | Haul urgently, when they die | All animals | Only shown with Allow Tool. The other choices are all animals except those of the colony, only prey designated for hunting, and none, which turns this feature off. |
 
 A button restores the default settings.
