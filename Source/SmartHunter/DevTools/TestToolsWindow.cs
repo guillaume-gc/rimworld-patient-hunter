@@ -202,16 +202,30 @@ public class TestToolsWindow : Window
     // Greyed out, and never pressed, without a map.
     private static bool Button(Rect rect, string labelKey, Map map)
     {
-        bool isActive = map != null;
-        Color previousColor = GUI.color;
-        if (!isActive)
+        if (map == null)
         {
-            // The game ignores clicks on an inactive button, but draws it like any other.
-            GUI.color = ColoredText.SubtleGrayColor;
+            DrawDisabledButton(rect, labelKey.Translate());
+            return false;
         }
 
-        bool isPressed = Widgets.ButtonText(rect, labelKey.Translate(), active: isActive);
+        return Widgets.ButtonText(rect, labelKey.Translate());
+    }
+
+    // The game draws an inactive button like any other, and highlights it under the mouse: draw it here instead.
+    private static void DrawDisabledButton(Rect rect, string label)
+    {
+        Color previousColor = GUI.color;
+        TextAnchor previousAnchor = Text.Anchor;
+        bool previousWordWrap = Text.WordWrap;
+
+        GUI.color = ColoredText.SubtleGrayColor;
+        Text.Anchor = TextAnchor.MiddleCenter;
+        Text.WordWrap = false;
+        Widgets.DrawAtlas(rect, Widgets.ButtonBGAtlas);
+        Widgets.Label(rect, label);
+
         GUI.color = previousColor;
-        return isPressed && isActive;
+        Text.Anchor = previousAnchor;
+        Text.WordWrap = previousWordWrap;
     }
 }
