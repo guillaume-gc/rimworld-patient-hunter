@@ -16,7 +16,7 @@
   <PatientHunter.TestTools.Open.Tooltip>Ouvre une fenêtre qui prépare des situations pour tester le mod.\n\nCe bouton n'est affiché que si le mode développement est activé.</PatientHunter.TestTools.Open.Tooltip>
   <PatientHunter.TestTools.NeedGame>Chargez une partie pour utiliser les outils de test.</PatientHunter.TestTools.NeedGame>
   <PatientHunter.TestTools.Warning>Les outils de test modifient la partie en cours : ils créent et retirent des proies, changent les armes, les munitions, les besoins et les priorités de travail des colons, et rétablissent les réglages par défaut de ce mod. Sauvegardez d'abord votre partie, ou utilisez une colonie de test.\n\nOuvrir les outils de test ?</PatientHunter.TestTools.Warning>
-  <PatientHunter.TestTools.Description>Chaque test réinitialise tout, puis prépare sa situation près des chasseurs. Regardez ce qui se passe, et comparez avec le résultat attendu affiché plus bas.</PatientHunter.TestTools.Description>
+  <PatientHunter.TestTools.Description>Chaque test se lance avec un seul bouton et montre son résultat en quelques secondes : comparez-le avec le résultat attendu affiché plus bas, puis lancez le suivant. Lancer un test réinitialise tout et arrête le précédent.</PatientHunter.TestTools.Description>
   <PatientHunter.TestTools.Reset>Tout réinitialiser</PatientHunter.TestTools.Reset>
   <PatientHunter.TestTools.SpawnPeaceful>Créer une proie pacifique</PatientHunter.TestTools.SpawnPeaceful>
   <PatientHunter.TestTools.SpawnHostile>Créer une proie hostile</PatientHunter.TestTools.SpawnHostile>
@@ -28,12 +28,11 @@
 
   <!-- The tests of Docs/manual-tests.md. -->
   <PatientHunter.Test.Left>1. Laissée quand elle se vide de son sang</PatientHunter.Test.Left>
-  <PatientHunter.Test.Left.Expected>Le chasseur tire sur la proie, puis s'arrête quand elle devrait être à terre en moins de 6 heures, et passe à autre chose. La proie garde sa désignation de chasse.</PatientHunter.Test.Left.Expected>
+  <PatientHunter.Test.Left.Expected>Un chasseur tire sur la proie, puis s'arrête à la première blessure, ou après une demi-heure au plus, et passe à autre chose. La proie garde sa désignation de chasse.</PatientHunter.Test.Left.Expected>
   <PatientHunter.Test.NotHunted>2. Pas chassée avant d'être à terre</PatientHunter.Test.NotHunted>
-  <PatientHunter.Test.NotHunted.Expected>Aucun chasseur ne prend la proie. Clic droit dessus avec un chasseur sélectionné : sa chasse est indisponible, car elle « sera à terre dans environ 3 heures ». Une fois à terre, un chasseur l'achève et la rapporte au stockage.</PatientHunter.Test.NotHunted.Expected>
+  <PatientHunter.Test.NotHunted.Expected>Aucun chasseur ne prend la proie. Clic droit dessus avec un chasseur sélectionné : sa chasse est indisponible, car elle « sera à terre dans environ 1 heure ». Une heure plus tard, elle est à terre : un chasseur l'achève et la rapporte au stockage.</PatientHunter.Test.NotHunted.Expected>
   <PatientHunter.Test.BleedingSlows>3. Chassée à nouveau si elle saigne moins</PatientHunter.Test.BleedingSlows>
-  <PatientHunter.Test.BleedingSlows.Expected>Aucun chasseur ne prend la proie. Utilisez ensuite le bouton ci-dessous avant qu'elle soit à terre : un chasseur la prend.</PatientHunter.Test.BleedingSlows.Expected>
-  <PatientHunter.Test.BleedingSlows.Next>Ralentir le saignement</PatientHunter.Test.BleedingSlows.Next>
+  <PatientHunter.Test.BleedingSlows.Expected>Aucun chasseur ne prend la proie au début. Après 10 secondes en vitesse normale, son saignement ralentit tout seul : un chasseur la prend. Gardez cette fenêtre ouverte jusque-là.</PatientHunter.Test.BleedingSlows.Expected>
   <PatientHunter.Test.MinorBleeding>4. Chassée avec un saignement mineur</PatientHunter.Test.MinorBleeding>
   <PatientHunter.Test.MinorBleeding.Expected>Un chasseur chasse la proie comme dans le jeu de base.</PatientHunter.Test.MinorBleeding.Expected>
   <PatientHunter.Test.Downed>5. Chassée quand elle est à terre</PatientHunter.Test.Downed>
@@ -45,15 +44,14 @@
   <PatientHunter.Test.Burst>8. Arrêt pendant une rafale</PatientHunter.Test.Burst>
   <PatientHunter.Test.Burst.Expected>Comme le test 1, avec une arme à rafales : la rafale en cours se termine, puis le chasseur arrête de viser la proie.</PatientHunter.Test.Burst.Expected>
   <PatientHunter.Test.Threshold>9. Seuil</PatientHunter.Test.Threshold>
-  <PatientHunter.Test.Threshold.Expected>Le seuil est maintenant de 0,25 heure : le chasseur tire bien plus longtemps que dans le test 1. Utilisez ensuite le bouton ci-dessous : avec 12 heures, il s'arrête bien plus tôt.</PatientHunter.Test.Threshold.Expected>
-  <PatientHunter.Test.Threshold.Next>Suite : seuil de 12 heures</PatientHunter.Test.Threshold.Next>
+  <PatientHunter.Test.Threshold.Expected>Le seuil est maintenant de 0,25 heure : un chasseur chasse la proie, même si elle sera à terre dans 3 heures. Avec le seuil par défaut, elle serait laissée comme dans le test 2.</PatientHunter.Test.Threshold.Expected>
   <PatientHunter.Test.Loading>10. Chargement d'une sauvegarde</PatientHunter.Test.Loading>
-  <PatientHunter.Test.Loading.Expected>Sauvegardez pendant qu'un chasseur tire sur la proie, puis chargez cette sauvegarde. Le chasseur s'arrête toujours comme dans le test 1.</PatientHunter.Test.Loading.Expected>
+  <PatientHunter.Test.Loading.Expected>Le jeu se met en pause dès qu'un chasseur chasse la proie : sauvegardez, chargez cette sauvegarde, puis enlevez la pause. Le chasseur continue la chasse, puis s'arrête comme dans le test 1. Gardez cette fenêtre ouverte jusqu'à la pause.</PatientHunter.Test.Loading.Expected>
+  <PatientHunter.Test.Loading.Save>Sauvegardez maintenant, puis chargez cette sauvegarde.</PatientHunter.Test.Loading.Save>
   <PatientHunter.Test.OutOfAmmunition>11. Plus de munitions</PatientHunter.Test.OutOfAmmunition>
   <PatientHunter.Test.OutOfAmmunition.Expected>Il reste deux tirs aux chasseurs. Quand un chasseur n'a plus de munitions, la chasse se termine sans erreur dans le journal.</PatientHunter.Test.OutOfAmmunition.Expected>
   <PatientHunter.Test.UntilDeath>12. Seule la mort compte</PatientHunter.Test.UntilDeath>
-  <PatientHunter.Test.UntilDeath.Expected>La mise à terre n'est plus prise en compte : un chasseur chasse la proie jusqu'à ce qu'elle soit à terre, puis l'achève. Utilisez ensuite le bouton ci-dessous : la nouvelle proie est laissée.</PatientHunter.Test.UntilDeath.Expected>
-  <PatientHunter.Test.UntilDeath.Next>Suite : compter aussi la mise à terre</PatientHunter.Test.UntilDeath.Next>
+  <PatientHunter.Test.UntilDeath.Expected>La mise à terre n'est plus prise en compte : un chasseur chasse la proie, même si elle sera à terre dans 3 heures, puis l'achève.</PatientHunter.Test.UntilDeath.Expected>
   <PatientHunter.Test.NeedsCombatExtended>Nécessite Combat Extended.</PatientHunter.Test.NeedsCombatExtended>
   <PatientHunter.Test.NeedsAmmunition>Nécessite un mod qui ajoute des munitions, avec son réglage de munitions activé.</PatientHunter.Test.NeedsAmmunition>
 </LanguageData>

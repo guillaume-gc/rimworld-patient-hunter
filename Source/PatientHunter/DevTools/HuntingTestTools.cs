@@ -4,6 +4,7 @@ using PatientHunter.Logic;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.AI;
 
 namespace PatientHunter.DevTools;
 
@@ -63,7 +64,7 @@ public static class HuntingTestTools
         map.mapPawns.FreeColonistsSpawned.Where(colonist => !colonist.WorkTypeIsDisabled(WorkTypeDefOf.Hunting));
 
     // Spawns a prey near a hunter.
-    public static void SpawnPreyNearHunters(Map map, PreyState state, bool hostile = false)
+    public static void SpawnPreyNearHunters(Map map, PreyState state, bool hostile, float hoursUntilDowned)
     {
         IntVec3 root = Hunters(map).FirstOrDefault()?.Position ?? map.Center;
         if (!CellFinder.TryFindRandomCellNear(root, map, MaxPreyDistance,
@@ -73,11 +74,12 @@ public static class HuntingTestTools
             preyCell = root;
         }
 
-        SpawnPrey(map, preyCell, state, hostile);
+        SpawnPrey(map, preyCell, state, hostile, hoursUntilDowned);
     }
 
-    // Spawns a prey designated for hunting: a manhunter muffalo when hostile, or else an elk.
-    public static void SpawnPrey(Map map, IntVec3 cell, PreyState state, bool hostile)
+    // Spawns a prey designated for hunting: a manhunter muffalo when hostile, or else an elk. hoursUntilDowned is only
+    // used for a prey that is bleeding out.
+    public static void SpawnPrey(Map map, IntVec3 cell, PreyState state, bool hostile, float hoursUntilDowned = 0f)
     {
         if (!cell.InBounds(map))
         {
@@ -93,7 +95,7 @@ public static class HuntingTestTools
         switch (state)
         {
             case PreyState.BleedingOut:
-                MakeBleedOut(prey);
+                MakeBleedOut(prey, hoursUntilDowned);
                 break;
             case PreyState.MinorBleeding:
                 Bleed(prey, MinorBleedRate);
@@ -120,7 +122,7 @@ public static class HuntingTestTools
     public static void SlowBleeding()
     {
         Pawn prey = SpawnedPrey.LastOrDefault();
-        if (prey == null || !prey.Spawned || prey.Dead || prey.Downed)
+        if (!IsInCurrentGame(prey) || prey.Dead || prey.Downed)
         {
             Messages.Message("PatientHunter.TestTools.TooLate".Translate(), MessageTypeDefOf.RejectInput, historical: false);
             return;
@@ -141,6 +143,36 @@ public static class HuntingTestTools
         }
 
         hediffSet.DirtyCache();
+    }
+
+    // Whether a hunter has started to hunt the last spawned prey.
+    public static bool PreyIsBeingHunted()
+    {
+        Pawn prey = SpawnedPrey.LastOrDefault();
+        return IsInCurrentGame(prey) && prey.Spawned && Hunters(prey.Map).Any(hunter =>
+            hunter.CurJobDef == JobDefOf.Hunt && hunter.CurJob.targetA.Thing == prey);
+    }
+
+    // Makes the hunters look for work at once, instead of finishing what they are doing.
+    public static void InterruptHunters(Map map)
+    {
+        foreach (Pawn hunter in Hunters(map).ToList())
+        {
+            if (hunter.Downed || hunter.InMentalState)
+            {
+                continue;
+            }
+
+            if (hunter.Drafted)
+            {
+                hunter.drafter.Drafted = false;
+            }
+
+            if (hunter.CurJob != null)
+            {
+                hunter.jobs.EndCurrentJob(JobCondition.InterruptForced);
+            }
+        }
     }
 
     // Every hunter gets hunting enabled, a weapon, ammunition if an ammunition mod is used, and all their needs filled,
@@ -219,21 +251,23 @@ public static class HuntingTestTools
         }
     }
 
-    // Leaves alone what is no longer on a map of the current game, such as a prey of a game played before.
+    // False for what was added before loading a save: it belongs to a game that is no longer played.
+    private static bool IsInCurrentGame(Thing thing) =>
+        thing is { Destroyed: false, MapHeld: not null } && Find.Maps.Contains(thing.MapHeld);
+
     private static void DestroyIfPresent(Thing thing)
     {
-        if (thing is { Destroyed: false, MapHeld: not null } && Find.Maps.Contains(thing.MapHeld))
+        if (IsInCurrentGame(thing))
         {
             thing.Destroy();
         }
     }
 
-    // Bleeds fast, with enough blood loss to be downed within half the configured threshold.
-    private static void MakeBleedOut(Pawn prey)
+    // Bleeds fast, with enough blood loss to be downed in the given time.
+    private static void MakeBleedOut(Pawn prey, float hoursUntilDowned)
     {
         float bleedRate = Bleed(prey, FastBleedRate);
-        float ticksUntilDowned = PatientHunterMod.Settings.ThresholdTicks / 2f;
-        float daysUntilDowned = ticksUntilDowned / BloodLossCalculator.TicksPerDay;
+        float daysUntilDowned = hoursUntilDowned / GenDate.HoursPerDay;
         float bloodLossLeft = bleedRate * daysUntilDowned;
         float currentBloodLoss = HuntingRules.MinBloodLossToDown - bloodLossLeft;
         if (currentBloodLoss > 0f)

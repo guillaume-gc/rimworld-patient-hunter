@@ -71,6 +71,7 @@ public class TestToolsWindow : Window
         if (Button(listing, "PatientHunter.TestTools.Reset", map))
         {
             currentTest = null;
+            HuntingTests.Cancel();
             HuntingTestTools.Reset(map, showResult: true);
         }
 
@@ -94,13 +95,18 @@ public class TestToolsWindow : Window
             listing.GapLine();
             listing.Label(currentTest.LabelKey.Translate());
             listing.Label(currentTest.ExpectedKey.Translate());
-            if (currentTest.Next != null && Button(listing, currentTest.NextLabelKey, map))
-            {
-                currentTest.Next(map);
-            }
         }
 
         listing.End();
+    }
+
+    public override void WindowUpdate()
+    {
+        base.WindowUpdate();
+        if (CurrentMap != null)
+        {
+            HuntingTests.Update();
+        }
     }
 
     // Closes the menus, so that the map is visible, and opens the window. The settings window is opened from the
@@ -128,7 +134,7 @@ public class TestToolsWindow : Window
         if (Button(rect, test.LabelKey, canRun ? map : null))
         {
             currentTest = test;
-            test.Start(map);
+            HuntingTests.Start(test, map);
         }
     }
 

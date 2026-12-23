@@ -13,22 +13,24 @@ Run them before a release, and after an update of RimWorld, Combat Extended or Y
 
 ## Tests
 
-Each test has a button in the test tools. It resets everything, sets up the situation near the hunters, and shows the expected result in the window. A test with a second step shows a second button under its expected result.
+Each test runs with one button of the test tools: press them in order, and check each result before starting the next test. The button resets everything, sets up the situation near the hunters just before what the test checks, sends the hunters to work, and shows the expected result in the window. Only test 10 needs more: saving and loading.
+
+The tests run one at a time, because they share the hunters and the mod's settings. Use at least one hunter, and a map with a stockpile that accepts corpses for test 2.
 
 The debug log gives the time until each prey is expected to be downed and to die. In a creature's Health tab, the game only shows the time until death, which is much longer.
 
-1. **Left when bleeding out.** The hunter shoots the prey, then stops once it would be downed within 6 hours, and moves on to other work. The prey keeps its hunting designation.
-2. **Not hunted until downed.** No hunter takes the prey. Right-click it with a hunter selected: its hunt is unavailable, because it "will be downed in about 3 hours". Once it is downed, a hunter finishes it off and carries it to storage. It is downed at about the time given in the debug log, or earlier because of pain, but not clearly later.
-3. **Hunted again when bleeding slows.** No hunter takes the prey. Then use "Slow the bleeding" before it is downed: a hunter takes it.
+1. **Left when bleeding out.** A hunter shoots the prey, then stops at the first wound, or after half an hour at most, and moves on to other work. The prey keeps its hunting designation.
+2. **Not hunted until downed.** No hunter takes the prey. Right-click it with a hunter selected: its hunt is unavailable, because it "will be downed in about 1 hour". One hour later it is downed: a hunter finishes it off and carries it to storage. It is downed at about the time given in the debug log, or earlier because of pain, but not clearly later.
+3. **Hunted again when bleeding slows.** No hunter takes the prey at first. After 10 seconds at normal speed, its bleeding slows by itself: a hunter takes it. Keep the window open until then.
 4. **Hunted with minor bleeding.** A hunter hunts the prey as in the vanilla game.
 5. **Hunted when downed.** A hunter comes to finish off the prey.
 6. **Hostile prey still shot.** The hunters keep shooting the prey although it is bleeding out, until it comes close enough to make them flee.
 7. **Melee hunting.** Combat Extended only. Turn on melee hunting in Combat Extended's settings first. The hunters attack the prey in melee until it is downed or dead, although it is bleeding out.
 8. **Stop during a burst.** As in test 1, with a weapon that fires in bursts: the burst being fired finishes, then the hunter stops aiming at the prey.
-9. **Threshold.** The threshold is now 0.25 hours: the hunter shoots much longer than in test 1. Then use the second button: with 12 hours, the hunter stops much earlier.
-10. **Loading a save.** Save while a hunter shoots the prey, then load that save. The hunter still stops as in test 1.
+9. **Threshold.** The threshold is now 0.25 hours: a hunter hunts the prey, although it will be downed in 3 hours. With the default threshold, it would be left as in test 2.
+10. **Loading a save.** The game pauses as soon as a hunter hunts the prey: save, load that save, then unpause. The hunter goes on hunting, then stops as in test 1. Keep the window open until the pause.
 11. **Out of ammunition.** Needs Combat Extended or Yayo's Combat 3. The hunters have two shots left. When a hunter has no ammunition left, the hunt ends without an error in the log.
-12. **Only death counts.** The setting "Also take into account when the prey is downed" is turned off, so being downed is no longer taken into account: a hunter hunts the prey until it is downed, then finishes it off. Then use the second button: the new prey is left.
+12. **Only death counts.** The setting "Also take into account when the prey is downed" is turned off, so being downed is no longer taken into account: a hunter hunts the prey, although it will be downed in 3 hours, then finishes it off.
 
 After a change to the texts, also look at the mod's settings and at the test tools in French: every text has to fit. A unit test already checks that no text is missing.
 
