@@ -2,6 +2,18 @@
 
 What changes for players in each version. [CONTRIBUTING.md](CONTRIBUTING.md) says how to write it.
 
+## 0.4.0
+
+### Changed
+
+- The mod is now called Smart Hunter instead of Patient Hunter, because it no longer only deals with bleeding prey. The game sees it as a new mod: delete the `PatientHunter` folder, then enable Smart Hunter in the mod list. Your settings go back to their default values. When you load a save made with Patient Hunter, the game warns that this mod is missing: you can load the save anyway.
+
+### Added
+
+- A setting to turn off leaving a prey that is bleeding out: hunters then hunt as in the vanilla game. It is on by default, so hunting does not change unless you turn it off.
+- With the Allow Tool mod, the corpses of animals are marked to be hauled urgently, so they are less likely to rot where they died. This also allows the corpses that the game forbids, outside the home area for example.
+- With Allow Tool, a setting to choose which animals: all of them (the default), all except those of the colony, only prey designated for hunting, or none.
+
 ## 0.3.2
 
 ### Changed
