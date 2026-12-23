@@ -145,4 +145,4 @@ Checked against Allow Tool 3.14.0 (`UnlimitedHugs.AllowTool`, its assembly for R
 - Every 60 ticks, it removes the designation from what is not in that list. A living creature never is, even downed: only its corpse can be marked.
 - It removes the designation when the thing is put down in storage.
 - It shows an alert when a marked thing has no storage to go to.
-- The remake for RimWorld 1.7 by hiroaki-yamamoto (`hyamatan.AllowTool`) uses the same designation name. Keyz' Allow Utilities uses another one, `KAU_HaulUrgentlyDesignation`, which this mod does not look for.
+- Two unofficial versions for RimWorld 1.7 use the same designation name: the port by ruarfff (`ruarfff.AllowTool`) and the remake by hiroaki-yamamoto (`hyamatan.AllowTool`). Keyz' Allow Utilities uses another one, `KAU_HaulUrgentlyDesignation`, which this mod does not look for.
