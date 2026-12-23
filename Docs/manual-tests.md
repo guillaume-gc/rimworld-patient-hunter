@@ -6,7 +6,7 @@ Run them before a release, and after an update of RimWorld, Combat Extended or Y
 
 ## Setup
 
-- Mods, in this order: Harmony, then Combat Extended or Yayo's Combat 3 (with its ammunition setting on), then Smart Hunter. Run the whole list once with each of the two. Add Allow Tool for test 12.
+- Mods, in this order: Harmony, then Combat Extended or Yayo's Combat 3 (with its ammunition setting on), then Smart Hunter. Run the whole list once with each of the two. Add Allow Tool for tests 12 and 14 to 18.
 - Development mode on. Keep the debug log open (the bug icon): nothing may log an error, and Smart Hunter may not log a warning. At startup, a warning about a value that RimWorld may have changed means that this value has to be checked in the game's code before going on.
 - Launching the game with the `-quicktest` argument starts a new test colony directly, without the menus.
 - Open the test tools with the button in the mod's settings (Options > Mod options > Smart Hunter).
@@ -17,7 +17,7 @@ Each test runs with one button of the test tools: press them in order, and check
 
 Hunters stop whatever they are doing, and one of them starts to hunt at once if the game and the mod allow it. Only one hunter hunts a given prey: the others may wander or do other work.
 
-The tests run one at a time, because they share the hunters and the mod's settings. Use at least one hunter, and a map with a stockpile that accepts corpses for tests 2 and 12.
+The tests run one at a time, because they share the hunters and the mod's settings. Use at least one hunter, and a map with a stockpile that accepts corpses for tests 2, 12, 15 and 17.
 
 The debug log gives the time until each prey is expected to be downed and to die. In a creature's Health tab, the game only shows the time until death, which is much longer.
 
@@ -32,8 +32,15 @@ The debug log gives the time until each prey is expected to be downed and to die
 9. **Loading a save.** The game pauses as soon as a hunter hunts the prey: save, load that save, then unpause. The hunter goes on hunting, then stops as in test 1. Keep the window open until the pause.
 10. **Out of ammunition.** Needs Combat Extended or Yayo's Combat 3. The hunters have two shots left. When a hunter has no ammunition left, the hunt ends without an error in the log.
 11. **Only death counts.** The setting "Also take into account when the prey is downed" is turned off, so being downed is no longer taken into account: a hunter hunts the prey, although it will be downed in 3 hours, then finishes it off.
-12. **Corpse hauled urgently.** Needs Allow Tool, and a stockpile that accepts corpses. The animal, which is no longer designated for hunting, dies by itself after 1 second. Its corpse is marked to be hauled urgently, and a colonist carries it to storage before other work. The mark is then gone.
+12. **Prey hauled urgently.** The setting is "Only prey designated for hunting". The prey dies by itself after 1 second. Its corpse is marked to be hauled urgently, and a colonist carries it to storage before other work. The mark is then gone.
 13. **Bleeding prey not left.** The setting "Leave a prey that is bleeding out" is turned off: a hunter hunts the prey as in the vanilla game, although it will be downed in 3 hours.
+14. **Prey not hauled urgently.** As test 12, but the setting is "None": the corpse is not marked to be hauled urgently. It is hauled as in the vanilla game.
+15. **Wild animal hauled urgently.** The setting is "All animals, except those of the colony". A wild animal, not designated for hunting, dies by itself after 1 second. Its corpse is marked and hauled as in test 12.
+16. **Wild animal not hauled urgently.** As test 15, but the setting is "Only prey designated for hunting": the corpse is not marked to be hauled urgently.
+17. **Colony animal hauled urgently.** The setting is "All animals". An animal of the colony dies by itself after 1 second. Its corpse is marked and hauled as in test 12.
+18. **Colony animal not hauled urgently.** As test 17, but the setting is "All animals, except those of the colony": the corpse is not marked to be hauled urgently.
+
+Tests 12 and 14 to 18 need Allow Tool. They check the setting "Haul urgently, when they die", which each of them changes. When a corpse is not marked, a colonist may still haul it, as in the vanilla game: look at the mark, not at the hauling.
 
 After a change to the texts, also look at the mod's settings and at the test tools in French: every text has to fit. A unit test already checks that no text is missing.
 
@@ -50,7 +57,8 @@ After a change to the texts, also look at the mod's settings and at the test too
 
 ### Test tools
 
-- **"Reset everything"**: removes the prey and the weapons that the tools added, and every wild animal of the map, so that hunters have no other prey; the animals of the colony stay. It sets the time to 6 in the morning of the same day, the hour at which a new game starts, so that the day never changes. It heals every colonist (their implants stay), ends their mental breaks and gives them the default schedule. It also restores the mod's default settings, and sets up every colonist that can hunt, selected or not. They get hunting at the highest priority, a bolt-action rifle if they have no ranged weapon (they drop any other weapon), a full weapon, and all their needs filled, so that they hunt instead of eating or sleeping. With Combat Extended, they also get three magazines in reserve, or 30 pieces of ammunition for a weapon without a magazine. A message says what was done, or why there is nothing to test. After loading a save, the weapons given before and the corpses of the prey are no longer known, and stay in the game.
+- **"Reset everything"**: removes the animals and the weapons that the tools added, and every wild animal of the map, so that hunters have no other prey; the animals of the colony stay. It sets the time to 6 in the morning of the same day, the hour at which a new game starts, so that the day never changes. It heals every colonist (their implants stay), ends their mental breaks and gives them the default schedule. It also restores the mod's default settings, and sets up every colonist that can hunt, selected or not. They get hunting at the highest priority, a bolt-action rifle if they have no ranged weapon (they drop any other weapon), a full weapon, and all their needs filled, so that they hunt instead of eating or sleeping. With Combat Extended, they also get three magazines in reserve, or 30 pieces of ammunition for a weapon without a magazine. A message says what was done, or why there is nothing to test. After loading a save, the weapons given before and the corpses of the animals are no longer known, and stay in the game.
+- **"Back to the settings"**: closes the test tools and opens the mod's settings, which pause the game. Closing the settings returns to the game. A running test goes on once the test tools are opened again.
 - **"Spawn a peaceful prey"**: spawns a healthy elk designated for hunting, on the next clicked cell, and sends a hunter that is not already hunting, healed first if they are downed or in a mental break. An elk never turns manhunter when hurt. The tests use elk too.
 - **"Spawn a hostile prey"**: the same with a manhunter muffalo, which attacks the colonists. Test 6 uses one that is bleeding out.
 - **The buttons of the tests**: see [Tests](#tests). They change the weapons of the hunters and the mod's settings when the test needs it: "Reset everything" restores the settings and takes back the weapons given. A test that needs a missing mod is greyed out, and its tooltip says why.

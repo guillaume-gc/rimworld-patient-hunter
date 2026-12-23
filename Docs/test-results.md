@@ -30,5 +30,10 @@ Tested with RimWorld 1.7.5041, Yayo's Combat 3 1.7.1 and Combat Extended.
 | 9. Loading a save | ✅ | ✅ |
 | 10. Out of ammunition | ✅ | ✅ |
 | 11. Only death counts | ✅ | ✅ |
-| 12. Corpse hauled urgently | not run | not run |
+| 12. Prey hauled urgently | not run | not run |
 | 13. Bleeding prey not left | not run | not run |
+| 14. Prey not hauled urgently | not run | not run |
+| 15. Wild animal hauled urgently | not run | not run |
+| 16. Wild animal not hauled urgently | not run | not run |
+| 17. Colony animal hauled urgently | not run | not run |
+| 18. Colony animal not hauled urgently | not run | not run |

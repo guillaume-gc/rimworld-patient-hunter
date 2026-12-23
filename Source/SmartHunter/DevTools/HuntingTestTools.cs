@@ -8,7 +8,7 @@ using Verse.AI;
 
 namespace SmartHunter.DevTools;
 
-// What the tests of HuntingTests are made of: resetting the situation, setting up the hunters and spawning prey.
+// What the tests of HuntingTests are made of: resetting the situation, setting up the hunters and spawning animals.
 public static class HuntingTestTools
 {
     // A muffalo can turn manhunter when hurt. An elk never does, and is about as large and as tough.
@@ -28,9 +28,9 @@ public static class HuntingTestTools
     private const float MinPreyDistance = 15f;
     private const int MaxPreyDistance = 30;
 
-    // The prey spawned and the weapons given since the last reset. Not saved: after loading a save, the weapons and the
-    // corpses of the prey stay in the game.
-    private static readonly List<Pawn> SpawnedPrey = [];
+    // The animals spawned and the weapons given since the last reset. Not saved: after loading a save, the weapons and the
+    // corpses of the animals stay in the game.
+    private static readonly List<Pawn> SpawnedAnimals = [];
     private static readonly List<Thing> GivenWeapons = [];
 
     // The hour at which a new game starts.
@@ -44,14 +44,22 @@ public static class HuntingTestTools
         Downed,
     }
 
+    // What the spawned animal is for the colony.
+    public enum AnimalRole
+    {
+        DesignatedPrey,
+        WildAnimal,
+        ColonyAnimal,
+    }
+
     // Removes what could keep a test from running: what the tools added, the wild animals, the time of day, and the wounds,
     // mental states and schedules of the colonists. Then restores the mod's default settings and sets up the hunters.
     // Returns false, after telling the player why, when there is no hunter.
     public static bool Reset(Map map, string weaponForAll = null, bool showResult = false)
     {
-        foreach (Pawn prey in SpawnedPrey)
+        foreach (Pawn animal in SpawnedAnimals)
         {
-            DestroyIfPresent(prey.Dead ? prey.Corpse : prey);
+            DestroyIfPresent(animal.Dead ? animal.Corpse : animal);
         }
 
         foreach (Thing weapon in GivenWeapons)
@@ -59,7 +67,7 @@ public static class HuntingTestTools
             DestroyIfPresent(weapon);
         }
 
-        SpawnedPrey.Clear();
+        SpawnedAnimals.Clear();
         GivenWeapons.Clear();
         RemoveWildAnimals(map);
         SetClockToMorning(map);
@@ -80,25 +88,32 @@ public static class HuntingTestTools
     public static IEnumerable<Pawn> Hunters(Map map) =>
         map.mapPawns.FreeColonistsSpawned.Where(colonist => !colonist.WorkTypeIsDisabled(WorkTypeDefOf.Hunting));
 
-    // Spawns a prey near a hunter.
-    public static void SpawnPreyNearHunters(Map map, PreyState state, bool hostile, float hoursUntilDowned)
+    // Spawns an animal near a hunter.
+    public static void SpawnAnimalNearHunters(
+        Map map, PreyState state, bool hostile, float hoursUntilDowned, AnimalRole role)
     {
         Pawn nearbyHunter = Hunters(map).FirstOrDefault();
         IntVec3 root = nearbyHunter?.Position ?? map.Center;
         if (!CellFinder.TryFindRandomCellNear(root, map, MaxPreyDistance,
                 cell => cell.Standable(map) && !cell.Fogged(map) && cell.DistanceTo(root) >= MinPreyDistance
                         && (nearbyHunter == null || nearbyHunter.CanReach(cell, PathEndMode.OnCell, Danger.Deadly)),
-                out IntVec3 preyCell))
+                out IntVec3 cellNearHunter))
         {
-            preyCell = root;
+            cellNearHunter = root;
         }
 
-        SpawnPrey(map, preyCell, state, hostile, hoursUntilDowned);
+        SpawnAnimal(map, cellNearHunter, state, hostile, hoursUntilDowned, role);
     }
 
-    // Spawns a prey designated for hunting: a manhunter muffalo when hostile, or else an elk. hoursUntilDowned is only
-    // used for a prey that is bleeding out.
-    public static void SpawnPrey(Map map, IntVec3 cell, PreyState state, bool hostile, float hoursUntilDowned = 0f)
+    // Spawns a manhunter muffalo when hostile, or else an elk. hoursUntilDowned is only used for an animal that is bleeding
+    // out.
+    public static void SpawnAnimal(
+        Map map,
+        IntVec3 cell,
+        PreyState state,
+        bool hostile,
+        float hoursUntilDowned = 0f,
+        AnimalRole role = AnimalRole.DesignatedPrey)
     {
         if (!cell.InBounds(map))
         {
@@ -107,40 +122,40 @@ public static class HuntingTestTools
 
         PawnKindDef kind = DefDatabase<PawnKindDef>.GetNamedSilentFail(hostile ? HostilePreyKind : PeacefulPreyKind)
                            ?? DefDatabase<PawnKindDef>.AllDefs.First(def => def.RaceProps.Animal);
-        Pawn prey = PawnGenerator.GeneratePawn(kind);
-        GenSpawn.Spawn(prey, cell, map);
-        SpawnedPrey.Add(prey);
+        Pawn animal = PawnGenerator.GeneratePawn(kind, role == AnimalRole.ColonyAnimal ? Faction.OfPlayer : null);
+        GenSpawn.Spawn(animal, cell, map);
+        SpawnedAnimals.Add(animal);
 
         switch (state)
         {
             case PreyState.BleedingOut:
-                MakeBleedOut(prey, hoursUntilDowned);
+                MakeBleedOut(animal, hoursUntilDowned);
                 break;
             case PreyState.MinorBleeding:
-                Bleed(prey, MinorBleedRate);
+                Bleed(animal, MinorBleedRate);
                 break;
             case PreyState.Downed:
-                HealthUtility.DamageUntilDowned(prey, allowBleedingWounds: false);
+                HealthUtility.DamageUntilDowned(animal, allowBleedingWounds: false);
                 break;
         }
 
         if (hostile)
         {
-            prey.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Manhunter, forced: true);
+            animal.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Manhunter, forced: true);
         }
 
-        if (!prey.Dead)
+        if (role == AnimalRole.DesignatedPrey && !animal.Dead)
         {
-            map.designationManager.AddDesignation(new Designation(prey, DesignationDefOf.Hunt));
+            map.designationManager.AddDesignation(new Designation(animal, DesignationDefOf.Hunt));
         }
 
-        Report(prey, state);
+        Report(animal, role, state);
     }
 
     // Reduces the injuries of the last spawned prey until its blood loss no longer grows.
     public static void SlowBleeding()
     {
-        Pawn prey = SpawnedPrey.LastOrDefault();
+        Pawn prey = SpawnedAnimals.LastOrDefault();
         if (!IsInCurrentGame(prey) || prey.Dead || prey.Downed)
         {
             Messages.Message("SmartHunter.TestTools.TooLate".Translate(), MessageTypeDefOf.RejectInput, historical: false);
@@ -165,27 +180,25 @@ public static class HuntingTestTools
         SendHunters(prey.Map);
     }
 
-    // Kills the last spawned prey without a killer, once it is no longer designated for hunting, and makes the hunters look
-    // for work.
-    public static void KillUndesignatedPrey()
+    // Kills the last spawned animal without a killer, and makes the hunters look for work.
+    public static void KillAnimal()
     {
-        Pawn prey = SpawnedPrey.LastOrDefault();
-        if (!IsInCurrentGame(prey) || prey.Dead)
+        Pawn animal = SpawnedAnimals.LastOrDefault();
+        if (!IsInCurrentGame(animal) || animal.Dead)
         {
             Messages.Message("SmartHunter.TestTools.TooLate".Translate(), MessageTypeDefOf.RejectInput, historical: false);
             return;
         }
 
-        Map map = prey.Map;
-        map.designationManager.TryRemoveDesignationOn(prey, DesignationDefOf.Hunt);
-        prey.Kill(null);
+        Map map = animal.Map;
+        animal.Kill(null);
         SendHunters(map);
     }
 
     // Whether a hunter has started to hunt the last spawned prey.
     public static bool PreyIsBeingHunted()
     {
-        Pawn prey = SpawnedPrey.LastOrDefault();
+        Pawn prey = SpawnedAnimals.LastOrDefault();
         return IsInCurrentGame(prey) && prey.Spawned && Hunters(prey.Map).Any(hunter =>
             hunter.CurJobDef == JobDefOf.Hunt && hunter.CurJob.targetA.Thing == prey);
     }
@@ -194,7 +207,7 @@ public static class HuntingTestTools
     // choose, a hunter could wander, relax or do other work first, depending on their schedule and work priorities.
     public static void SendHunters(Map map)
     {
-        Pawn prey = SpawnedPrey.LastOrDefault();
+        Pawn prey = SpawnedAnimals.LastOrDefault();
         foreach (Pawn hunter in Hunters(map).ToList())
         {
             // Several prey can be spawned in a row: a hunt in progress goes on, unless its prey was removed.
@@ -420,12 +433,12 @@ public static class HuntingTestTools
         return prey.health.hediffSet.BleedRateTotal;
     }
 
-    private static void Report(Pawn prey, PreyState state)
+    private static void Report(Pawn animal, AnimalRole role, PreyState state)
     {
-        string downed = Delay(HuntingRules.TicksUntilDowned(prey));
-        string death = Delay(HuntingRules.TicksUntilDeath(prey));
-        Log.Message($"[Smart Hunter] Spawned {state} prey {prey.LabelShort}: " +
-                    $"bleed rate {prey.health.hediffSet.BleedRateTotal:0.###}/day, downed {prey.Downed}, dead {prey.Dead}, " +
+        string downed = Delay(HuntingRules.TicksUntilDowned(animal));
+        string death = Delay(HuntingRules.TicksUntilDeath(animal));
+        Log.Message($"[Smart Hunter] Spawned {state} {role} {animal.LabelShort}: " +
+                    $"bleed rate {animal.health.hediffSet.BleedRateTotal:0.###}/day, downed {animal.Downed}, dead {animal.Dead}, " +
                     $"expected to be downed {downed}, to die {death}.");
     }
 

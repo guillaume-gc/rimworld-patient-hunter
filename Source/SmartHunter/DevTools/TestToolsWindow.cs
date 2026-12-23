@@ -20,7 +20,7 @@ public class TestToolsWindow : Window
     // a game that is no longer played can be freed from memory.
     private static readonly System.WeakReference<Game> WarnedGame = new(null);
 
-    public override Vector2 InitialSize => new(640f, 640f);
+    public override Vector2 InitialSize => new(640f, 720f);
 
     // Null outside a game with a map.
     private static Map CurrentMap => Current.ProgramState == ProgramState.Playing ? Find.CurrentMap : null;
@@ -68,14 +68,20 @@ public class TestToolsWindow : Window
         Map map = CurrentMap;
         listing.Label("SmartHunter.TestTools.Description".Translate());
 
-        if (Button(listing, "SmartHunter.TestTools.Reset", map))
+        (Rect left, Rect right) = Columns(listing);
+        if (Button(left, "SmartHunter.TestTools.Reset", map))
         {
             currentTest = null;
             HuntingTests.Cancel();
             HuntingTestTools.Reset(map, showResult: true);
         }
 
-        (Rect left, Rect right) = Columns(listing);
+        if (Button(right, "SmartHunter.TestTools.BackToSettings", map))
+        {
+            BackToSettings();
+        }
+
+        (left, right) = Columns(listing);
         SpawnButton(left, "SmartHunter.TestTools.SpawnPeaceful", map, hostile: false);
         SpawnButton(right, "SmartHunter.TestTools.SpawnHostile", map, hostile: true);
         listing.GapLine();
@@ -123,6 +129,14 @@ public class TestToolsWindow : Window
         Find.WindowStack.Add(new TestToolsWindow());
     }
 
+    // Replaces this window with the mod's settings, which pause the game. A running test goes on once the test tools are
+    // opened again.
+    private void BackToSettings()
+    {
+        Close(doCloseSound: false);
+        Find.WindowStack.Add(new Dialog_ModSettings(LoadedModManager.GetMod<SmartHunterMod>()));
+    }
+
     private static void TestButton(Rect rect, HuntingTest test, Map map)
     {
         bool canRun = test.CanRun == null || test.CanRun();
@@ -153,7 +167,7 @@ public class TestToolsWindow : Window
             target =>
             {
                 Map clickedMap = Find.CurrentMap;
-                HuntingTestTools.SpawnPrey(clickedMap, target.Cell, HuntingTestTools.PreyState.Healthy, hostile);
+                HuntingTestTools.SpawnAnimal(clickedMap, target.Cell, HuntingTestTools.PreyState.Healthy, hostile);
                 HuntingTestTools.SendHunters(clickedMap);
             },
             requiresCastedSelected: false);

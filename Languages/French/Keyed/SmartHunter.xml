@@ -27,13 +27,14 @@
   <SmartHunter.TestTools.Warning>Les outils de test modifient la partie en cours : ils créent des proies, retirent tous les animaux sauvages de la carte, remettent l'heure à 6 h du matin le même jour, soignent les colons, arrêtent leurs crises mentales, changent leurs armes, leurs munitions, leurs besoins, leurs emplois du temps et leurs priorités de travail, et rétablissent les réglages par défaut de ce mod. Sauvegardez d'abord votre partie, ou utilisez une colonie de test.\n\nOuvrir les outils de test ?</SmartHunter.TestTools.Warning>
   <SmartHunter.TestTools.Description>Chaque test se lance avec un seul bouton et montre son résultat en quelques secondes : comparez-le avec le résultat attendu affiché plus bas, puis lancez le suivant. Lancer un test réinitialise tout, retire les animaux sauvages de la carte, soigne et calme les colons, remet l'heure à 6 h du matin et arrête le test précédent.</SmartHunter.TestTools.Description>
   <SmartHunter.TestTools.Reset>Tout réinitialiser</SmartHunter.TestTools.Reset>
+  <SmartHunter.TestTools.BackToSettings>Retour aux réglages</SmartHunter.TestTools.BackToSettings>
   <SmartHunter.TestTools.SpawnPeaceful>Créer une proie pacifique</SmartHunter.TestTools.SpawnPeaceful>
   <SmartHunter.TestTools.SpawnHostile>Créer une proie hostile</SmartHunter.TestTools.SpawnHostile>
   <SmartHunter.TestTools.ChooseCell>Cliquez sur la case où la proie doit apparaître.</SmartHunter.TestTools.ChooseCell>
   <SmartHunter.TestTools.ResetDone>Tout est réinitialisé. Chasseurs prêts : {0}. Armes données : {1}. Armes rechargées : {2}. Colons incapables de chasser : {3}.</SmartHunter.TestTools.ResetDone>
   <SmartHunter.TestTools.NoHunter>Rien à tester : aucun colon sur cette carte ne peut chasser. Colons incapables de chasser : {0}.</SmartHunter.TestTools.NoHunter>
   <SmartHunter.TestTools.NoColonist>Rien à tester : il n'y a aucun colon sur cette carte.</SmartHunter.TestTools.NoColonist>
-  <SmartHunter.TestTools.TooLate>Trop tard : la proie est déjà à terre, morte ou partie. Relancez le test.</SmartHunter.TestTools.TooLate>
+  <SmartHunter.TestTools.TooLate>Trop tard : l'animal est déjà à terre, mort ou parti. Relancez le test.</SmartHunter.TestTools.TooLate>
 
   <!-- The tests of Docs/manual-tests.md. -->
   <SmartHunter.Test.Left>1. Laissée quand elle se vide de son sang</SmartHunter.Test.Left>
@@ -59,10 +60,20 @@
   <SmartHunter.Test.OutOfAmmunition.Expected>Il reste deux tirs aux chasseurs. Quand un chasseur n'a plus de munitions, la chasse se termine sans erreur dans le journal.</SmartHunter.Test.OutOfAmmunition.Expected>
   <SmartHunter.Test.UntilDeath>11. Seule la mort compte</SmartHunter.Test.UntilDeath>
   <SmartHunter.Test.UntilDeath.Expected>La mise à terre n'est plus prise en compte : un chasseur chasse la proie, même si elle sera à terre dans 3 heures, puis l'achève.</SmartHunter.Test.UntilDeath.Expected>
-  <SmartHunter.Test.HaulUrgently>12. Corps transporté en urgence</SmartHunter.Test.HaulUrgently>
-  <SmartHunter.Test.HaulUrgently.Expected>L'animal, qui n'est plus désigné pour la chasse, meurt tout seul après 1 seconde. Son corps est marqué à transporter en urgence, et un colon le porte au stockage avant tout autre travail. La marque disparaît ensuite.</SmartHunter.Test.HaulUrgently.Expected>
+  <SmartHunter.Test.HaulPrey>12. Proie : en urgence</SmartHunter.Test.HaulPrey>
+  <SmartHunter.Test.HaulPrey.Expected>Seules les proies désignées pour la chasse sont transportées en urgence. La proie meurt toute seule après 1 seconde. Son corps est marqué à transporter en urgence, et un colon le porte au stockage avant tout autre travail. La marque disparaît ensuite.</SmartHunter.Test.HaulPrey.Expected>
   <SmartHunter.Test.NeverLeft>13. Proie qui saigne non laissée</SmartHunter.Test.NeverLeft>
   <SmartHunter.Test.NeverLeft.Expected>Laisser une proie qui se vide de son sang est désactivé : un chasseur chasse la proie comme dans le jeu de base, même si elle sera à terre dans 3 heures.</SmartHunter.Test.NeverLeft.Expected>
+  <SmartHunter.Test.PreyNotHauled>14. Proie : sans urgence</SmartHunter.Test.PreyNotHauled>
+  <SmartHunter.Test.PreyNotHauled.Expected>Le transport en urgence est réglé sur « Aucun ». La proie meurt toute seule après 1 seconde. Son corps n'est pas marqué à transporter en urgence : il est transporté comme dans le jeu de base.</SmartHunter.Test.PreyNotHauled.Expected>
+  <SmartHunter.Test.HaulWildAnimal>15. Animal sauvage : en urgence</SmartHunter.Test.HaulWildAnimal>
+  <SmartHunter.Test.HaulWildAnimal.Expected>Tous les animaux sauf ceux de la colonie sont transportés en urgence. Un animal sauvage, non désigné pour la chasse, meurt tout seul après 1 seconde. Son corps est marqué à transporter en urgence, et un colon le porte au stockage avant tout autre travail.</SmartHunter.Test.HaulWildAnimal.Expected>
+  <SmartHunter.Test.WildAnimalNotHauled>16. Animal sauvage : sans urgence</SmartHunter.Test.WildAnimalNotHauled>
+  <SmartHunter.Test.WildAnimalNotHauled.Expected>Seules les proies désignées pour la chasse sont transportées en urgence. Un animal sauvage, non désigné pour la chasse, meurt tout seul après 1 seconde. Son corps n'est pas marqué à transporter en urgence.</SmartHunter.Test.WildAnimalNotHauled.Expected>
+  <SmartHunter.Test.HaulColonyAnimal>17. Animal de la colonie : en urgence</SmartHunter.Test.HaulColonyAnimal>
+  <SmartHunter.Test.HaulColonyAnimal.Expected>Tous les animaux sont transportés en urgence. Un animal de la colonie meurt tout seul après 1 seconde. Son corps est marqué à transporter en urgence, et un colon le porte au stockage avant tout autre travail.</SmartHunter.Test.HaulColonyAnimal.Expected>
+  <SmartHunter.Test.ColonyAnimalNotHauled>18. Animal de la colonie : sans urgence</SmartHunter.Test.ColonyAnimalNotHauled>
+  <SmartHunter.Test.ColonyAnimalNotHauled.Expected>Tous les animaux sauf ceux de la colonie sont transportés en urgence. Un animal de la colonie meurt tout seul après 1 seconde. Son corps n'est pas marqué à transporter en urgence.</SmartHunter.Test.ColonyAnimalNotHauled.Expected>
   <SmartHunter.Test.NeedsAllowTool>Nécessite Allow Tool.</SmartHunter.Test.NeedsAllowTool>
   <SmartHunter.Test.NeedsCombatExtended>Nécessite Combat Extended.</SmartHunter.Test.NeedsCombatExtended>
   <SmartHunter.Test.NeedsAmmunition>Nécessite un mod qui ajoute des munitions, avec son réglage de munitions activé.</SmartHunter.Test.NeedsAmmunition>
