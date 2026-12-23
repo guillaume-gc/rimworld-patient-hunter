@@ -1,20 +1,23 @@
-# RimWorld Patient Hunter
+# RimWorld Smart Hunter
 
-In the vanilla game, a hunter keeps shooting a prey until it is downed or dead, even when its wounds are already enough to down it. This costs time and ammunition for nothing.
+Makes hunting in RimWorld smarter. Each feature can be turned off in the settings.
 
-With this mod, hunters stop shooting a prey once it is losing enough blood to be downed soon, and move on to another prey or to other work. Once the prey is downed, a hunter comes back to kill it and bring it home.
+- **Leave a prey that is bleeding out.** In the vanilla game, a hunter keeps shooting a prey until it is downed or dead, even when its wounds are already enough to down it. With this mod, hunters stop shooting a prey once it is losing enough blood to be downed soon, and move on to another prey or to other work. Once the prey is downed, a hunter comes back to kill it and bring it home.
+- **Haul corpses urgently.** With the [Allow Tool](https://steamcommunity.com/sharedfiles/filedetails/?id=761421485) mod, the corpses of animals are hauled before other work, so they are less likely to rot where they died.
 
 Hunters are free sooner and use less ammunition, which is useful with a mod such as Combat Extended or Yayo's Combat 3. Fewer shots also destroy fewer body parts, which sometimes leaves a little more meat and leather.
 
 An ammunition mod is not required.
 
+This mod was called Patient Hunter before version 0.4.0.
+
 ## Compatibility
 
-Patient Hunter targets RimWorld 1.7. It is designed to work with vanilla combat, Combat Extended and with Yayo's Combat 3, and has been tested in game with both: see the [test results](Docs/test-results.md).
+Smart Hunter targets RimWorld 1.7. It is designed to work with vanilla combat, Combat Extended and with Yayo's Combat 3, and has been tested in game with both: see the [test results](Docs/test-results.md).
 
 It has also been used with about a hundred other mods, without any problem found. No incompatible mod is known for now.
 
-These mods have not been tested with Patient Hunter, and could cause problems:
+These mods have not been tested with Smart Hunter, and could cause problems:
 
 | Mod | Possible problem |
 |---|---|
@@ -23,12 +26,14 @@ These mods have not been tested with Patient Hunter, and could cause problems:
 | [Just A Flesh Wound](https://steamcommunity.com/sharedfiles/filedetails/?id=2260055393) | It changes how wounds bleed over time: the estimated time could be less accurate. |
 | [More Injuries](https://steamcommunity.com/sharedfiles/filedetails/?id=3348840185) | It adds a shock caused by blood loss: a prey could be downed earlier than estimated. |
 
+[Allow Tool](https://steamcommunity.com/sharedfiles/filedetails/?id=761421485) is optional: with it, the corpses of animals are hauled urgently. This has not been tested in game yet.
+
 ## Installation
 
 1. Install [Harmony](https://github.com/pardeike/HarmonyRimWorld).
-2. Download the zip from the [releases](https://github.com/guillaume-gc/rimworld-patient-hunter/releases), and unzip it.
-3. Copy the `PatientHunter` folder, the one that directly contains `About`, into the game's `Mods` folder. To update the mod, delete the old folder first.
-4. Enable Harmony, then Patient Hunter, in the mod list.
+2. Download the zip from the [releases](https://github.com/guillaume-gc/rimworld-smart-hunter/releases), and unzip it.
+3. Copy the `SmartHunter` folder, the one that directly contains `About`, into the game's `Mods` folder. To update the mod, delete the old folder first.
+4. Enable Harmony, then Smart Hunter, in the mod list.
 
 If the game was running, restart it.
 
@@ -45,16 +50,20 @@ For example, with the default threshold of 6 in-game hours, a prey expected to b
 
 The prey keeps its hunting designation until it dies, so its corpse is not forbidden and haulers bring it back.
 
+With [Allow Tool](https://steamcommunity.com/sharedfiles/filedetails/?id=761421485), the corpses of animals are also marked to be hauled urgently, so they are less likely to rot where they died. By default, this applies to every animal that dies on the map, whatever the cause. A setting can exclude the animals of the colony, keep only the prey designated for hunting, or turn this off. A downed animal is not hauled until it dies.
+
 When the player right-clicks a prey that is left, with a hunter selected, prioritizing its hunt is unavailable. The reason says in about how long the prey is expected to be downed, or to die if the settings only count death.
 
 ### Settings
 
-They are in Options > Mod options > Patient Hunter.
+They are in Options > Mod options > Smart Hunter.
 
 | Setting | Default | Effect |
 |---|---|---|
+| Leave a prey that is bleeding out | On | When off, hunters hunt every prey as in the vanilla game, and the next two settings are hidden. |
 | Threshold | 6 in-game hours | A prey is left when its estimated time is below this value. A higher value makes hunters stop earlier. |
 | Take into account when the prey is downed | On | When off, the time is estimated until the prey dies from blood loss instead, so hunters shoot longer. |
+| Haul urgently, when they die | All animals | Only shown with Allow Tool. The other choices are all animals except those of the colony, only prey designated for hunting, and none, which turns this feature off. |
 
 A button restores the default settings.
 
@@ -71,6 +80,8 @@ A button restores the default settings.
 ## Known issues
 
 - A prey that is left can leave the map before it is downed. It is then lost, as in the vanilla game when a wounded animal escapes. A lower threshold makes this less likely, because hunters shoot longer.
+- With Allow Tool, a corpse to haul urgently is also allowed, even far from the colony: colonists can go and get it in a dangerous place, during a raid or an infestation for example. Choosing only prey designated for hunting avoids most of these trips.
+- With Allow Tool, its alert about missing storage is shown when no storage accepts these corpses.
 
 ## Ideas for later
 
