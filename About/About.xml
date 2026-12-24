@@ -24,5 +24,6 @@
 
 - Leave a prey that is bleeding out: in the vanilla game, hunters keep shooting a prey even when its wounds are already enough to down it. With this mod, they stop, move on to another prey or to other work, and come back to kill it once it is downed (unless you choose to let it die, see below). This saves time, and ammunition with a mod such as Combat Extended or Yayo's Combat 3.
 - Let a downed prey die from blood loss (off by default): hunters do not come back to kill a downed prey that is bleeding enough to die by itself. They still kill one that is not.
+- Hunt anyway: right-click a prey that hunters leave to order its hunt until it is dead.
 - Haul corpses urgently: with Allow Tool, the corpses of animals are hauled before other work, so they are less likely to rot where they died.</description>
 </ModMetaData>
