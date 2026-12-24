@@ -32,6 +32,10 @@
   <SmartHunter.TestTools.BackToSettings>Back to the settings</SmartHunter.TestTools.BackToSettings>
   <SmartHunter.TestTools.SpawnPeaceful>Spawn a peaceful prey</SmartHunter.TestTools.SpawnPeaceful>
   <SmartHunter.TestTools.SpawnHostile>Spawn a hostile prey</SmartHunter.TestTools.SpawnHostile>
+  <SmartHunter.TestTools.SpawnDangerous>Spawn a dangerous prey</SmartHunter.TestTools.SpawnDangerous>
+  <SmartHunter.TestTools.SpawnNeutralized>Spawn a neutralized prey</SmartHunter.TestTools.SpawnNeutralized>
+  <SmartHunter.TestTools.CleanUpBlood>Clean up blood</SmartHunter.TestTools.CleanUpBlood>
+  <SmartHunter.TestTools.BloodCleanedUp>Blood stains removed from the map: {0}.</SmartHunter.TestTools.BloodCleanedUp>
   <SmartHunter.TestTools.ChooseCell>Click the cell where the prey spawns.</SmartHunter.TestTools.ChooseCell>
   <SmartHunter.TestTools.ResetDone>Everything is reset. Hunters ready: {0}. Weapons given: {1}. Weapons refilled: {2}. Colonists unable to hunt: {3}.</SmartHunter.TestTools.ResetDone>
   <SmartHunter.TestTools.NoHunter>Nothing to test: no colonist on this map can hunt. Colonists unable to hunt: {0}.</SmartHunter.TestTools.NoHunter>

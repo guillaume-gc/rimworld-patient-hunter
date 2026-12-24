@@ -12,7 +12,7 @@ namespace SmartHunter.DevTools;
 public static class HuntingTestTools
 {
     // A muffalo can turn manhunter when hurt. An elk never does, and is about as large and as tough.
-    private const string HostilePreyKind = "Muffalo";
+    private const string DangerousPreyKind = "Muffalo";
     private const string PeacefulPreyKind = "Elk";
 
     public const string Rifle = "Gun_BoltActionRifle";
@@ -44,6 +44,22 @@ public static class HuntingTestTools
         Downed,
     }
 
+    // How the spawned animal reacts to being hunted.
+    public enum PreyTemper
+    {
+        // Never turns manhunter when hurt.
+        Peaceful,
+
+        // Can turn manhunter when hurt.
+        Dangerous,
+
+        // Of a dangerous kind, but kept from ever turning manhunter.
+        Neutralized,
+
+        // Already manhunter.
+        Hostile,
+    }
+
     // What the spawned animal is for the colony.
     public enum AnimalRole
     {
@@ -69,6 +85,7 @@ public static class HuntingTestTools
 
         SpawnedAnimals.Clear();
         GivenWeapons.Clear();
+        NeutralizedPrey.Clear();
         RemoveWildAnimals(map);
         SetClockToMorning(map);
         foreach (Pawn colonist in map.mapPawns.FreeColonistsSpawned.ToList())
@@ -90,7 +107,7 @@ public static class HuntingTestTools
 
     // Spawns an animal near a hunter.
     public static void SpawnAnimalNearHunters(
-        Map map, PreyState state, bool hostile, float hoursUntilDowned, AnimalRole role)
+        Map map, PreyState state, PreyTemper temper, float hoursUntilDowned, AnimalRole role)
     {
         Pawn nearbyHunter = Hunters(map).FirstOrDefault();
         IntVec3 root = nearbyHunter?.Position ?? map.Center;
@@ -102,16 +119,15 @@ public static class HuntingTestTools
             cellNearHunter = root;
         }
 
-        SpawnAnimal(map, cellNearHunter, state, hostile, hoursUntilDowned, role);
+        SpawnAnimal(map, cellNearHunter, state, temper, hoursUntilDowned, role);
     }
 
-    // Spawns a manhunter muffalo when hostile, or else an elk. hoursUntilDowned is only used for an animal that is bleeding
-    // out.
+    // Spawns an elk when peaceful, or else a muffalo. hoursUntilDowned is only used for an animal that is bleeding out.
     public static void SpawnAnimal(
         Map map,
         IntVec3 cell,
         PreyState state,
-        bool hostile,
+        PreyTemper temper,
         float hoursUntilDowned = 0f,
         AnimalRole role = AnimalRole.DesignatedPrey)
     {
@@ -120,7 +136,8 @@ public static class HuntingTestTools
             return;
         }
 
-        PawnKindDef kind = DefDatabase<PawnKindDef>.GetNamedSilentFail(hostile ? HostilePreyKind : PeacefulPreyKind)
+        string kindName = temper == PreyTemper.Peaceful ? PeacefulPreyKind : DangerousPreyKind;
+        PawnKindDef kind = DefDatabase<PawnKindDef>.GetNamedSilentFail(kindName)
                            ?? DefDatabase<PawnKindDef>.AllDefs.First(def => def.RaceProps.Animal);
         Pawn animal = PawnGenerator.GeneratePawn(kind, role == AnimalRole.ColonyAnimal ? Faction.OfPlayer : null);
         GenSpawn.Spawn(animal, cell, map);
@@ -139,9 +156,14 @@ public static class HuntingTestTools
                 break;
         }
 
-        if (hostile)
+        switch (temper)
         {
-            animal.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Manhunter, forced: true);
+            case PreyTemper.Neutralized:
+                NeutralizedPrey.Add(animal);
+                break;
+            case PreyTemper.Hostile:
+                animal.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Manhunter, forced: true);
+                break;
         }
 
         if (role == AnimalRole.DesignatedPrey && !animal.Dead)
@@ -151,6 +173,32 @@ public static class HuntingTestTools
 
         Report(animal, role, state);
     }
+
+    // Removes the blood on the ground of the whole map, old or new, and tells the player how much there was.
+    public static void CleanUpBlood(Map map)
+    {
+        HashSet<ThingDef> bloodDefs = BloodDefs();
+
+        // A copy, because destroying filth removes it from the game's list.
+        List<Thing> blood = map.listerThings.ThingsInGroup(ThingRequestGroup.Filth)
+            .Where(filth => bloodDefs.Contains(filth.def))
+            .ToList();
+        foreach (Thing filth in blood)
+        {
+            filth.Destroy();
+        }
+
+        Messages.Message("SmartHunter.TestTools.BloodCleanedUp".Translate(blood.Count),
+            MessageTypeDefOf.TaskCompletion, historical: false);
+    }
+
+    // The blood and blood smears of every creature of flesh. What mechanoids leave is not blood.
+    private static HashSet<ThingDef> BloodDefs() =>
+        DefDatabase<ThingDef>.AllDefs
+            .Where(def => def.race is { IsFlesh: true })
+            .SelectMany(def => new[] { def.race.BloodDef, def.race.BloodSmearDef })
+            .Where(def => def != null)
+            .ToHashSet();
 
     // Reduces the injuries of the last spawned prey until its blood loss no longer grows.
     public static void SlowBleeding()

@@ -20,7 +20,7 @@ public class TestToolsWindow : Window
     // a game that is no longer played can be freed from memory.
     private static readonly System.WeakReference<Game> WarnedGame = new(null);
 
-    public override Vector2 InitialSize => new(640f, 752f);
+    public override Vector2 InitialSize => new(640f, 816f);
 
     // Null outside a game with a map.
     private static Map CurrentMap => Current.ProgramState == ProgramState.Playing ? Find.CurrentMap : null;
@@ -82,8 +82,18 @@ public class TestToolsWindow : Window
         }
 
         (left, right) = Columns(listing);
-        SpawnButton(left, "SmartHunter.TestTools.SpawnPeaceful", map, hostile: false);
-        SpawnButton(right, "SmartHunter.TestTools.SpawnHostile", map, hostile: true);
+        SpawnButton(left, "SmartHunter.TestTools.SpawnPeaceful", map, HuntingTestTools.PreyTemper.Peaceful);
+        SpawnButton(right, "SmartHunter.TestTools.SpawnHostile", map, HuntingTestTools.PreyTemper.Hostile);
+
+        (left, right) = Columns(listing);
+        SpawnButton(left, "SmartHunter.TestTools.SpawnDangerous", map, HuntingTestTools.PreyTemper.Dangerous);
+        SpawnButton(right, "SmartHunter.TestTools.SpawnNeutralized", map, HuntingTestTools.PreyTemper.Neutralized);
+
+        if (Button(listing, "SmartHunter.TestTools.CleanUpBlood", map))
+        {
+            HuntingTestTools.CleanUpBlood(map);
+        }
+
         listing.GapLine();
 
         for (int i = 0; i < HuntingTests.All.Count; i += 2)
@@ -153,7 +163,7 @@ public class TestToolsWindow : Window
     }
 
     // Lets the player click the cell where the prey spawns.
-    private static void SpawnButton(Rect rect, string labelKey, Map map, bool hostile)
+    private static void SpawnButton(Rect rect, string labelKey, Map map, HuntingTestTools.PreyTemper temper)
     {
         if (!Button(rect, labelKey, map))
         {
@@ -167,7 +177,7 @@ public class TestToolsWindow : Window
             target =>
             {
                 Map clickedMap = Find.CurrentMap;
-                HuntingTestTools.SpawnAnimal(clickedMap, target.Cell, HuntingTestTools.PreyState.Healthy, hostile);
+                HuntingTestTools.SpawnAnimal(clickedMap, target.Cell, HuntingTestTools.PreyState.Healthy, temper);
                 HuntingTestTools.SendHunters(clickedMap);
             },
             requiresCastedSelected: false);

@@ -32,6 +32,10 @@
   <SmartHunter.TestTools.BackToSettings>Retour aux réglages</SmartHunter.TestTools.BackToSettings>
   <SmartHunter.TestTools.SpawnPeaceful>Créer une proie pacifique</SmartHunter.TestTools.SpawnPeaceful>
   <SmartHunter.TestTools.SpawnHostile>Créer une proie hostile</SmartHunter.TestTools.SpawnHostile>
+  <SmartHunter.TestTools.SpawnDangerous>Créer une proie dangereuse</SmartHunter.TestTools.SpawnDangerous>
+  <SmartHunter.TestTools.SpawnNeutralized>Créer une proie neutralisée</SmartHunter.TestTools.SpawnNeutralized>
+  <SmartHunter.TestTools.CleanUpBlood>Nettoyer le sang</SmartHunter.TestTools.CleanUpBlood>
+  <SmartHunter.TestTools.BloodCleanedUp>Taches de sang retirées de la carte : {0}.</SmartHunter.TestTools.BloodCleanedUp>
   <SmartHunter.TestTools.ChooseCell>Cliquez sur la case où la proie doit apparaître.</SmartHunter.TestTools.ChooseCell>
   <SmartHunter.TestTools.ResetDone>Tout est réinitialisé. Chasseurs prêts : {0}. Armes données : {1}. Armes rechargées : {2}. Colons incapables de chasser : {3}.</SmartHunter.TestTools.ResetDone>
   <SmartHunter.TestTools.NoHunter>Rien à tester : aucun colon sur cette carte ne peut chasser. Colons incapables de chasser : {0}.</SmartHunter.TestTools.NoHunter>

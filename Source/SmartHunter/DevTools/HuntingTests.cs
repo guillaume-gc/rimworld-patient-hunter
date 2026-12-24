@@ -73,7 +73,7 @@ public static class HuntingTests
             map => Begin(map, PreyState.Downed)),
 
         new("SmartHunter.Test.Hostile", "SmartHunter.Test.Hostile.Expected",
-            map => Begin(map, PreyState.BleedingOut, UnderThreshold, hostile: true)),
+            map => Begin(map, PreyState.BleedingOut, UnderThreshold, temper: PreyTemper.Hostile)),
 
         new("SmartHunter.Test.Melee", "SmartHunter.Test.Melee.Expected",
             map => Begin(map, PreyState.BleedingOut, UnderThreshold, weapon: MeleeWeapon))
@@ -187,7 +187,7 @@ public static class HuntingTests
         Map map,
         PreyState state,
         float hoursUntilDowned = 0f,
-        bool hostile = false,
+        PreyTemper temper = PreyTemper.Peaceful,
         string weapon = null,
         bool oneShot = false,
         int thresholdTicks = SmartHunterSettings.DefaultThresholdTicks,
@@ -213,7 +213,7 @@ public static class HuntingTests
         SmartHunterMod.Settings.CountDowned = countDowned;
         SmartHunterMod.Settings.LeaveBleedingPrey = leaveBleedingPrey;
         SmartHunterMod.Settings.UrgentHaulingScope = urgentHaulingScope;
-        SpawnAnimalNearHunters(map, state, hostile, hoursUntilDowned, role);
+        SpawnAnimalNearHunters(map, state, temper, hoursUntilDowned, role);
         SendHunters(map);
         return true;
     }
