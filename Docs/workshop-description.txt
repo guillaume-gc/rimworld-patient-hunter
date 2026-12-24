@@ -1,4 +1,4 @@
-Makes hunting smarter with configuration quality of life improvements. Compatible with vanilla, Combat Extended or Yayo's Combat 3. 
+Makes hunting smarter with configurable quality of life improvements. Compatible with vanilla, Combat Extended or Yayo's Combat 3. 
 
 [h2]Leave a prey that is bleeding out[/h2]
 In the vanilla game, hunters keep shooting a prey even when its wounds are already enough to down it.
