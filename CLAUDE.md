@@ -26,6 +26,7 @@ These two always come first. When another convention conflicts with them, they w
 
 - Code, comments, docs and commits are in English.
 - Use the words defined in `Docs/glossary.md`, in code, comments, docs and UI text: one word per concept, and one concept per word. When a new concept needs a word, add it there.
+- Apply every change to the texts of `Languages/` to both English and French, in the same commit: a text that is added, reworded or removed in one is also added, reworded or removed in the other.
 - Keep `README.md` to what players need to know: what the mod does, its rules and special cases, and what each setting changes. Leave out minor details of any part of the mod, such as the version shown in the settings, or a button that is greyed out: when they need checking in game, they belong in `Docs/manual-tests.md`.
 - Split calculations that combine several concepts into explaining variables: one step per line, each result named after what it means, with its unit when it has one (`bloodLossLeft`, then `daysLeft`).
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): message`, one intention per commit, no body.
