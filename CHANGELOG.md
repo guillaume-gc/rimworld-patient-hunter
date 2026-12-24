@@ -2,6 +2,12 @@
 
 What changes for players in each version. [CONTRIBUTING.md](CONTRIBUTING.md) says how to write it.
 
+## 1.1.1
+
+### Changed
+
+- Nothing changes in the game: this version only improves the tools used to test the mod.
+
 ## 1.1.0
 
 ### Added
