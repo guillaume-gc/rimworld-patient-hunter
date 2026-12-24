@@ -91,6 +91,12 @@ So an animal that dies from blood loss while still designated for hunting leaves
 
 `Pawn.Kill` removes the designations of the animal, so the hunting designation can only be read before it runs. When it returns, `Pawn.Corpse` is the corpse, if there is one.
 
+### Kinds of animals
+
+- `RaceProperties.Animal` is true for creatures of flesh that cannot use tools, except the entities of Anomaly. Insectoids are therefore animals; mechanoids, drones and wild men are not.
+- `RaceProperties.Insect` is true when the flesh type is `Insectoid`. The insectoids of hives belong to the faction `Faction.OfInsects`; others can have no faction, or belong to the colony.
+- The hunting order accepts an animal or wild man without a faction, or whose faction is not humanlike: an insectoid of a hive can be designated for hunting, but not an animal of the colony or of visitors.
+
 ### Meat and leather
 
 The `MeatAmount` and `LeatherAmount` stats are multiplied by 0.66 when the creature has at least one wound that is not healed, however many there are (`StatPart_NotCarefullySlaughtered`). The cut that finishes off a downed prey does not count. They are also multiplied by the share of the body that is not missing (`StatPart_NaturalNotMissingBodyPartsCoverage`). This mod therefore does not avoid the first loss, and can only reduce the second one, by firing fewer shots.
