@@ -5,7 +5,9 @@ In the vanilla game, hunters keep shooting a prey even when its wounds are alrea
 
 With this mod, they stop once the prey is losing enough blood to be downed soon (configurable), and move on to another prey or to other work. Once it is downed, a hunter comes back to kill it (unless you choose to let it die, see below). This saves time, and ammunition with a mod such as Combat Extended or Yayo's Combat 3.
 
-Hunters will still fight to the death if a prey goes manhunter.
+Hunters keep shooting a prey that goes manhunter, even if it is bleeding out, until it comes close enough to make them flee.
+
+You can still right-click a prey that they leave, and choose to hunt it anyway.
 
 [h2]Let a downed prey die from blood loss[/h2]
 Off by default. When it is on, hunters do not come back to kill a downed prey that is bleeding enough to die by itself: haulers bring back its corpse once it is dead. Hunters still kill one that is not bleeding enough.
