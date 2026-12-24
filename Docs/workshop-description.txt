@@ -8,7 +8,7 @@ With this mod, they stop once the prey is losing enough blood to be downed soon 
 Hunters will still fight to the death if a prey goes manhunter.
 
 [h2]Haul corpses urgently[/h2]
-With Allow Tool, the corpses of animals are hauled before other work, so they are less likely to rot where they died without a hunter to pick them up. You can choose which animals this applies to.
+With Allow Tool, the corpses of animals are hauled before other work, so they are less likely to rot if they died without a hunter to pick them up (which is more likely with this mod, since they die from bleeding). You can choose which animals this applies to.
 
 [h2]Compatibility[/h2]
 [list]
