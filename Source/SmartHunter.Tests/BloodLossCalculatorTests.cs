@@ -80,6 +80,18 @@ public class BloodLossCalculatorTests
         Assert.Equal(0.001f, BloodLossCalculator.BleedRateSharePerInterval);
     }
 
+    // 0.1 is the game's limit. It is written out here, so that changing the constant by mistake fails this test.
+    [Theory]
+    [InlineData(0f, false)]
+    [InlineData(0.0999f, false)]
+    [InlineData(0.1f, true)]
+    [InlineData(1f, true)]
+    [InlineData(float.NaN, false)]
+    public void BloodLossGrows_OnlyFromTheMinimumBleedRate(float bleedRate, bool expected)
+    {
+        Assert.Equal(expected, BloodLossCalculator.BloodLossGrows(bleedRate));
+    }
+
     [Theory]
     [InlineData(0f)]
     [InlineData(0.05f)]

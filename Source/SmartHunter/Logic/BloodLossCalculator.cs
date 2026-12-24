@@ -45,11 +45,14 @@ public static class BloodLossCalculator
         return minBloodLoss;
     }
 
+    // False when the bleeding is too weak for blood loss to grow, or when the bleed rate is invalid (NaN).
+    public static bool BloodLossGrows(float bleedRate) => bleedRate >= MinBleedRateForBloodLoss;
+
     // Ticks until blood loss reaches the target, or int.MaxValue when blood loss is not growing or a value is
     // invalid (NaN), so that the prey keeps being hunted as in the vanilla game.
     public static int TicksUntilBloodLoss(float currentBloodLoss, float bleedRate, float targetBloodLoss)
     {
-        if (!(bleedRate >= MinBleedRateForBloodLoss) || float.IsNaN(currentBloodLoss))
+        if (!BloodLossGrows(bleedRate) || float.IsNaN(currentBloodLoss))
         {
             return int.MaxValue;
         }

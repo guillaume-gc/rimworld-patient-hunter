@@ -82,9 +82,17 @@ public static class HuntingRules
     private static int TicksLeft(Pawn prey, bool untilDeath)
     {
         HediffSet hediffSet = prey.health.hediffSet;
+
+        // The game caches the bleed rate: check it before searching the hediffs, as this runs every tick of a hunt.
+        float bleedRate = hediffSet.BleedRateTotal;
+        if (!BloodLossCalculator.BloodLossGrows(bleedRate))
+        {
+            return int.MaxValue;
+        }
+
         return BloodLossCalculator.TicksLeft(
             hediffSet.GetFirstHediffOfDef(HediffDefOf.BloodLoss)?.Severity ?? 0f,
-            hediffSet.BleedRateTotal,
+            bleedRate,
             MinBloodLossToDown,
             LethalBloodLoss,
             untilDeath,
