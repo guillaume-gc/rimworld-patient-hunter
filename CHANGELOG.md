@@ -2,6 +2,13 @@
 
 What changes for players in each version. [CONTRIBUTING.md](CONTRIBUTING.md) says how to write it.
 
+## 1.1.2
+
+### Fixed
+
+- The description of the mod, in the mod list, now mentions the setting "Let a downed prey die from blood loss".
+- The explanations of the two settings about leaving a prey that is bleeding out now say that hunters do not come back to kill it if you let it die.
+
 ## 1.1.1
 
 ### Changed
