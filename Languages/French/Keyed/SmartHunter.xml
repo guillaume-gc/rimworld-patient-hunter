@@ -35,7 +35,7 @@
   <SmartHunter.TestTools.Open.Tooltip>Ouvre une fenêtre qui prépare des situations pour tester le mod.\n\nCe bouton n'est affiché que si le mode développement est activé.</SmartHunter.TestTools.Open.Tooltip>
   <SmartHunter.TestTools.NeedGame>Chargez une partie pour utiliser les outils de test.</SmartHunter.TestTools.NeedGame>
   <SmartHunter.TestTools.Warning>Les outils de test modifient la partie en cours de façon irréversible : ils retirent tous les animaux sauvages de la carte, changent les armes et les compétences de vos colons, et bien plus encore.\n\nSauvegardez d'abord votre partie, ou utilisez une colonie de test.\n\nOuvrir les outils de test ?</SmartHunter.TestTools.Warning>
-  <SmartHunter.TestTools.Description>Chaque test se lance avec un seul bouton et montre son résultat en quelques secondes : comparez-le avec le résultat attendu affiché plus bas, puis lancez le suivant. Lancer un test réinitialise tout, retire les animaux sauvages de la carte, soigne et calme les colons, remet l'heure à 6 h du matin et arrête le test précédent. Les tests utilisent leurs propres réglages : les vôtres ne changent pas, et s'appliquent à nouveau une fois cette fenêtre fermée.</SmartHunter.TestTools.Description>
+  <SmartHunter.TestTools.Description>Chaque test se lance avec un seul bouton et montre son résultat en quelques secondes : comparez-le avec le résultat attendu affiché plus bas, puis lancez le suivant.</SmartHunter.TestTools.Description>
   <SmartHunter.TestTools.Reset>Tout réinitialiser</SmartHunter.TestTools.Reset>
   <SmartHunter.TestTools.BackToSettings>Retour aux réglages</SmartHunter.TestTools.BackToSettings>
   <SmartHunter.TestTools.SpawnPeaceful>Créer une proie pacifique</SmartHunter.TestTools.SpawnPeaceful>
