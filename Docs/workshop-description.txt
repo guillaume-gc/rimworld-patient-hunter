@@ -3,7 +3,7 @@ Makes hunting smarter with configuration quality of life improvements. Compatibl
 [h2]Leave a prey that is bleeding out[/h2]
 In the vanilla game, hunters keep shooting a prey even when its wounds are already enough to down it.
 
-With this mod, they stop once the prey is losing enough blood to be downed soon (confirutable), and move on to another prey or to other work. Once it is downed, a hunter comes back to kill it. This saves time, and ammunition with a mod such as Combat Extended or Yayo's Combat 3.
+With this mod, they stop once the prey is losing enough blood to be downed soon (configurable), and move on to another prey or to other work. Once it is downed, a hunter comes back to kill it. This saves time, and ammunition with a mod such as Combat Extended or Yayo's Combat 3.
 
 Hunters will still fight to the death if a prey goes manhunter.
 
