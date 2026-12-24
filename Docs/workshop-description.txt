@@ -1,0 +1,27 @@
+Makes hunting smarter with configuration quality of life improvements. Compatible with vanilla hunter, Combat Extended or Yayo's Combat 3. 
+
+[h2]Leave a prey that is bleeding out[/h2]
+In the vanilla game, hunters keep shooting a prey even when its wounds are already enough to down it.
+
+With this mod, they stop once the prey is losing enough blood to be downed soon (confirutable), and move on to another prey or to other work. Once it is downed, a hunter comes back to kill it. This saves time, and ammunition with a mod such as Combat Extended or Yayo's Combat 3.
+
+Hunters will still fight to the death if a prey goes manhunter.
+
+[h2]Haul corpses urgently[/h2]
+With Allow Tool, the corpses of animals are hauled before other work, so they are less likely to rot where they died. You can choose which animals this applies to.
+
+[h2]Compatibility[/h2]
+[list]
+[*]Requires Harmony.
+[*]Works with vanilla combat, Combat Extended and Yayo's Combat 3.
+[*]Allow Tool is optional, but needed for urgent hauling. On RimWorld 1.7, the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3858930592]unofficial 1.7 version[/url] is the safer choice.
+[*]Not tested, and could cause problems: Automatic Hunting, Hunting Squad, Just A Flesh Wound, More Injuries.
+[/list]
+
+[h2]Known issues[/h2]
+[list]
+[*]A prey that is left can leave the map before it is downed. Lowering the time in the settings makes this less likely.
+[/list]
+
+[h2]More[/h2]
+This mod was written with the help of an AI assistant, then reviewed by its author and tested in game. It contains no AI-generated art.
