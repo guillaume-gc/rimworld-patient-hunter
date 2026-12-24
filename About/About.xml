@@ -4,7 +4,7 @@
   <author>Guillaume GC</author>
   <packageId>gc.smarthunter</packageId>
   <!-- The only source of the mod's version: the build stamps it on the assembly, and a release must be tagged v<modVersion>. -->
-  <modVersion>1.0.0</modVersion>
+  <modVersion>1.0.1</modVersion>
   <url>https://steamcommunity.com/sharedfiles/filedetails/?id=3862066825</url>
   <supportedVersions>
     <li>1.7</li>
