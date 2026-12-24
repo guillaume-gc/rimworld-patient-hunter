@@ -2,6 +2,12 @@
 
 What changes for players in each version. [CONTRIBUTING.md](CONTRIBUTING.md) says how to write it.
 
+## 1.0.1
+
+### Changed
+
+- The link of the mod, in the mod list, now opens its Steam Workshop page instead of GitHub. Nothing changes in the game.
+
 ## 1.0.0
 
 First stable version. Hunting and hauling work as in 0.4.5, and your saves and settings are kept.
