@@ -7,7 +7,7 @@ With this mod, they stop once the prey is losing enough blood to be downed soon 
 
 Hunters keep shooting a prey that goes manhunter, even if it is bleeding out, until it comes close enough to make them flee.
 
-You can still right-click a prey that they leave, and choose to hunt it anyway.
+You can still right-click a prey that they leave, and force its hunt.
 
 [h2]Let a downed prey die from blood loss[/h2]
 Off by default. When it is on, hunters do not come back to kill a downed prey that is bleeding enough to die by itself: haulers bring back its corpse once it is dead. Hunters still kill one that is not bleeding enough.

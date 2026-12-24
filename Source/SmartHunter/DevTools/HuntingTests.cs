@@ -167,10 +167,10 @@ public static class HuntingTests
         },
 
         // The player gives the order in the right-click menu.
-        new("SmartHunter.Test.HuntAnyway", "SmartHunter.Test.HuntAnyway.Expected",
+        new("SmartHunter.Test.ForceHunt", "SmartHunter.Test.ForceHunt.Expected",
             map => Begin(map, PreyState.BleedingOut, UnderThreshold)),
 
-        new("SmartHunter.Test.HuntDownedAnyway", "SmartHunter.Test.HuntDownedAnyway.Expected",
+        new("SmartHunter.Test.ForceHuntDowned", "SmartHunter.Test.ForceHuntDowned.Expected",
             map => Begin(map, PreyState.DownedBleedingOut, UnderThreshold, leaveDownedPrey: true)),
 
         new("SmartHunter.Test.WithoutBloodLoss", "SmartHunter.Test.WithoutBloodLoss.Expected",

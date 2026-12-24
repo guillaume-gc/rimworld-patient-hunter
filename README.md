@@ -50,9 +50,9 @@ For example, with the default threshold of 6 in-game hours, a prey expected to b
 
 The prey keeps its hunting designation until it dies, so its corpse is not forbidden and haulers bring it back.
 
-#### Hunt anyway
+#### Force hunt
 
-When the player right-clicks a prey that is left, with a hunter selected, the menu offers to hunt it anyway, and says in about how long it will be downed or die. This hunt does not stop because the prey is bleeding out: the hunter shoots the prey until it is downed, then kills it.
+When the player right-clicks a prey that is left, with a hunter selected, the menu offers to force its hunt, and says in about how long it will be downed or die. This hunt does not stop because the prey is bleeding out: the hunter shoots the prey until it is downed, then kills it.
 
 A hunt that the player prioritizes before the prey is left is a normal hunt: the hunter still stops once the prey is bleeding out.
 
@@ -71,7 +71,7 @@ This feature is off by default. It works whether or not hunters leave a prey tha
 
 When it is on, hunters do not kill a downed prey that blood loss is expected to kill, however long this takes: the threshold does not apply. A hunter whose prey is downed during the hunt stops, and moves on to another prey or to other work.
 
-The prey keeps its hunting designation until it dies, so its corpse is not forbidden and haulers bring it back. Until then, the player can still choose to [hunt it anyway](#hunt-anyway): the hunter then comes to kill it.
+The prey keeps its hunting designation until it dies, so its corpse is not forbidden and haulers bring it back. Until then, the player can still choose to [force its hunt](#force-hunt): the hunter then comes to kill it.
 
 #### Special cases
 

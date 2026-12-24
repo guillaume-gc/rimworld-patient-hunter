@@ -25,7 +25,8 @@
   <SmartHunter.BleedingOut.Soon>will be downed in less than 1 hour</SmartHunter.BleedingOut.Soon>
   <SmartHunter.BleedingOutUntilDeath.Soon>will die in less than 1 hour</SmartHunter.BleedingOutUntilDeath.Soon>
   <!-- In the right-click menu. {0} is the prey, {1} is one of the four texts above. -->
-  <SmartHunter.HuntAnyway>Hunt {0} anyway ({1})</SmartHunter.HuntAnyway>
+  <SmartHunter.ForceHunt>Force hunt {0} ({1})</SmartHunter.ForceHunt>
+  <SmartHunter.ForceHunt.Tooltip>Hunters leave this prey because it is bleeding out. Force the hunt to have it killed now, without waiting.\n\nYou can change this in the settings of Smart Hunter.</SmartHunter.ForceHunt.Tooltip>
 
   <!-- Test tools, shown in development mode only. -->
   <SmartHunter.TestTools>Test tools (development mode)</SmartHunter.TestTools>
@@ -52,7 +53,7 @@
   <SmartHunter.Test.Left>1. Left when bleeding out</SmartHunter.Test.Left>
   <SmartHunter.Test.Left.Expected>A hunter shoots the prey, then stops at the first wound, or after half an hour at most, and moves on to other work. The prey keeps its hunting designation.</SmartHunter.Test.Left.Expected>
   <SmartHunter.Test.NotHunted>2. Not hunted until downed</SmartHunter.Test.NotHunted>
-  <SmartHunter.Test.NotHunted.Expected>No hunter takes the prey. Right-click it with a hunter selected: the menu offers to hunt it anyway, because it "will be downed in less than 1 hour". Do not choose it. One hour later it is downed: a hunter finishes it off and carries it to storage.</SmartHunter.Test.NotHunted.Expected>
+  <SmartHunter.Test.NotHunted.Expected>No hunter takes the prey. Right-click it with a hunter selected: the menu offers to force its hunt, because it "will be downed in less than 1 hour". Do not choose it. One hour later it is downed: a hunter finishes it off and carries it to storage.</SmartHunter.Test.NotHunted.Expected>
   <SmartHunter.Test.BleedingSlows>3. Hunted again when bleeding slows</SmartHunter.Test.BleedingSlows>
   <SmartHunter.Test.BleedingSlows.Expected>No hunter takes the prey at first. After 10 seconds at normal speed, its bleeding slows by itself: a hunter takes it. Keep this window open until then.</SmartHunter.Test.BleedingSlows.Expected>
   <SmartHunter.Test.MinorBleeding>4. Hunted with minor bleeding</SmartHunter.Test.MinorBleeding>
@@ -89,17 +90,17 @@
   <SmartHunter.Test.WithoutAllowTool>19. No urgent hauling without Allow Tool</SmartHunter.Test.WithoutAllowTool>
   <SmartHunter.Test.WithoutAllowTool.Expected>All animals are set to be hauled urgently, but Allow Tool is not enabled. A wild animal dies by itself after 1 second. Nothing else happens: its corpse is not marked, it is hauled or left as in the vanilla game, and the log has no error.</SmartHunter.Test.WithoutAllowTool.Expected>
   <SmartHunter.Test.DownedLeft>20. Downed prey left to die</SmartHunter.Test.DownedLeft>
-  <SmartHunter.Test.DownedLeft.Expected>Letting a downed prey die is turned on. No hunter comes to kill the prey, which is already downed. Right-click it with a hunter selected: the menu offers to hunt it anyway, because it "will die in less than 1 hour". Do not choose it. One hour later it dies from blood loss, and its corpse is not forbidden.</SmartHunter.Test.DownedLeft.Expected>
+  <SmartHunter.Test.DownedLeft.Expected>Letting a downed prey die is turned on. No hunter comes to kill the prey, which is already downed. Right-click it with a hunter selected: the menu offers to force its hunt, because it "will die in less than 1 hour". Do not choose it. One hour later it dies from blood loss, and its corpse is not forbidden.</SmartHunter.Test.DownedLeft.Expected>
   <SmartHunter.Test.DownedNotBleeding>21. Downed prey not bleeding</SmartHunter.Test.DownedNotBleeding>
   <SmartHunter.Test.DownedNotBleeding.Expected>Letting a downed prey die is turned on, but this one is not bleeding, so blood loss would never kill it: a hunter comes to finish it off.</SmartHunter.Test.DownedNotBleeding.Expected>
   <SmartHunter.Test.DownedNotLeft>22. Downed prey not left to die</SmartHunter.Test.DownedNotLeft>
   <SmartHunter.Test.DownedNotLeft.Expected>Letting a downed prey die is turned off, as it is by default: a hunter comes to finish off the prey as in the vanilla game, although it would die from blood loss in 1 hour.</SmartHunter.Test.DownedNotLeft.Expected>
   <SmartHunter.Test.DownedDuringHunt>23. Prey downed during the hunt</SmartHunter.Test.DownedDuringHunt>
   <SmartHunter.Test.DownedDuringHunt.Expected>Leaving a prey that is bleeding out is turned off, and letting a downed prey die is turned on. A hunter hunts the prey, which is downed by itself after 1 second: the hunter stops, and no hunter comes to kill it. One hour later it dies from blood loss.</SmartHunter.Test.DownedDuringHunt.Expected>
-  <SmartHunter.Test.HuntAnyway>24. Hunt anyway</SmartHunter.Test.HuntAnyway>
-  <SmartHunter.Test.HuntAnyway.Expected>No hunter takes the prey. Right-click it with a hunter selected, and choose to hunt it anyway: the hunter hunts it until it is downed, then finishes it off. Saving and loading during the hunt changes nothing.</SmartHunter.Test.HuntAnyway.Expected>
-  <SmartHunter.Test.HuntDownedAnyway>25. Hunt a downed prey anyway</SmartHunter.Test.HuntDownedAnyway>
-  <SmartHunter.Test.HuntDownedAnyway.Expected>Letting a downed prey die is turned on. No hunter comes to kill the prey, which is already downed. Right-click it with a hunter selected, and choose to hunt it anyway: the hunter comes to finish it off.</SmartHunter.Test.HuntDownedAnyway.Expected>
+  <SmartHunter.Test.ForceHunt>24. Force hunt</SmartHunter.Test.ForceHunt>
+  <SmartHunter.Test.ForceHunt.Expected>No hunter takes the prey. Right-click it with a hunter selected, and choose to force its hunt: the hunter hunts it until it is downed, then finishes it off. Saving and loading during the hunt changes nothing.</SmartHunter.Test.ForceHunt.Expected>
+  <SmartHunter.Test.ForceHuntDowned>25. Force hunt a downed prey</SmartHunter.Test.ForceHuntDowned>
+  <SmartHunter.Test.ForceHuntDowned.Expected>Letting a downed prey die is turned on. No hunter comes to kill the prey, which is already downed. Right-click it with a hunter selected, and choose to force its hunt: the hunter comes to finish it off.</SmartHunter.Test.ForceHuntDowned.Expected>
   <SmartHunter.Test.WithoutBloodLoss>26. Prey without blood loss</SmartHunter.Test.WithoutBloodLoss>
   <SmartHunter.Test.WithoutBloodLoss.Expected>Letting a downed prey die is turned on, but the prey is a dryad: it bleeds, but would never die from it. A hunter comes to finish it off.</SmartHunter.Test.WithoutBloodLoss.Expected>
   <SmartHunter.Test.NeedsIdeology>Needs the Ideology expansion.</SmartHunter.Test.NeedsIdeology>

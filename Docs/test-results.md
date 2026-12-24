@@ -42,6 +42,6 @@ Tested with RimWorld 1.7.5041, Yayo's Combat 3 1.7.1 and Combat Extended.
 | 21. Downed prey not bleeding | ✅ | ✅ |
 | 22. Downed prey not left to die | ✅ | ✅ |
 | 23. Prey downed during the hunt | ✅ | ✅ |
-| 24. Hunt anyway | ✅ | ✅ |
-| 25. Hunt a downed prey anyway | ✅ | ✅ |
+| 24. Force hunt | ✅ | ✅ |
+| 25. Force hunt a downed prey | ✅ | ✅ |
 | 26. Prey without blood loss | ✅ | ✅ |

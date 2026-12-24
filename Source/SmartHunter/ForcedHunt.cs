@@ -5,7 +5,7 @@ using Verse.AI;
 
 namespace SmartHunter;
 
-// Lets the player hunt a prey that is left, with "Hunt anyway" in the right-click menu. Such a hunt goes on until the prey
+// Lets the player hunt a prey that is left, with "Force hunt" in the right-click menu. Such a hunt goes on until the prey
 // is dead, instead of stopping because the prey is left.
 public static class ForcedHunt
 {
@@ -45,7 +45,8 @@ public static class FloatMenuOptionProvider_WorkGivers_GetWorkGiverOption_Patch
             return;
         }
 
-        __result.Label = "SmartHunter.HuntAnyway".Translate(prey.LabelShort, HuntingRules.LeaveReason(prey));
+        __result.Label = "SmartHunter.ForceHunt".Translate(prey.LabelShort, HuntingRules.LeaveReason(prey));
+        __result.tooltip = "SmartHunter.ForceHunt.Tooltip".Translate();
 
         // Adds back who else is already hunting the prey, if anyone.
         FloatMenuUtility.DecoratePrioritizedTask(__result, pawn, target);
