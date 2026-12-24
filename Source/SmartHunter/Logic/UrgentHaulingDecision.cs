@@ -37,6 +37,9 @@ public enum OldUrgentHaulingScope
 
 public static class UrgentHaulingDecision
 {
+    // Without insectoids: hauling their corpses can send colonists into an infestation.
+    public const UrgentHaulingGroups DefaultGroups = UrgentHaulingGroups.All & ~UrgentHaulingGroups.Insectoids;
+
     public static bool ShouldHaulUrgently(
         UrgentHaulingGroups groups,
         bool isDesignatedPrey,
@@ -49,13 +52,14 @@ public static class UrgentHaulingDecision
         return (groups & group) != 0;
     }
 
-    // The groups that keep what the player chose with the old setting.
+    // The groups that keep what the player chose with the old setting. AllAnimals was its default, which was never written in
+    // the settings file: it cannot be told from a player who chose nothing, and gives the default groups.
     public static UrgentHaulingGroups GroupsOf(OldUrgentHaulingScope scope) => scope switch
     {
         OldUrgentHaulingScope.AllExceptColonyAnimals => UrgentHaulingGroups.All & ~UrgentHaulingGroups.ColonyAnimals,
         OldUrgentHaulingScope.DesignatedPrey => UrgentHaulingGroups.DesignatedPrey,
         OldUrgentHaulingScope.None => UrgentHaulingGroups.None,
-        _ => UrgentHaulingGroups.All,
+        _ => DefaultGroups,
     };
 
     // The first group that matches. None for a creature that is never hauled urgently, such as a colonist.

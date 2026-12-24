@@ -41,6 +41,15 @@ public class UrgentHaulingDecisionTests
             groups, isDesignatedPrey, isAnimal, isInsectoid, belongsToColony, hasFaction);
     }
 
+    [Fact]
+    public void DefaultGroups_AreAllExceptInsectoids()
+    {
+        Assert.Equal(
+            UrgentHaulingGroups.DesignatedPrey | UrgentHaulingGroups.WildAnimals | UrgentHaulingGroups.ColonyAnimals
+            | UrgentHaulingGroups.OtherFactionAnimals,
+            UrgentHaulingDecision.DefaultGroups);
+    }
+
     // A colonist, a visitor, and a wild man not designated for hunting.
     [Theory]
     [InlineData(true, true)]
@@ -58,7 +67,8 @@ public class UrgentHaulingDecisionTests
     }
 
     [Theory]
-    [InlineData(OldUrgentHaulingScope.AllAnimals, UrgentHaulingGroups.All)]
+    // The old default, never written in the settings file: it has to give the new default.
+    [InlineData(OldUrgentHaulingScope.AllAnimals, UrgentHaulingDecision.DefaultGroups)]
     [InlineData(OldUrgentHaulingScope.AllExceptColonyAnimals,
         UrgentHaulingGroups.DesignatedPrey | UrgentHaulingGroups.WildAnimals | UrgentHaulingGroups.Insectoids
         | UrgentHaulingGroups.OtherFactionAnimals)]

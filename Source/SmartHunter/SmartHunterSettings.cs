@@ -13,7 +13,7 @@ public class SmartHunterSettings : ModSettings
     public const int MaxThresholdTicks = 12 * GenDate.TicksPerHour;
     public const bool DefaultCountDowned = true;
     public const bool DefaultLeaveDownedPrey = false;
-    public const UrgentHaulingGroups DefaultUrgentHaulingGroups = UrgentHaulingGroups.All;
+    public const UrgentHaulingGroups DefaultUrgentHaulingGroups = UrgentHaulingDecision.DefaultGroups;
 
     // Leave a prey that is bleeding out. When off, prey are hunted as in the vanilla game, and the next two settings have no
     // effect.
@@ -56,7 +56,7 @@ public class SmartHunterSettings : ModSettings
         }
     }
 
-    // Each group is written on its own, so that a group added later is on by default for every player.
+    // Each group is written on its own, so that a group added later gets its own default for every player.
     private void ExposeUrgentHaulingGroups()
     {
         UrgentHaulingGroups defaultGroups = DefaultUrgentHaulingGroups;

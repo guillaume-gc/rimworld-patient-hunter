@@ -84,12 +84,12 @@ This feature needs [Allow Tool](#compatibility). Without it, corpses are hauled 
 
 When an animal dies on the map, its corpse is marked to be hauled urgently, so colonists haul it before other work. The corpse is also allowed, even where the game would forbid it, such as outside the home area.
 
-By default, this applies to every animal, whatever the cause of its death. In the settings, a checkbox turns this on or off for each of these groups:
+By default, this applies to every animal except insectoids, whatever the cause of its death. In the settings, a checkbox turns this on or off for each of these groups:
 
 - **Prey designated for hunting**, whatever the creature is.
 - **Other wild animals**: those not designated for hunting.
 - **Animals of the colony**.
-- **Insectoids**, such as those of an infestation.
+- **Insectoids**, such as those of an infestation. Off by default, because colonists would go and get their corpses near the hives.
 - **Animals of other factions**, such as visitors or raiders.
 
 With every checkbox off, this feature is off.
@@ -110,12 +110,12 @@ They are in Options > Mod options > Smart Hunter.
 | Threshold | 6 in-game hours | A prey is left when its estimated time is below this value. A higher value makes hunters stop earlier. |
 | Also take into account when the prey is downed | On | When off, the time is estimated until the prey dies from blood loss instead, so hunters shoot longer. |
 | Let a downed prey die from blood loss | Off | When on, hunters do not kill a downed prey that blood loss is expected to kill. |
-| Haul urgently, when they die | All on | One checkbox for each group of animals whose corpses are hauled urgently: prey designated for hunting, other wild animals, animals of the colony, insectoids, and animals of other factions. |
+| Haul urgently, when they die | All on, except insectoids | One checkbox for each group of animals whose corpses are hauled urgently: prey designated for hunting, other wild animals, animals of the colony, insectoids, and animals of other factions. |
 
 ## Known issues
 
 - A wounded prey can leave the map before it is downed, although this was rare in tests. It is then lost, as in the vanilla game when a wounded animal escapes. A lower threshold makes this less likely, because hunters shoot longer.
-- With Allow Tool, a corpse to haul urgently is also allowed, even far from the colony: colonists can go and get it in a dangerous place, during a raid or an infestation for example. Keeping only prey designated for hunting avoids most of these trips, and turning off insectoids avoids those to an infestation.
+- With Allow Tool, a corpse to haul urgently is also allowed, even far from the colony: colonists can go and get it in a dangerous place, during a raid or an infestation for example. Keeping only prey designated for hunting avoids most of these trips. Insectoids are off by default to avoid those to an infestation.
 - With Allow Tool, its alert about missing storage is shown when no storage accepts these corpses.
 
 ## Ideas for later
