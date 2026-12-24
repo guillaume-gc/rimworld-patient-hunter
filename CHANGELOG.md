@@ -2,6 +2,13 @@
 
 What changes for players in each version. [CONTRIBUTING.md](CONTRIBUTING.md) says how to write it.
 
+## 1.3.0
+
+### Changed
+
+- With Allow Tool, you now choose the animals whose corpses are hauled urgently with a checkbox for each group: prey designated for hunting, other wild animals, animals of the colony, insectoids, and animals of other factions. If you had changed this setting, your choice is kept.
+- The corpses of insectoids are no longer hauled urgently by default, so that colonists do not go and get them in an infestation. If you had kept the default setting, this changes for you too: check "Insectoids" in the settings to haul them urgently again. An insectoid designated for hunting still counts as a prey.
+
 ## 1.2.1
 
 ### Changed
