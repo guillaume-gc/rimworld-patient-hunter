@@ -5,8 +5,8 @@ using Verse.AI;
 
 namespace SmartHunter.DevTools;
 
-// Keeps chosen prey from ever turning manhunter, whatever the hunters do to them. Not saved: after loading a save, they
-// are ordinary prey again.
+// Keeps chosen prey from moving, and from ever turning manhunter, whatever the hunters do to them. Only the first is saved
+// by the game: after loading a save, they still cannot move, but can turn manhunter.
 public static class NeutralizedPrey
 {
     private static readonly HashSet<Pawn> All = [];
@@ -17,6 +17,9 @@ public static class NeutralizedPrey
     {
         PatchOnce();
         All.Add(prey);
+
+        // The game's own debug switch. The prey still chooses where to go, and can turn around, but never gets there.
+        prey.pather.debugDisabled = true;
     }
 
     public static void Clear() => All.Clear();

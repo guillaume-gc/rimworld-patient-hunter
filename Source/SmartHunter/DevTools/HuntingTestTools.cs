@@ -53,7 +53,7 @@ public static class HuntingTestTools
         // Can turn manhunter when hurt.
         Dangerous,
 
-        // Of a dangerous kind, but kept from ever turning manhunter.
+        // Of a dangerous kind, but kept from moving and from ever turning manhunter.
         Neutralized,
 
         // Already manhunter.

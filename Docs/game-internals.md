@@ -65,6 +65,8 @@ Each time a wild animal is hurt by a colonist, it can turn manhunter. The base c
 
 Half of the time, animals of the same herd nearby turn manhunter too. Every one of these mental states is started without being forced, so the game first asks `MentalStateHandler.MentalBreaksBlocked`, and does nothing when it returns true. The test tools patch it for neutralized prey.
 
+Setting `Pawn_PathFollower.debugDisabled` keeps a creature on its cell: its jobs still start, but it never advances. It is what the game's own debug action to disable movement changes, and it is saved with the creature. The test tools set it for neutralized prey.
+
 ### Fleeing and leaving the map
 
 Each time a wild animal is hurt without turning manhunter, it can flee from the shooter. When it flees away from the center of the map, it has one chance in two of choosing an exit instead, if there is one close enough: it then leaves the map when it reaches it. Some flying animals can also leave by flying away.

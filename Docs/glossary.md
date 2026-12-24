@@ -36,7 +36,7 @@ Names that belong to the game, such as `Severity`, `lethalSeverity` or `setMax`,
 | hostile | Treated by the game as an enemy of the hunter. | aggressive |
 | peaceful | Said of a prey that never turns manhunter when hurt. | |
 | dangerous | Said of a prey that can turn manhunter when hurt, but is not hostile yet. | |
-| neutralized | Said of a prey of a dangerous kind that the test tools keep from ever turning manhunter. | |
+| neutralized | Said of a prey of a dangerous kind that the test tools keep from moving and from ever turning manhunter. | |
 
 ## Hunting
 
