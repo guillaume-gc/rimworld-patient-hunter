@@ -21,6 +21,7 @@ These two always come first. When another convention conflicts with them, they w
 - Prefer a Harmony postfix to a prefix that skips the original method or to a transpiler, to stay compatible with other mods and with game updates.
 - Cover each rule and edge case of `Logic/` with a unit test, and check changes to patches in game with `Docs/manual-tests.md`.
 - Test that a feature works, and also that it does not break what already existed. For each setting, the unit tests or the manual tests also cover the same situation with the setting off, and the cases that the feature must leave unchanged. A new manual test also gets its button in the test tools.
+- Only test what this mod decides, not the logic of another mod, even where this mod follows it. For example, test whose corpses the setting marks to be hauled urgently, but not which corpses Allow Tool accepts, such as one already stored, in a place not discovered yet, or forbidden.
 
 ## Conventions
 
