@@ -2,6 +2,12 @@
 
 What changes for players in each version. [CONTRIBUTING.md](CONTRIBUTING.md) says how to write it.
 
+## 0.4.4
+
+### Added
+
+- The mod's settings now show its version, under its name.
+
 ## 0.4.3
 
 ### Changed
