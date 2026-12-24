@@ -121,31 +121,25 @@ public static class HuntingTests
                 thresholdTicks: UntilDeathThresholdTicks, countDowned: false)),
 
         UrgentHaulingTest("SmartHunter.Test.HaulPrey", "SmartHunter.Test.HaulPrey.Expected",
-            AnimalRole.DesignatedPrey, UrgentHaulingScope.DesignatedPrey),
+            AnimalRole.DesignatedPrey, UrgentHaulingGroups.DesignatedPrey),
 
         new("SmartHunter.Test.NeverLeft", "SmartHunter.Test.NeverLeft.Expected",
             map => Begin(map, PreyState.BleedingOut, UnderThreshold, leaveBleedingPrey: false)),
 
-        // Each case of urgent hauling is tested with the narrowest setting that includes it, then with the next one, which
-        // does not.
+        // Each group of urgent hauling is tested with this group only. Only this test checks a group that is off: the unit
+        // tests cover the others, which follow the same code.
         UrgentHaulingTest("SmartHunter.Test.PreyNotHauled", "SmartHunter.Test.PreyNotHauled.Expected",
-            AnimalRole.DesignatedPrey, UrgentHaulingScope.None),
+            AnimalRole.DesignatedPrey, UrgentHaulingGroups.All & ~UrgentHaulingGroups.DesignatedPrey),
 
         UrgentHaulingTest("SmartHunter.Test.HaulWildAnimal", "SmartHunter.Test.HaulWildAnimal.Expected",
-            AnimalRole.WildAnimal, UrgentHaulingScope.AllExceptColonyAnimals),
-
-        UrgentHaulingTest("SmartHunter.Test.WildAnimalNotHauled", "SmartHunter.Test.WildAnimalNotHauled.Expected",
-            AnimalRole.WildAnimal, UrgentHaulingScope.DesignatedPrey),
+            AnimalRole.WildAnimal, UrgentHaulingGroups.WildAnimals),
 
         UrgentHaulingTest("SmartHunter.Test.HaulColonyAnimal", "SmartHunter.Test.HaulColonyAnimal.Expected",
-            AnimalRole.ColonyAnimal, UrgentHaulingScope.AllAnimals),
-
-        UrgentHaulingTest("SmartHunter.Test.ColonyAnimalNotHauled", "SmartHunter.Test.ColonyAnimalNotHauled.Expected",
-            AnimalRole.ColonyAnimal, UrgentHaulingScope.AllExceptColonyAnimals),
+            AnimalRole.ColonyAnimal, UrgentHaulingGroups.ColonyAnimals),
 
         // With the setting that would mark the corpse if Allow Tool was enabled.
         UrgentHaulingTest("SmartHunter.Test.WithoutAllowTool", "SmartHunter.Test.WithoutAllowTool.Expected",
-            AnimalRole.WildAnimal, UrgentHaulingScope.AllAnimals, withAllowTool: false),
+            AnimalRole.WildAnimal, UrgentHaulingGroups.All, withAllowTool: false),
 
         new("SmartHunter.Test.DownedLeft", "SmartHunter.Test.DownedLeft.Expected",
             map => Begin(map, PreyState.DownedBleedingOut, DeadSoon, leaveDownedPrey: true)),
@@ -179,6 +173,12 @@ public static class HuntingTests
             CanRun = () => ModsConfig.IdeologyActive,
             UnavailableKey = "SmartHunter.Test.NeedsIdeology",
         },
+
+        UrgentHaulingTest("SmartHunter.Test.HaulInsectoid", "SmartHunter.Test.HaulInsectoid.Expected",
+            AnimalRole.Insectoid, UrgentHaulingGroups.Insectoids),
+
+        UrgentHaulingTest("SmartHunter.Test.HaulOtherFactionAnimal", "SmartHunter.Test.HaulOtherFactionAnimal.Expected",
+            AnimalRole.OtherFactionAnimal, UrgentHaulingGroups.OtherFactionAnimals),
     ];
 
     private static HuntingTest pendingTest;
@@ -213,9 +213,9 @@ public static class HuntingTests
     // A test in which an animal dies by itself. It is bleeding out, so that no hunter is hunting it when it dies, even when
     // it is designated for hunting. withAllowTool tells whether the test needs Allow Tool, or needs it to be disabled.
     private static HuntingTest UrgentHaulingTest(
-        string labelKey, string expectedKey, AnimalRole role, UrgentHaulingScope scope, bool withAllowTool = true) =>
+        string labelKey, string expectedKey, AnimalRole role, UrgentHaulingGroups groups, bool withAllowTool = true) =>
         new(labelKey, expectedKey,
-            map => Begin(map, PreyState.BleedingOut, UnderThreshold, role: role, urgentHaulingScope: scope))
+            map => Begin(map, PreyState.BleedingOut, UnderThreshold, role: role, urgentHaulingGroups: groups))
         {
             NextIsDue = ticks => ticks >= TicksBeforeDeath,
             Next = KillAnimal,
@@ -237,7 +237,7 @@ public static class HuntingTests
         bool leaveBleedingPrey = SmartHunterSettings.DefaultLeaveBleedingPrey,
         bool leaveDownedPrey = SmartHunterSettings.DefaultLeaveDownedPrey,
         AnimalRole role = AnimalRole.DesignatedPrey,
-        UrgentHaulingScope urgentHaulingScope = SmartHunterSettings.DefaultUrgentHaulingScope,
+        UrgentHaulingGroups urgentHaulingGroups = SmartHunterSettings.DefaultUrgentHaulingGroups,
         string kindName = null)
     {
         if (!Reset(map, weapon))
@@ -257,7 +257,7 @@ public static class HuntingTests
         SmartHunterMod.Settings.CountDowned = countDowned;
         SmartHunterMod.Settings.LeaveBleedingPrey = leaveBleedingPrey;
         SmartHunterMod.Settings.LeaveDownedPrey = leaveDownedPrey;
-        SmartHunterMod.Settings.UrgentHaulingScope = urgentHaulingScope;
+        SmartHunterMod.Settings.UrgentHaulingGroups = urgentHaulingGroups;
         SpawnAnimalNearHunters(map, state, temper, hoursLeft, role, kindName);
         SendHunters(map);
         return true;

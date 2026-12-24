@@ -11,6 +11,7 @@ namespace SmartHunter;
 public class SmartHunterMod : Mod
 {
     private const float ThresholdHoursStep = 0.25f;
+    private const float GroupIndent = 12f;
 
     public static SmartHunterSettings Settings { get; private set; }
 
@@ -111,23 +112,35 @@ public class SmartHunterMod : Mod
         listing.Label("SmartHunter.UrgentHauling".Translate());
         GUI.color = previousColor;
 
-        DoScopeChoice(listing, UrgentHaulingScope.AllAnimals, "SmartHunter.UrgentHauling.AllAnimals");
-        DoScopeChoice(listing, UrgentHaulingScope.AllExceptColonyAnimals, "SmartHunter.UrgentHauling.AllExceptColonyAnimals");
-        DoScopeChoice(listing, UrgentHaulingScope.DesignatedPrey, "SmartHunter.UrgentHauling.DesignatedPrey");
-        DoScopeChoice(listing, UrgentHaulingScope.None, "SmartHunter.UrgentHauling.None");
+        DoGroupCheckbox(listing, UrgentHaulingGroups.DesignatedPrey, "SmartHunter.UrgentHauling.DesignatedPrey");
+        DoGroupCheckbox(listing, UrgentHaulingGroups.WildAnimals, "SmartHunter.UrgentHauling.WildAnimals");
+        DoGroupCheckbox(listing, UrgentHaulingGroups.ColonyAnimals, "SmartHunter.UrgentHauling.ColonyAnimals");
+        DoGroupCheckbox(listing, UrgentHaulingGroups.Insectoids, "SmartHunter.UrgentHauling.Insectoids");
+        DoGroupCheckbox(listing, UrgentHaulingGroups.OtherFactionAnimals, "SmartHunter.UrgentHauling.OtherFactionAnimals");
     }
 
-    private static void DoScopeChoice(Listing_Standard listing, UrgentHaulingScope scope, string labelKey)
+    // Drawn without the listing's own checkbox, which cannot be disabled.
+    private static void DoGroupCheckbox(Listing_Standard listing, UrgentHaulingGroups group, string labelKey)
     {
         bool isDisabled = !UrgentHauling.IsActive;
-        bool isChosen = Settings.UrgentHaulingScope == scope;
-        bool isClicked = listing.RadioButton(
-            labelKey.Translate(), isChosen, tabIn: 12f, tooltip: null, tooltipDelay: null, disabled: isDisabled);
-
-        // The game also reports clicks on a disabled button.
-        if (isClicked && !isDisabled)
+        Rect rect = listing.GetRect(Text.LineHeight);
+        rect.xMin += GroupIndent;
+        if (!isDisabled)
         {
-            Settings.UrgentHaulingScope = scope;
+            Widgets.DrawHighlightIfMouseover(rect);
         }
+
+        Color previousColor = GUI.color;
+        if (isDisabled)
+        {
+            GUI.color = ColoredText.SubtleGrayColor;
+        }
+
+        bool isOn = Settings.IsHauledUrgently(group);
+        Widgets.CheckboxLabeled(rect, labelKey.Translate(), ref isOn, isDisabled);
+        Settings.SetHauledUrgently(group, isOn);
+
+        GUI.color = previousColor;
+        listing.Gap(listing.verticalSpacing);
     }
 }

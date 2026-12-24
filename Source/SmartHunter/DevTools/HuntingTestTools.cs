@@ -14,6 +14,7 @@ public static class HuntingTestTools
     // A muffalo can turn manhunter when hurt. An elk never does, and is about as large and as tough.
     private const string DangerousPreyKind = "Muffalo";
     private const string PeacefulPreyKind = "Elk";
+    private const string InsectoidKind = "Spelopede";
 
     public const string Rifle = "Gun_BoltActionRifle";
 
@@ -67,6 +68,10 @@ public static class HuntingTestTools
         DesignatedPrey,
         WildAnimal,
         ColonyAnimal,
+
+        // Of the faction of the hives, hostile to the colony.
+        Insectoid,
+        OtherFactionAnimal,
     }
 
     // Removes what could keep a test from running: what the tools added, the wild animals, the time of day, and the wounds,
@@ -123,7 +128,7 @@ public static class HuntingTestTools
         SpawnAnimal(map, cellNearHunter, state, temper, hoursLeft, role, kindName);
     }
 
-    // Spawns an animal of the given kind, or else an elk when peaceful, or else a muffalo. hoursLeft is only used for an animal that is bleeding out:
+    // Spawns an animal of the given kind, or else an insectoid for this role, an elk when peaceful, or a muffalo. hoursLeft is only used for an animal that is bleeding out:
     // the time until it is downed, or until it dies when it is already downed.
     public static void SpawnAnimal(
         Map map,
@@ -139,10 +144,12 @@ public static class HuntingTestTools
             return;
         }
 
-        kindName ??= temper == PreyTemper.Peaceful ? PeacefulPreyKind : DangerousPreyKind;
+        kindName ??= role == AnimalRole.Insectoid ? InsectoidKind
+            : temper == PreyTemper.Peaceful ? PeacefulPreyKind
+            : DangerousPreyKind;
         PawnKindDef kind = DefDatabase<PawnKindDef>.GetNamedSilentFail(kindName)
                            ?? DefDatabase<PawnKindDef>.AllDefs.First(def => def.RaceProps.Animal);
-        Pawn animal = PawnGenerator.GeneratePawn(kind, role == AnimalRole.ColonyAnimal ? Faction.OfPlayer : null);
+        Pawn animal = PawnGenerator.GeneratePawn(kind, FactionOf(role));
         GenSpawn.Spawn(animal, cell, map);
         SpawnedAnimals.Add(animal);
 
@@ -183,6 +190,16 @@ public static class HuntingTestTools
 
         Report(animal, role, state);
     }
+
+    // Null for a wild animal. The ancients are a hidden faction, in every game: the death of their animal changes no
+    // relation with the colony.
+    private static Faction FactionOf(AnimalRole role) => role switch
+    {
+        AnimalRole.ColonyAnimal => Faction.OfPlayer,
+        AnimalRole.Insectoid => Faction.OfInsects,
+        AnimalRole.OtherFactionAnimal => Faction.OfAncients,
+        _ => null,
+    };
 
     // Removes the blood on the ground of the whole map, old or new, and tells the player how much there was.
     public static void CleanUpBlood(Map map)

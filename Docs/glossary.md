@@ -50,6 +50,18 @@ Names that belong to the game, such as `Severity`, `lethalSeverity` or `setMax`,
 | hunting designation | The player's order to hunt a creature. | hunting mark |
 | haul urgently | Haul before other work. This is Allow Tool's word: a corpse is "marked to be hauled urgently" when it has Allow Tool's designation. | priority hauling |
 
+## Groups of animals
+
+The groups of the setting for hauling urgently. A creature belongs to the first one that matches, in this order.
+
+| Word | Meaning | Do not use |
+|---|---|---|
+| prey designated for hunting | A creature with a hunting designation, even an insectoid or a wild man. | |
+| animal of the colony | An animal that belongs to the player's faction, even an insectoid. | base animal, tame animal |
+| insectoid | An animal whose flesh is that of the game's insectoids, from a hive or wild. | insect, bug |
+| animal of another faction | An animal that belongs to a faction other than the player's, such as visitors or raiders. | |
+| wild animal | An animal without a faction. In the settings, "other wild animals" are those in none of the groups above. | |
+
 ## Time and versions
 
 | Word | Meaning | Do not use |

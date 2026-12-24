@@ -14,10 +14,11 @@
   <!-- Greyed out without Allow Tool. -->
   <SmartHunter.UrgentHauling.NeedsAllowTool>Hauling corpses urgently needs the Allow Tool mod, which is not enabled. The choices below have no effect without it.</SmartHunter.UrgentHauling.NeedsAllowTool>
   <SmartHunter.UrgentHauling>Haul urgently, when they die:</SmartHunter.UrgentHauling>
-  <SmartHunter.UrgentHauling.AllAnimals>All animals</SmartHunter.UrgentHauling.AllAnimals>
-  <SmartHunter.UrgentHauling.AllExceptColonyAnimals>All animals, except those of the colony</SmartHunter.UrgentHauling.AllExceptColonyAnimals>
-  <SmartHunter.UrgentHauling.DesignatedPrey>Only prey designated for hunting</SmartHunter.UrgentHauling.DesignatedPrey>
-  <SmartHunter.UrgentHauling.None>None</SmartHunter.UrgentHauling.None>
+  <SmartHunter.UrgentHauling.DesignatedPrey>Prey designated for hunting</SmartHunter.UrgentHauling.DesignatedPrey>
+  <SmartHunter.UrgentHauling.WildAnimals>Other wild animals</SmartHunter.UrgentHauling.WildAnimals>
+  <SmartHunter.UrgentHauling.ColonyAnimals>Animals of the colony</SmartHunter.UrgentHauling.ColonyAnimals>
+  <SmartHunter.UrgentHauling.Insectoids>Insectoids</SmartHunter.UrgentHauling.Insectoids>
+  <SmartHunter.UrgentHauling.OtherFactionAnimals>Animals of other factions, such as visitors or raiders</SmartHunter.UrgentHauling.OtherFactionAnimals>
   <SmartHunter.RestoreDefaults>Restore the default settings</SmartHunter.RestoreDefaults>
   <!-- {0} is a duration written by the game, such as "3 hours". -->
   <SmartHunter.BleedingOut>will be downed in about {0}</SmartHunter.BleedingOut>
@@ -78,31 +79,31 @@
   <SmartHunter.Test.NeverLeft>13. Bleeding prey not left</SmartHunter.Test.NeverLeft>
   <SmartHunter.Test.NeverLeft.Expected>Leaving a prey that is bleeding out is turned off: a hunter hunts the prey as in the vanilla game, although it will be downed in 3 hours.</SmartHunter.Test.NeverLeft.Expected>
   <SmartHunter.Test.PreyNotHauled>14. Prey not hauled urgently</SmartHunter.Test.PreyNotHauled>
-  <SmartHunter.Test.PreyNotHauled.Expected>Hauling urgently is set to "None". The prey dies by itself after 1 second. Its corpse is not marked to be hauled urgently: it is hauled as in the vanilla game.</SmartHunter.Test.PreyNotHauled.Expected>
+  <SmartHunter.Test.PreyNotHauled.Expected>All animals are hauled urgently, except prey designated for hunting. The prey dies by itself after 1 second. Its corpse is not marked to be hauled urgently: it is hauled as in the vanilla game.</SmartHunter.Test.PreyNotHauled.Expected>
   <SmartHunter.Test.HaulWildAnimal>15. Wild animal hauled urgently</SmartHunter.Test.HaulWildAnimal>
-  <SmartHunter.Test.HaulWildAnimal.Expected>All animals except those of the colony are hauled urgently. A wild animal, not designated for hunting, dies by itself after 1 second. Its corpse is marked to be hauled urgently, and a colonist carries it to storage before other work.</SmartHunter.Test.HaulWildAnimal.Expected>
-  <SmartHunter.Test.WildAnimalNotHauled>16. Wild animal not hauled urgently</SmartHunter.Test.WildAnimalNotHauled>
-  <SmartHunter.Test.WildAnimalNotHauled.Expected>Only prey designated for hunting are hauled urgently. A wild animal, not designated for hunting, dies by itself after 1 second. Its corpse is not marked to be hauled urgently.</SmartHunter.Test.WildAnimalNotHauled.Expected>
-  <SmartHunter.Test.HaulColonyAnimal>17. Colony animal hauled urgently</SmartHunter.Test.HaulColonyAnimal>
-  <SmartHunter.Test.HaulColonyAnimal.Expected>All animals are hauled urgently. An animal of the colony dies by itself after 1 second. Its corpse is marked to be hauled urgently, and a colonist carries it to storage before other work.</SmartHunter.Test.HaulColonyAnimal.Expected>
-  <SmartHunter.Test.ColonyAnimalNotHauled>18. Colony animal not hauled urgently</SmartHunter.Test.ColonyAnimalNotHauled>
-  <SmartHunter.Test.ColonyAnimalNotHauled.Expected>All animals except those of the colony are hauled urgently. An animal of the colony dies by itself after 1 second. Its corpse is not marked to be hauled urgently.</SmartHunter.Test.ColonyAnimalNotHauled.Expected>
-  <SmartHunter.Test.WithoutAllowTool>19. No urgent hauling without Allow Tool</SmartHunter.Test.WithoutAllowTool>
+  <SmartHunter.Test.HaulWildAnimal.Expected>Only wild animals not designated for hunting are hauled urgently. One of them dies by itself after 1 second. Its corpse is marked to be hauled urgently, and a colonist carries it to storage before other work.</SmartHunter.Test.HaulWildAnimal.Expected>
+  <SmartHunter.Test.HaulColonyAnimal>16. Colony animal hauled urgently</SmartHunter.Test.HaulColonyAnimal>
+  <SmartHunter.Test.HaulColonyAnimal.Expected>Only animals of the colony are hauled urgently. One of them dies by itself after 1 second. Its corpse is marked to be hauled urgently, and a colonist carries it to storage before other work.</SmartHunter.Test.HaulColonyAnimal.Expected>
+  <SmartHunter.Test.WithoutAllowTool>17. No urgent hauling without Allow Tool</SmartHunter.Test.WithoutAllowTool>
   <SmartHunter.Test.WithoutAllowTool.Expected>All animals are set to be hauled urgently, but Allow Tool is not enabled. A wild animal dies by itself after 1 second. Nothing else happens: its corpse is not marked, it is hauled or left as in the vanilla game, and the log has no error.</SmartHunter.Test.WithoutAllowTool.Expected>
-  <SmartHunter.Test.DownedLeft>20. Downed prey left to die</SmartHunter.Test.DownedLeft>
+  <SmartHunter.Test.DownedLeft>18. Downed prey left to die</SmartHunter.Test.DownedLeft>
   <SmartHunter.Test.DownedLeft.Expected>Letting a downed prey die is turned on. No hunter comes to kill the prey, which is already downed. Right-click it with a hunter selected: the menu offers to force its hunt, because it "will die in less than 1 hour". Do not choose it. One hour later it dies from blood loss, and its corpse is not forbidden.</SmartHunter.Test.DownedLeft.Expected>
-  <SmartHunter.Test.DownedNotBleeding>21. Downed prey not bleeding</SmartHunter.Test.DownedNotBleeding>
+  <SmartHunter.Test.DownedNotBleeding>19. Downed prey not bleeding</SmartHunter.Test.DownedNotBleeding>
   <SmartHunter.Test.DownedNotBleeding.Expected>Letting a downed prey die is turned on, but this one is not bleeding, so blood loss would never kill it: a hunter comes to finish it off.</SmartHunter.Test.DownedNotBleeding.Expected>
-  <SmartHunter.Test.DownedNotLeft>22. Downed prey not left to die</SmartHunter.Test.DownedNotLeft>
+  <SmartHunter.Test.DownedNotLeft>20. Downed prey not left to die</SmartHunter.Test.DownedNotLeft>
   <SmartHunter.Test.DownedNotLeft.Expected>Letting a downed prey die is turned off, as it is by default: a hunter comes to finish off the prey as in the vanilla game, although it would die from blood loss in 1 hour.</SmartHunter.Test.DownedNotLeft.Expected>
-  <SmartHunter.Test.DownedDuringHunt>23. Prey downed during the hunt</SmartHunter.Test.DownedDuringHunt>
+  <SmartHunter.Test.DownedDuringHunt>21. Prey downed during the hunt</SmartHunter.Test.DownedDuringHunt>
   <SmartHunter.Test.DownedDuringHunt.Expected>Leaving a prey that is bleeding out is turned off, and letting a downed prey die is turned on. A hunter hunts the prey, which is downed by itself after 1 second: the hunter stops, and no hunter comes to kill it. One hour later it dies from blood loss.</SmartHunter.Test.DownedDuringHunt.Expected>
-  <SmartHunter.Test.ForceHunt>24. Force hunt</SmartHunter.Test.ForceHunt>
+  <SmartHunter.Test.ForceHunt>22. Force hunt</SmartHunter.Test.ForceHunt>
   <SmartHunter.Test.ForceHunt.Expected>No hunter takes the prey. Right-click it with a hunter selected, and choose to force its hunt: the hunter hunts it until it is downed, then finishes it off. Saving and loading during the hunt changes nothing.</SmartHunter.Test.ForceHunt.Expected>
-  <SmartHunter.Test.ForceHuntDowned>25. Force hunt a downed prey</SmartHunter.Test.ForceHuntDowned>
+  <SmartHunter.Test.ForceHuntDowned>23. Force hunt a downed prey</SmartHunter.Test.ForceHuntDowned>
   <SmartHunter.Test.ForceHuntDowned.Expected>Letting a downed prey die is turned on. No hunter comes to kill the prey, which is already downed. Right-click it with a hunter selected, and choose to force its hunt: the hunter comes to finish it off.</SmartHunter.Test.ForceHuntDowned.Expected>
-  <SmartHunter.Test.WithoutBloodLoss>26. Prey without blood loss</SmartHunter.Test.WithoutBloodLoss>
+  <SmartHunter.Test.WithoutBloodLoss>24. Prey without blood loss</SmartHunter.Test.WithoutBloodLoss>
   <SmartHunter.Test.WithoutBloodLoss.Expected>Letting a downed prey die is turned on, but the prey is a dryad: it bleeds, but would never die from it. A hunter comes to finish it off.</SmartHunter.Test.WithoutBloodLoss.Expected>
+  <SmartHunter.Test.HaulInsectoid>25. Insectoid hauled urgently</SmartHunter.Test.HaulInsectoid>
+  <SmartHunter.Test.HaulInsectoid.Expected>Only insectoids are hauled urgently. One of them, hostile to the colony, dies by itself after 1 second. Its corpse is marked to be hauled urgently, and a colonist carries it to storage before other work.</SmartHunter.Test.HaulInsectoid.Expected>
+  <SmartHunter.Test.HaulOtherFactionAnimal>26. Other faction: hauled urgently</SmartHunter.Test.HaulOtherFactionAnimal>
+  <SmartHunter.Test.HaulOtherFactionAnimal.Expected>Only animals of other factions are hauled urgently. One of them dies by itself after 1 second. Its corpse is marked to be hauled urgently, and a colonist carries it to storage before other work.</SmartHunter.Test.HaulOtherFactionAnimal.Expected>
   <SmartHunter.Test.NeedsIdeology>Needs the Ideology expansion.</SmartHunter.Test.NeedsIdeology>
   <SmartHunter.Test.NeedsNoAllowTool>Only runs without Allow Tool: disable it, then restart the game.</SmartHunter.Test.NeedsNoAllowTool>
   <SmartHunter.Test.NeedsAllowTool>Needs Allow Tool.</SmartHunter.Test.NeedsAllowTool>

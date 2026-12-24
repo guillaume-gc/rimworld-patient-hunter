@@ -30,18 +30,18 @@ Tested with RimWorld 1.7.5041, Yayo's Combat 3 1.7.1 and Combat Extended.
 | 9. Loading a save | ✅ | ✅ |
 | 10. Out of ammunition | ✅ | ✅ |
 | 11. Only death counts | ✅ | ✅ |
-| 12. Prey hauled urgently | ✅ | ✅ |
+| 12. Prey hauled urgently | not run | not run |
 | 13. Bleeding prey not left | ✅ | ✅ |
-| 14. Prey not hauled urgently | ✅ | ✅ |
-| 15. Wild animal hauled urgently | ✅ | ✅ |
-| 16. Wild animal not hauled urgently | ✅ | ✅ |
-| 17. Colony animal hauled urgently | ✅ | ✅ |
-| 18. Colony animal not hauled urgently | ✅ | ✅ |
-| 19. No urgent hauling without Allow Tool | ✅ | ✅ |
-| 20. Downed prey left to die | ✅ | ✅ |
-| 21. Downed prey not bleeding | ✅ | ✅ |
-| 22. Downed prey not left to die | ✅ | ✅ |
-| 23. Prey downed during the hunt | ✅ | ✅ |
-| 24. Force hunt | ✅ | ✅ |
-| 25. Force hunt a downed prey | ✅ | ✅ |
-| 26. Prey without blood loss | ✅ | ✅ |
+| 14. Prey not hauled urgently | not run | not run |
+| 15. Wild animal hauled urgently | not run | not run |
+| 16. Colony animal hauled urgently | not run | not run |
+| 17. No urgent hauling without Allow Tool | not run | not run |
+| 18. Downed prey left to die | ✅ | ✅ |
+| 19. Downed prey not bleeding | ✅ | ✅ |
+| 20. Downed prey not left to die | ✅ | ✅ |
+| 21. Prey downed during the hunt | ✅ | ✅ |
+| 22. Force hunt | ✅ | ✅ |
+| 23. Force hunt a downed prey | ✅ | ✅ |
+| 24. Prey without blood loss | ✅ | ✅ |
+| 25. Insectoid hauled urgently | not run | not run |
+| 26. Other faction: hauled urgently | not run | not run |

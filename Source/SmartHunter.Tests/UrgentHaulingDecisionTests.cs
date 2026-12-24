@@ -5,53 +5,67 @@ namespace SmartHunter.Tests;
 
 public class UrgentHaulingDecisionTests
 {
+    // Each creature is hauled urgently when its own group is on, whatever the others, and never when it is off.
     [Theory]
-    [InlineData(UrgentHaulingScope.AllAnimals, true)]
-    [InlineData(UrgentHaulingScope.AllExceptColonyAnimals, true)]
-    [InlineData(UrgentHaulingScope.DesignatedPrey, false)]
-    [InlineData(UrgentHaulingScope.None, false)]
-    public void OtherAnimal(UrgentHaulingScope scope, bool expected)
+    // An animal designated for hunting.
+    [InlineData(UrgentHaulingGroups.DesignatedPrey, true, true, false, false, false)]
+    // A wild man designated for hunting.
+    [InlineData(UrgentHaulingGroups.DesignatedPrey, true, false, false, false, false)]
+    // An insectoid designated for hunting, wild or from a hive.
+    [InlineData(UrgentHaulingGroups.DesignatedPrey, true, true, true, false, false)]
+    [InlineData(UrgentHaulingGroups.DesignatedPrey, true, true, true, false, true)]
+    // A wild animal.
+    [InlineData(UrgentHaulingGroups.WildAnimals, false, true, false, false, false)]
+    // An animal of the colony, insectoid or not.
+    [InlineData(UrgentHaulingGroups.ColonyAnimals, false, true, false, true, true)]
+    [InlineData(UrgentHaulingGroups.ColonyAnimals, false, true, true, true, true)]
+    // An insectoid, wild or from a hive.
+    [InlineData(UrgentHaulingGroups.Insectoids, false, true, true, false, false)]
+    [InlineData(UrgentHaulingGroups.Insectoids, false, true, true, false, true)]
+    // An animal of another faction.
+    [InlineData(UrgentHaulingGroups.OtherFactionAnimals, false, true, false, false, true)]
+    public void Creature_FollowsItsOwnGroupOnly(
+        UrgentHaulingGroups group,
+        bool isDesignatedPrey,
+        bool isAnimal,
+        bool isInsectoid,
+        bool belongsToColony,
+        bool hasFaction)
     {
-        Assert.Equal(expected, UrgentHaulingDecision.ShouldHaulUrgently(
-            scope, isDesignatedPrey: false, isAnimal: true, belongsToColony: false));
+        Assert.True(IsHauledUrgently(group));
+        Assert.True(IsHauledUrgently(UrgentHaulingGroups.All));
+        Assert.False(IsHauledUrgently(UrgentHaulingGroups.All & ~group));
+        Assert.False(IsHauledUrgently(UrgentHaulingGroups.None));
+
+        bool IsHauledUrgently(UrgentHaulingGroups groups) => UrgentHaulingDecision.ShouldHaulUrgently(
+            groups, isDesignatedPrey, isAnimal, isInsectoid, belongsToColony, hasFaction);
     }
 
+    // A colonist, a visitor, and a wild man not designated for hunting.
     [Theory]
-    [InlineData(UrgentHaulingScope.AllAnimals, true)]
-    [InlineData(UrgentHaulingScope.AllExceptColonyAnimals, false)]
-    [InlineData(UrgentHaulingScope.DesignatedPrey, false)]
-    [InlineData(UrgentHaulingScope.None, false)]
-    public void ColonyAnimal(UrgentHaulingScope scope, bool expected)
-    {
-        Assert.Equal(expected, UrgentHaulingDecision.ShouldHaulUrgently(
-            scope, isDesignatedPrey: false, isAnimal: true, belongsToColony: true));
-    }
-
-    [Theory]
-    [InlineData(UrgentHaulingScope.AllAnimals)]
-    [InlineData(UrgentHaulingScope.AllExceptColonyAnimals)]
-    [InlineData(UrgentHaulingScope.DesignatedPrey)]
-    public void DesignatedPrey_IsHauledUrgentlyUnlessNone(UrgentHaulingScope scope)
-    {
-        Assert.True(UrgentHaulingDecision.ShouldHaulUrgently(
-            scope, isDesignatedPrey: true, isAnimal: false, belongsToColony: false));
-    }
-
-    [Theory]
-    [InlineData(UrgentHaulingScope.AllAnimals)]
-    [InlineData(UrgentHaulingScope.AllExceptColonyAnimals)]
-    [InlineData(UrgentHaulingScope.DesignatedPrey)]
-    [InlineData(UrgentHaulingScope.None)]
-    public void Colonist_IsNeverHauledUrgently(UrgentHaulingScope scope)
+    [InlineData(true, true)]
+    [InlineData(false, true)]
+    [InlineData(false, false)]
+    public void NotAnAnimal_IsNeverHauledUrgently(bool belongsToColony, bool hasFaction)
     {
         Assert.False(UrgentHaulingDecision.ShouldHaulUrgently(
-            scope, isDesignatedPrey: false, isAnimal: false, belongsToColony: true));
+            UrgentHaulingGroups.All,
+            isDesignatedPrey: false,
+            isAnimal: false,
+            isInsectoid: false,
+            belongsToColony,
+            hasFaction));
     }
 
-    [Fact]
-    public void NoScope_NothingIsHauledUrgently()
+    [Theory]
+    [InlineData(OldUrgentHaulingScope.AllAnimals, UrgentHaulingGroups.All)]
+    [InlineData(OldUrgentHaulingScope.AllExceptColonyAnimals,
+        UrgentHaulingGroups.DesignatedPrey | UrgentHaulingGroups.WildAnimals | UrgentHaulingGroups.Insectoids
+        | UrgentHaulingGroups.OtherFactionAnimals)]
+    [InlineData(OldUrgentHaulingScope.DesignatedPrey, UrgentHaulingGroups.DesignatedPrey)]
+    [InlineData(OldUrgentHaulingScope.None, UrgentHaulingGroups.None)]
+    public void OldSetting_KeepsThePlayersChoice(OldUrgentHaulingScope scope, UrgentHaulingGroups expected)
     {
-        Assert.False(UrgentHaulingDecision.ShouldHaulUrgently(
-            UrgentHaulingScope.None, isDesignatedPrey: true, isAnimal: true, belongsToColony: false));
+        Assert.Equal(expected, UrgentHaulingDecision.GroupsOf(scope));
     }
 }

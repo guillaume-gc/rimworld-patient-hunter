@@ -26,10 +26,12 @@ public static class UrgentHauling
         }
 
         return UrgentHaulingDecision.ShouldHaulUrgently(
-            SmartHunterMod.Settings.UrgentHaulingScope,
+            SmartHunterMod.Settings.UrgentHaulingGroups,
             isDesignatedPrey: map.designationManager.DesignationOn(creature, DesignationDefOf.Hunt) != null,
             isAnimal: creature.RaceProps.Animal,
-            belongsToColony: creature.Faction == Faction.OfPlayer);
+            isInsectoid: creature.RaceProps.Insect,
+            belongsToColony: creature.Faction == Faction.OfPlayer,
+            hasFaction: creature.Faction != null);
     }
 
     internal static void MarkCorpse(Corpse corpse)

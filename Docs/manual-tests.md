@@ -6,18 +6,18 @@ Run them before a release, and after an update of RimWorld, Combat Extended or Y
 
 ## Setup
 
-- Mods, in this order: Harmony, then Combat Extended or Yayo's Combat 3 (with its ammunition setting on), then Smart Hunter. Run the whole list once with each of the two. Add Allow Tool for tests 12 and 14 to 18, and disable it for test 19.
+- Mods, in this order: Harmony, then Combat Extended or Yayo's Combat 3 (with its ammunition setting on), then Smart Hunter. Run the whole list once with each of the two. Add Allow Tool for tests 12, 14 to 16, 25 and 26, and disable it for test 17.
 - Development mode on. Keep the debug log open (the bug icon): nothing may log an error, and Smart Hunter may not log a warning. At startup, a warning about a value that RimWorld may have changed means that this value has to be checked in the game's code before going on.
 - Launching the game with the `-quicktest` argument starts a new test colony directly, without the menus.
 - Open the test tools with the button in the mod's settings (Options > Mod options > Smart Hunter).
 
 ## Tests
 
-Each test runs with one button of the test tools: press them in order, and check each result before starting the next test. The button resets everything, sets up the situation near the hunters just before what the test checks, sends the hunters to work, and shows the expected result in the window. Only some tests need more: test 9 needs saving and loading, and tests 24 and 25 need an order from the right-click menu.
+Each test runs with one button of the test tools: press them in order, and check each result before starting the next test. The button resets everything, sets up the situation near the hunters just before what the test checks, sends the hunters to work, and shows the expected result in the window. Only some tests need more: test 9 needs saving and loading, and tests 22 and 23 need an order from the right-click menu.
 
 Hunters stop whatever they are doing, and one of them starts to hunt at once if the game and the mod allow it. Only one hunter hunts a given prey: the others may wander or do other work.
 
-The tests run one at a time, because they share the hunters and the mod's settings. Use at least one hunter, and a map with a stockpile that accepts corpses for tests 2, 12, 15 and 17.
+The tests run one at a time, because they share the hunters and the mod's settings. Use at least one hunter, and a map with a stockpile that accepts corpses for tests 2, 12, 15, 16, 25 and 26.
 
 The debug log gives the time until each prey is expected to be downed and to die. In a creature's Health tab, the game only shows the time until death, which is much longer.
 
@@ -32,23 +32,27 @@ The debug log gives the time until each prey is expected to be downed and to die
 9. **Loading a save.** The game pauses as soon as a hunter hunts the prey: save, load that save, then unpause. The hunter goes on hunting, then stops as in test 1. Keep the window open until the pause.
 10. **Out of ammunition.** Needs Combat Extended or Yayo's Combat 3. The hunters have one shot left, and the setting "Leave a prey that is bleeding out" is turned off, so that only the lack of ammunition can end the hunt. When a hunter has no ammunition left, the hunt ends without an error in the log.
 11. **Only death counts.** The setting "Also take into account when the prey is downed" is turned off, so being downed is no longer taken into account, and the threshold is now 1.5 hours: a hunter hunts the prey, although it will be downed in 1 hour, then finishes it off. The threshold is lower than the default because each wound brings death closer: with 6 hours, the prey could be left before it is downed.
-12. **Prey hauled urgently.** The setting is "Only prey designated for hunting". The prey dies by itself after 1 second. Its corpse is marked to be hauled urgently, and a colonist carries it to storage before other work. The mark is then gone.
+12. **Prey hauled urgently.** Only "Prey designated for hunting" is checked. The prey dies by itself after 1 second. Its corpse is marked to be hauled urgently, and a colonist carries it to storage before other work. The mark is then gone.
 13. **Bleeding prey not left.** The setting "Leave a prey that is bleeding out" is turned off: a hunter hunts the prey as in the vanilla game, although it will be downed in 3 hours.
-14. **Prey not hauled urgently.** As test 12, but the setting is "None": the corpse is not marked to be hauled urgently. It is hauled as in the vanilla game.
-15. **Wild animal hauled urgently.** The setting is "All animals, except those of the colony". A wild animal, not designated for hunting, dies by itself after 1 second. Its corpse is marked and hauled as in test 12.
-16. **Wild animal not hauled urgently.** As test 15, but the setting is "Only prey designated for hunting": the corpse is not marked to be hauled urgently.
-17. **Colony animal hauled urgently.** The setting is "All animals". An animal of the colony dies by itself after 1 second. Its corpse is marked and hauled as in test 12.
-18. **Colony animal not hauled urgently.** As test 17, but the setting is "All animals, except those of the colony": the corpse is not marked to be hauled urgently.
-19. **No urgent hauling without Allow Tool.** Only runs when Allow Tool is disabled. The setting is "All animals". A wild animal dies by itself after 1 second. Nothing else happens: its corpse is not marked, it is hauled or left as in the vanilla game, and the debug log has no error. In the mod's settings, the choices under "Haul urgently, when they die" are greyed out.
-20. **Downed prey left to die.** The setting "Let a downed prey die from blood loss" is turned on. No hunter comes to kill the prey, which is already downed. Right-click it with a hunter selected: the menu offers to force its hunt, because it "will die in less than 1 hour". Do not choose it. One hour later it dies from blood loss, and its corpse is not forbidden.
-21. **Downed prey not bleeding.** As test 20, but the prey is not bleeding, so blood loss would never kill it: a hunter comes to finish it off.
-22. **Downed prey not left to die.** As test 20, but the setting is turned off, as it is by default: a hunter comes to finish off the prey as in the vanilla game, although it would die from blood loss in 1 hour.
-23. **Prey downed during the hunt.** The setting "Leave a prey that is bleeding out" is turned off, and "Let a downed prey die from blood loss" is turned on. A hunter hunts the prey, which is downed by itself after 1 second: the hunter stops, and no hunter comes to kill it. One hour later it dies from blood loss.
-24. **Force hunt.** No hunter takes the prey. Right-click it with a hunter selected, and choose "Force hunt elk (will be downed in about 3 hours)", whose tooltip explains why hunters leave this prey: the hunter hunts it until it is downed, then finishes it off. Do it again, and save then load during the hunt: the hunter goes on hunting.
-25. **Force hunt a downed prey.** The setting "Let a downed prey die from blood loss" is turned on. No hunter comes to kill the prey, which is already downed. Right-click it with a hunter selected, and choose to force its hunt: the hunter comes to finish it off.
-26. **Prey without blood loss.** Needs the Ideology expansion. As test 20, but the prey is a dryad, which bleeds but would never die from it: a hunter comes to finish it off.
+14. **Prey not hauled urgently.** As test 12, but every group except "Prey designated for hunting" is checked: the corpse is not marked to be hauled urgently. It is hauled as in the vanilla game.
+15. **Wild animal hauled urgently.** Only "Other wild animals" is checked. A wild animal, not designated for hunting, dies by itself after 1 second. Its corpse is marked and hauled as in test 12.
+16. **Colony animal hauled urgently.** Only "Animals of the colony" is checked. An animal of the colony dies by itself after 1 second. Its corpse is marked and hauled as in test 12.
+17. **No urgent hauling without Allow Tool.** Only runs when Allow Tool is disabled. Every group is checked. A wild animal dies by itself after 1 second. Nothing else happens: its corpse is not marked, it is hauled or left as in the vanilla game, and the debug log has no error. In the mod's settings, the checkboxes under "Haul urgently, when they die" are greyed out.
+18. **Downed prey left to die.** The setting "Let a downed prey die from blood loss" is turned on. No hunter comes to kill the prey, which is already downed. Right-click it with a hunter selected: the menu offers to force its hunt, because it "will die in less than 1 hour". Do not choose it. One hour later it dies from blood loss, and its corpse is not forbidden.
+19. **Downed prey not bleeding.** As test 18, but the prey is not bleeding, so blood loss would never kill it: a hunter comes to finish it off.
+20. **Downed prey not left to die.** As test 18, but the setting is turned off, as it is by default: a hunter comes to finish off the prey as in the vanilla game, although it would die from blood loss in 1 hour.
+21. **Prey downed during the hunt.** The setting "Leave a prey that is bleeding out" is turned off, and "Let a downed prey die from blood loss" is turned on. A hunter hunts the prey, which is downed by itself after 1 second: the hunter stops, and no hunter comes to kill it. One hour later it dies from blood loss.
+22. **Force hunt.** No hunter takes the prey. Right-click it with a hunter selected, and choose "Force hunt elk (will be downed in about 3 hours)", whose tooltip explains why hunters leave this prey: the hunter hunts it until it is downed, then finishes it off. Do it again, and save then load during the hunt: the hunter goes on hunting.
+23. **Force hunt a downed prey.** The setting "Let a downed prey die from blood loss" is turned on. No hunter comes to kill the prey, which is already downed. Right-click it with a hunter selected, and choose to force its hunt: the hunter comes to finish it off.
+24. **Prey without blood loss.** Needs the Ideology expansion. As test 18, but the prey is a dryad, which bleeds but would never die from it: a hunter comes to finish it off.
+25. **Insectoid hauled urgently.** Only "Insectoids" is checked. An insectoid of the hives' faction, hostile to the colony, dies by itself after 1 second. Its corpse is marked and hauled as in test 12.
+26. **Other faction: hauled urgently.** Only "Animals of other factions, such as visitors or raiders" is checked. An animal of another faction dies by itself after 1 second. Its corpse is marked and hauled as in test 12.
 
-Tests 12 and 14 to 18 need Allow Tool. They check the setting "Haul urgently, when they die", which each of them changes. When a corpse is not marked, a colonist may still haul it, as in the vanilla game: look at the mark, not at the hauling.
+Tests 12, 14 to 16, 25 and 26 need Allow Tool. They check the setting "Haul urgently, when they die", which each of them changes. When a corpse is not marked, a colonist may still haul it, as in the vanilla game: look at the mark, not at the hauling.
+
+No button tests the checkboxes themselves, because the buttons change the settings directly. With Allow Tool enabled, restore the default settings, then for each checkbox under "Haul urgently, when they die": uncheck it, close the settings, and restart the game. Only the boxes unchecked so far are still unchecked. At the end, "Restore the default settings" checks them all again.
+
+The settings of versions up to 1.2.1 have no button to test them. With the game closed, replace the lines whose names start with `haul` in the mod's settings file by `<urgentHaulingScope>DesignatedPrey</urgentHaulingScope>`, then start the game: only "Prey designated for hunting" is checked. Change another checkbox, close the settings and restart the game: the checkboxes stay as they were left.
 
 After a change to the texts, also look at the mod's settings and at the test tools in French: every text has to fit. A unit test already checks that no text is missing.
 
@@ -61,7 +65,7 @@ After a change to the texts, also look at the mod's settings and at the test too
 - **"Stop hunting a prey expected to be downed by blood loss within … in-game hours"**: the threshold, from 0.25 to 12 hours in steps of 0.25, 6 by default. A higher value makes hunters leave a prey earlier and saves more ammunition; a lower value makes them shoot longer. It applies at once, including to hunts in progress.
 - **"Also take into account when the prey is downed"**: on by default. Off, the threshold is compared with the time until the prey dies from blood loss, so hunters shoot longer. A prey is usually downed long before it dies: unless it bleeds very fast, it is downed, then finished off, before it can be left. It applies at once.
 - **"Let a downed prey die from blood loss"**: off by default, and shown whether or not "Leave a prey that is bleeding out" is on. On, hunters do not kill a downed prey that blood loss is expected to kill. It applies at once, including to hunts in progress: a hunter walking up to a downed prey stops.
-- **"Haul urgently, when they die"**: all animals by default, all animals except those of the colony, only prey designated for hunting, or none. It applies to the animals that die from then on. Without Allow Tool, it is greyed out, clicking a choice does nothing, and a message says that Allow Tool is needed.
+- **"Haul urgently, when they die"**: a checkbox for each group: prey designated for hunting, other wild animals, animals of the colony, insectoids, and animals of other factions. All are checked by default. It applies to the animals that die from then on. Without Allow Tool, they are greyed out, clicking a checkbox does nothing, and a message says that Allow Tool is needed.
 - **"Restore the default settings"**: sets every setting of the mod back to its default, at once and without asking.
 - **"Open the test tools"**: opens the window below, after a warning that is only shown once until a save is loaded. It is only shown in development mode, as its tooltip says, and greyed out outside a game with a map.
 

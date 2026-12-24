@@ -14,10 +14,11 @@
   <!-- Greyed out without Allow Tool. -->
   <SmartHunter.UrgentHauling.NeedsAllowTool>Le transport urgent des cadavres nécessite le mod Allow Tool, qui n'est pas activé. Les choix ci-dessous n'ont aucun effet sans lui.</SmartHunter.UrgentHauling.NeedsAllowTool>
   <SmartHunter.UrgentHauling>Transporter en urgence, à leur mort :</SmartHunter.UrgentHauling>
-  <SmartHunter.UrgentHauling.AllAnimals>Tous les animaux</SmartHunter.UrgentHauling.AllAnimals>
-  <SmartHunter.UrgentHauling.AllExceptColonyAnimals>Tous les animaux, sauf ceux de la colonie</SmartHunter.UrgentHauling.AllExceptColonyAnimals>
-  <SmartHunter.UrgentHauling.DesignatedPrey>Seulement les proies désignées pour la chasse</SmartHunter.UrgentHauling.DesignatedPrey>
-  <SmartHunter.UrgentHauling.None>Aucun</SmartHunter.UrgentHauling.None>
+  <SmartHunter.UrgentHauling.DesignatedPrey>Les proies désignées pour la chasse</SmartHunter.UrgentHauling.DesignatedPrey>
+  <SmartHunter.UrgentHauling.WildAnimals>Les autres animaux sauvages</SmartHunter.UrgentHauling.WildAnimals>
+  <SmartHunter.UrgentHauling.ColonyAnimals>Les animaux de la colonie</SmartHunter.UrgentHauling.ColonyAnimals>
+  <SmartHunter.UrgentHauling.Insectoids>Les insectoïdes</SmartHunter.UrgentHauling.Insectoids>
+  <SmartHunter.UrgentHauling.OtherFactionAnimals>Les animaux des autres factions, comme les visiteurs ou les pillards</SmartHunter.UrgentHauling.OtherFactionAnimals>
   <SmartHunter.RestoreDefaults>Rétablir les réglages par défaut</SmartHunter.RestoreDefaults>
   <!-- {0} is a duration written by the game, such as "3 hours". -->
   <SmartHunter.BleedingOut>sera à terre dans environ {0}</SmartHunter.BleedingOut>
@@ -78,31 +79,31 @@
   <SmartHunter.Test.NeverLeft>13. Proie qui saigne non laissée</SmartHunter.Test.NeverLeft>
   <SmartHunter.Test.NeverLeft.Expected>Laisser une proie qui se vide de son sang est désactivé : un chasseur chasse la proie comme dans le jeu de base, même si elle sera à terre dans 3 heures.</SmartHunter.Test.NeverLeft.Expected>
   <SmartHunter.Test.PreyNotHauled>14. Proie : sans urgence</SmartHunter.Test.PreyNotHauled>
-  <SmartHunter.Test.PreyNotHauled.Expected>Le transport en urgence est réglé sur « Aucun ». La proie meurt toute seule après 1 seconde. Son corps n'est pas marqué à transporter en urgence : il est transporté comme dans le jeu de base.</SmartHunter.Test.PreyNotHauled.Expected>
+  <SmartHunter.Test.PreyNotHauled.Expected>Tous les animaux sont transportés en urgence, sauf les proies désignées pour la chasse. La proie meurt toute seule après 1 seconde. Son corps n'est pas marqué à transporter en urgence : il est transporté comme dans le jeu de base.</SmartHunter.Test.PreyNotHauled.Expected>
   <SmartHunter.Test.HaulWildAnimal>15. Animal sauvage : en urgence</SmartHunter.Test.HaulWildAnimal>
-  <SmartHunter.Test.HaulWildAnimal.Expected>Tous les animaux sauf ceux de la colonie sont transportés en urgence. Un animal sauvage, non désigné pour la chasse, meurt tout seul après 1 seconde. Son corps est marqué à transporter en urgence, et un colon le porte au stockage avant tout autre travail.</SmartHunter.Test.HaulWildAnimal.Expected>
-  <SmartHunter.Test.WildAnimalNotHauled>16. Animal sauvage : sans urgence</SmartHunter.Test.WildAnimalNotHauled>
-  <SmartHunter.Test.WildAnimalNotHauled.Expected>Seules les proies désignées pour la chasse sont transportées en urgence. Un animal sauvage, non désigné pour la chasse, meurt tout seul après 1 seconde. Son corps n'est pas marqué à transporter en urgence.</SmartHunter.Test.WildAnimalNotHauled.Expected>
-  <SmartHunter.Test.HaulColonyAnimal>17. Animal de la colonie : en urgence</SmartHunter.Test.HaulColonyAnimal>
-  <SmartHunter.Test.HaulColonyAnimal.Expected>Tous les animaux sont transportés en urgence. Un animal de la colonie meurt tout seul après 1 seconde. Son corps est marqué à transporter en urgence, et un colon le porte au stockage avant tout autre travail.</SmartHunter.Test.HaulColonyAnimal.Expected>
-  <SmartHunter.Test.ColonyAnimalNotHauled>18. Animal de la colonie : sans urgence</SmartHunter.Test.ColonyAnimalNotHauled>
-  <SmartHunter.Test.ColonyAnimalNotHauled.Expected>Tous les animaux sauf ceux de la colonie sont transportés en urgence. Un animal de la colonie meurt tout seul après 1 seconde. Son corps n'est pas marqué à transporter en urgence.</SmartHunter.Test.ColonyAnimalNotHauled.Expected>
-  <SmartHunter.Test.WithoutAllowTool>19. Pas d'urgence sans Allow Tool</SmartHunter.Test.WithoutAllowTool>
+  <SmartHunter.Test.HaulWildAnimal.Expected>Seuls les animaux sauvages non désignés pour la chasse sont transportés en urgence. L'un d'eux meurt tout seul après 1 seconde. Son corps est marqué à transporter en urgence, et un colon le porte au stockage avant tout autre travail.</SmartHunter.Test.HaulWildAnimal.Expected>
+  <SmartHunter.Test.HaulColonyAnimal>16. Animal de la colonie : en urgence</SmartHunter.Test.HaulColonyAnimal>
+  <SmartHunter.Test.HaulColonyAnimal.Expected>Seuls les animaux de la colonie sont transportés en urgence. L'un d'eux meurt tout seul après 1 seconde. Son corps est marqué à transporter en urgence, et un colon le porte au stockage avant tout autre travail.</SmartHunter.Test.HaulColonyAnimal.Expected>
+  <SmartHunter.Test.WithoutAllowTool>17. Pas d'urgence sans Allow Tool</SmartHunter.Test.WithoutAllowTool>
   <SmartHunter.Test.WithoutAllowTool.Expected>Tous les animaux sont réglés pour être transportés en urgence, mais Allow Tool n'est pas activé. Un animal sauvage meurt tout seul après 1 seconde. Rien d'autre ne se passe : son corps n'est pas marqué, il est transporté ou laissé comme dans le jeu de base, et le journal ne contient aucune erreur.</SmartHunter.Test.WithoutAllowTool.Expected>
-  <SmartHunter.Test.DownedLeft>20. Proie à terre laissée mourir</SmartHunter.Test.DownedLeft>
+  <SmartHunter.Test.DownedLeft>18. Proie à terre laissée mourir</SmartHunter.Test.DownedLeft>
   <SmartHunter.Test.DownedLeft.Expected>Laisser mourir une proie à terre est activé. Aucun chasseur ne vient achever la proie, qui est déjà à terre. Clic droit dessus avec un chasseur sélectionné : le menu propose de forcer sa chasse, car elle « mourra dans moins d'une heure ». Ne le choisissez pas. Une heure plus tard, elle meurt de sa perte de sang, et son corps n'est pas interdit.</SmartHunter.Test.DownedLeft.Expected>
-  <SmartHunter.Test.DownedNotBleeding>21. Proie à terre qui ne saigne pas</SmartHunter.Test.DownedNotBleeding>
+  <SmartHunter.Test.DownedNotBleeding>19. Proie à terre qui ne saigne pas</SmartHunter.Test.DownedNotBleeding>
   <SmartHunter.Test.DownedNotBleeding.Expected>Laisser mourir une proie à terre est activé, mais celle-ci ne saigne pas, donc sa perte de sang ne la tuerait jamais : un chasseur vient l'achever.</SmartHunter.Test.DownedNotBleeding.Expected>
-  <SmartHunter.Test.DownedNotLeft>22. Proie à terre non laissée mourir</SmartHunter.Test.DownedNotLeft>
+  <SmartHunter.Test.DownedNotLeft>20. Proie à terre non laissée mourir</SmartHunter.Test.DownedNotLeft>
   <SmartHunter.Test.DownedNotLeft.Expected>Laisser mourir une proie à terre est désactivé, comme par défaut : un chasseur vient achever la proie comme dans le jeu de base, même si elle mourrait de sa perte de sang dans 1 heure.</SmartHunter.Test.DownedNotLeft.Expected>
-  <SmartHunter.Test.DownedDuringHunt>23. Proie à terre pendant la chasse</SmartHunter.Test.DownedDuringHunt>
+  <SmartHunter.Test.DownedDuringHunt>21. Proie à terre pendant la chasse</SmartHunter.Test.DownedDuringHunt>
   <SmartHunter.Test.DownedDuringHunt.Expected>Laisser une proie qui se vide de son sang est désactivé, et laisser mourir une proie à terre est activé. Un chasseur chasse la proie, qui se retrouve à terre toute seule après 1 seconde : le chasseur s'arrête, et aucun chasseur ne vient l'achever. Une heure plus tard, elle meurt de sa perte de sang.</SmartHunter.Test.DownedDuringHunt.Expected>
-  <SmartHunter.Test.ForceHunt>24. Forcer la chasse</SmartHunter.Test.ForceHunt>
+  <SmartHunter.Test.ForceHunt>22. Forcer la chasse</SmartHunter.Test.ForceHunt>
   <SmartHunter.Test.ForceHunt.Expected>Aucun chasseur ne prend la proie. Clic droit dessus avec un chasseur sélectionné, puis choisissez de forcer sa chasse : le chasseur la chasse jusqu'à ce qu'elle soit à terre, puis l'achève. Sauvegarder et charger pendant la chasse ne change rien.</SmartHunter.Test.ForceHunt.Expected>
-  <SmartHunter.Test.ForceHuntDowned>25. Forcer la chasse : à terre</SmartHunter.Test.ForceHuntDowned>
+  <SmartHunter.Test.ForceHuntDowned>23. Forcer la chasse : à terre</SmartHunter.Test.ForceHuntDowned>
   <SmartHunter.Test.ForceHuntDowned.Expected>Laisser mourir une proie à terre est activé. Aucun chasseur ne vient achever la proie, qui est déjà à terre. Clic droit dessus avec un chasseur sélectionné, puis choisissez de forcer sa chasse : le chasseur vient l'achever.</SmartHunter.Test.ForceHuntDowned.Expected>
-  <SmartHunter.Test.WithoutBloodLoss>26. Proie sans perte de sang</SmartHunter.Test.WithoutBloodLoss>
+  <SmartHunter.Test.WithoutBloodLoss>24. Proie sans perte de sang</SmartHunter.Test.WithoutBloodLoss>
   <SmartHunter.Test.WithoutBloodLoss.Expected>Laisser mourir une proie à terre est activé, mais la proie est une dryade : elle saigne, mais n'en mourrait jamais. Un chasseur vient l'achever.</SmartHunter.Test.WithoutBloodLoss.Expected>
+  <SmartHunter.Test.HaulInsectoid>25. Insectoïde : en urgence</SmartHunter.Test.HaulInsectoid>
+  <SmartHunter.Test.HaulInsectoid.Expected>Seuls les insectoïdes sont transportés en urgence. L'un d'eux, hostile à la colonie, meurt tout seul après 1 seconde. Son corps est marqué à transporter en urgence, et un colon le porte au stockage avant tout autre travail.</SmartHunter.Test.HaulInsectoid.Expected>
+  <SmartHunter.Test.HaulOtherFactionAnimal>26. Autre faction : en urgence</SmartHunter.Test.HaulOtherFactionAnimal>
+  <SmartHunter.Test.HaulOtherFactionAnimal.Expected>Seuls les animaux des autres factions sont transportés en urgence. L'un d'eux meurt tout seul après 1 seconde. Son corps est marqué à transporter en urgence, et un colon le porte au stockage avant tout autre travail.</SmartHunter.Test.HaulOtherFactionAnimal.Expected>
   <SmartHunter.Test.NeedsIdeology>Nécessite l'extension Ideology.</SmartHunter.Test.NeedsIdeology>
   <SmartHunter.Test.NeedsNoAllowTool>Fonctionne seulement sans Allow Tool : désactivez-le, puis relancez le jeu.</SmartHunter.Test.NeedsNoAllowTool>
   <SmartHunter.Test.NeedsAllowTool>Nécessite Allow Tool.</SmartHunter.Test.NeedsAllowTool>
