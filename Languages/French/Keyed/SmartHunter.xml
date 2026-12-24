@@ -4,11 +4,11 @@
   <!-- {0} is the version of the mod, such as "1.2.3". -->
   <SmartHunter.Version>Version {0}</SmartHunter.Version>
   <SmartHunter.LeaveBleedingPrey>Laisser une proie qui se vide de son sang</SmartHunter.LeaveBleedingPrey>
-  <SmartHunter.LeaveBleedingPrey.Tooltip>Coché : les chasseurs arrêtent de chasser une proie qui perd assez de sang pour être bientôt à terre ou mourir, et reviennent une fois qu'elle est à terre.\n\nDécoché : les chasseurs chassent toutes les proies comme dans le jeu de base.</SmartHunter.LeaveBleedingPrey.Tooltip>
+  <SmartHunter.LeaveBleedingPrey.Tooltip>Coché : les chasseurs arrêtent de chasser une proie qui perd assez de sang pour être bientôt à terre ou mourir, et reviennent une fois qu'elle est à terre, sauf si vous la laissez mourir (voir plus bas).\n\nDécoché : les chasseurs chassent toutes les proies comme dans le jeu de base.</SmartHunter.LeaveBleedingPrey.Tooltip>
   <SmartHunter.Threshold>Ne plus chasser une proie qui devrait être à terre à cause de sa perte de sang en moins de {0} heures de jeu</SmartHunter.Threshold>
   <SmartHunter.ThresholdUntilDeath>Ne plus chasser une proie qui devrait mourir de sa perte de sang en moins de {0} heures de jeu</SmartHunter.ThresholdUntilDeath>
   <SmartHunter.CountDowned>Prendre aussi en compte la mise à terre de la proie</SmartHunter.CountDowned>
-  <SmartHunter.CountDowned.Tooltip>Coché : les chasseurs s'arrêtent quand la perte de sang devrait mettre la proie à terre dans le délai ci-dessus. Ils reviennent l'achever une fois à terre.\n\nDécoché : seule la mort de la proie compte. Les chasseurs tirent plus longtemps et utilisent plus de munitions, car une proie est à terre bien avant de mourir.</SmartHunter.CountDowned.Tooltip>
+  <SmartHunter.CountDowned.Tooltip>Coché : les chasseurs s'arrêtent quand la perte de sang devrait mettre la proie à terre dans le délai ci-dessus. Ils reviennent l'achever une fois à terre, sauf si vous la laissez mourir (voir plus bas).\n\nDécoché : seule la mort de la proie compte. Les chasseurs tirent plus longtemps et utilisent plus de munitions, car une proie est à terre bien avant de mourir.</SmartHunter.CountDowned.Tooltip>
   <SmartHunter.LeaveDownedPrey>Laisser une proie à terre mourir de sa perte de sang</SmartHunter.LeaveDownedPrey>
   <SmartHunter.LeaveDownedPrey.Tooltip>Coché : les chasseurs n'achèvent pas une proie à terre qui devrait mourir de sa perte de sang. Ils achèvent quand même celle qui ne saigne pas assez pour en mourir.\n\nDécoché : les chasseurs viennent achever toutes les proies à terre, comme dans le jeu de base.</SmartHunter.LeaveDownedPrey.Tooltip>
   <!-- Greyed out without Allow Tool. -->

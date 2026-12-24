@@ -4,11 +4,11 @@
   <!-- {0} is the version of the mod, such as "1.2.3". -->
   <SmartHunter.Version>Version {0}</SmartHunter.Version>
   <SmartHunter.LeaveBleedingPrey>Leave a prey that is bleeding out</SmartHunter.LeaveBleedingPrey>
-  <SmartHunter.LeaveBleedingPrey.Tooltip>On: hunters stop hunting a prey that is losing enough blood to be downed or to die soon, and come back once it is downed.\n\nOff: hunters hunt every prey as in the vanilla game.</SmartHunter.LeaveBleedingPrey.Tooltip>
+  <SmartHunter.LeaveBleedingPrey.Tooltip>On: hunters stop hunting a prey that is losing enough blood to be downed or to die soon, and come back once it is downed, unless you let it die (see below).\n\nOff: hunters hunt every prey as in the vanilla game.</SmartHunter.LeaveBleedingPrey.Tooltip>
   <SmartHunter.Threshold>Stop hunting a prey expected to be downed by blood loss within {0} in-game hours</SmartHunter.Threshold>
   <SmartHunter.ThresholdUntilDeath>Stop hunting a prey expected to die from blood loss within {0} in-game hours</SmartHunter.ThresholdUntilDeath>
   <SmartHunter.CountDowned>Also take into account when the prey is downed</SmartHunter.CountDowned>
-  <SmartHunter.CountDowned.Tooltip>On: hunters stop once blood loss is expected to down the prey within the time above. They come back to finish it off when it is downed.\n\nOff: only the death of the prey counts. Hunters shoot longer and use more ammunition, because a prey is downed long before it dies.</SmartHunter.CountDowned.Tooltip>
+  <SmartHunter.CountDowned.Tooltip>On: hunters stop once blood loss is expected to down the prey within the time above. They come back to finish it off when it is downed, unless you let it die (see below).\n\nOff: only the death of the prey counts. Hunters shoot longer and use more ammunition, because a prey is downed long before it dies.</SmartHunter.CountDowned.Tooltip>
   <SmartHunter.LeaveDownedPrey>Let a downed prey die from blood loss</SmartHunter.LeaveDownedPrey>
   <SmartHunter.LeaveDownedPrey.Tooltip>On: hunters do not kill a downed prey that blood loss is expected to kill. They still kill one that is not bleeding enough to die from it.\n\nOff: hunters come to kill every downed prey, as in the vanilla game.</SmartHunter.LeaveDownedPrey.Tooltip>
   <!-- Greyed out without Allow Tool. -->
