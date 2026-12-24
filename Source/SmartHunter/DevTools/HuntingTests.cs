@@ -35,6 +35,9 @@ public static class HuntingTests
 {
     private const string MeleeWeapon = "MeleeWeapon_LongSword";
 
+    // Bleeds, but its blood loss never grows.
+    private const string PreyWithoutBloodLoss = "Dryad_Basic";
+
     // Hours until the prey is downed, to compare with the default threshold of 6 hours.
     private const float JustAboveThreshold = 6.5f;
     private const float AboveThreshold = 7f;
@@ -53,6 +56,9 @@ public static class HuntingTests
 
     // Long enough to see the animal alive: 1 second at normal speed.
     private const int TicksBeforeDeath = 60;
+
+    // Long enough to see that a hunter hunts the prey: 1 second at normal speed.
+    private const int TicksBeforeDowned = 60;
 
     public static readonly IReadOnlyList<HuntingTest> All =
     [
@@ -150,6 +156,29 @@ public static class HuntingTests
         // The same situation as DownedLeft, with the setting off.
         new("SmartHunter.Test.DownedNotLeft", "SmartHunter.Test.DownedNotLeft.Expected",
             map => Begin(map, PreyState.DownedBleedingOut, DeadSoon, leaveDownedPrey: false)),
+
+        // Leaving a prey that is bleeding out is off, so that the prey is hunted until it is downed. This also checks that
+        // the two settings are independent.
+        new("SmartHunter.Test.DownedDuringHunt", "SmartHunter.Test.DownedDuringHunt.Expected",
+            map => Begin(map, PreyState.BleedingOut, UnderThreshold, leaveBleedingPrey: false, leaveDownedPrey: true))
+        {
+            NextIsDue = ticks => ticks >= TicksBeforeDowned && PreyIsBeingHunted(),
+            Next = () => DownPrey(DeadSoon),
+        },
+
+        // The player gives the order in the right-click menu.
+        new("SmartHunter.Test.HuntAnyway", "SmartHunter.Test.HuntAnyway.Expected",
+            map => Begin(map, PreyState.BleedingOut, UnderThreshold)),
+
+        new("SmartHunter.Test.HuntDownedAnyway", "SmartHunter.Test.HuntDownedAnyway.Expected",
+            map => Begin(map, PreyState.DownedBleedingOut, UnderThreshold, leaveDownedPrey: true)),
+
+        new("SmartHunter.Test.WithoutBloodLoss", "SmartHunter.Test.WithoutBloodLoss.Expected",
+            map => Begin(map, PreyState.DownedBleedingOut, DeadSoon, leaveDownedPrey: true, kindName: PreyWithoutBloodLoss))
+        {
+            CanRun = () => ModsConfig.IdeologyActive,
+            UnavailableKey = "SmartHunter.Test.NeedsIdeology",
+        },
     ];
 
     private static HuntingTest pendingTest;
@@ -208,7 +237,8 @@ public static class HuntingTests
         bool leaveBleedingPrey = SmartHunterSettings.DefaultLeaveBleedingPrey,
         bool leaveDownedPrey = SmartHunterSettings.DefaultLeaveDownedPrey,
         AnimalRole role = AnimalRole.DesignatedPrey,
-        UrgentHaulingScope urgentHaulingScope = SmartHunterSettings.DefaultUrgentHaulingScope)
+        UrgentHaulingScope urgentHaulingScope = SmartHunterSettings.DefaultUrgentHaulingScope,
+        string kindName = null)
     {
         if (!Reset(map, weapon))
         {
@@ -228,7 +258,7 @@ public static class HuntingTests
         SmartHunterMod.Settings.LeaveBleedingPrey = leaveBleedingPrey;
         SmartHunterMod.Settings.LeaveDownedPrey = leaveDownedPrey;
         SmartHunterMod.Settings.UrgentHaulingScope = urgentHaulingScope;
-        SpawnAnimalNearHunters(map, state, temper, hoursLeft, role);
+        SpawnAnimalNearHunters(map, state, temper, hoursLeft, role, kindName);
         SendHunters(map);
         return true;
     }

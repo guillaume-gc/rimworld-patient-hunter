@@ -108,7 +108,7 @@ public static class HuntingTestTools
 
     // Spawns an animal near a hunter.
     public static void SpawnAnimalNearHunters(
-        Map map, PreyState state, PreyTemper temper, float hoursLeft, AnimalRole role)
+        Map map, PreyState state, PreyTemper temper, float hoursLeft, AnimalRole role, string kindName = null)
     {
         Pawn nearbyHunter = Hunters(map).FirstOrDefault();
         IntVec3 root = nearbyHunter?.Position ?? map.Center;
@@ -120,10 +120,10 @@ public static class HuntingTestTools
             cellNearHunter = root;
         }
 
-        SpawnAnimal(map, cellNearHunter, state, temper, hoursLeft, role);
+        SpawnAnimal(map, cellNearHunter, state, temper, hoursLeft, role, kindName);
     }
 
-    // Spawns an elk when peaceful, or else a muffalo. hoursLeft is only used for an animal that is bleeding out:
+    // Spawns an animal of the given kind, or else an elk when peaceful, or else a muffalo. hoursLeft is only used for an animal that is bleeding out:
     // the time until it is downed, or until it dies when it is already downed.
     public static void SpawnAnimal(
         Map map,
@@ -131,14 +131,15 @@ public static class HuntingTestTools
         PreyState state,
         PreyTemper temper,
         float hoursLeft = 0f,
-        AnimalRole role = AnimalRole.DesignatedPrey)
+        AnimalRole role = AnimalRole.DesignatedPrey,
+        string kindName = null)
     {
         if (!cell.InBounds(map))
         {
             return;
         }
 
-        string kindName = temper == PreyTemper.Peaceful ? PeacefulPreyKind : DangerousPreyKind;
+        kindName ??= temper == PreyTemper.Peaceful ? PeacefulPreyKind : DangerousPreyKind;
         PawnKindDef kind = DefDatabase<PawnKindDef>.GetNamedSilentFail(kindName)
                            ?? DefDatabase<PawnKindDef>.AllDefs.First(def => def.RaceProps.Animal);
         Pawn animal = PawnGenerator.GeneratePawn(kind, role == AnimalRole.ColonyAnimal ? Faction.OfPlayer : null);
@@ -250,6 +251,28 @@ public static class HuntingTestTools
         Map map = animal.Map;
         animal.Kill(null);
         SendHunters(map);
+    }
+
+    // Downs the last spawned prey by blood loss alone, whatever its hunter is doing, so that it dies in the given time.
+    public static void DownPrey(float hoursLeft)
+    {
+        Pawn prey = SpawnedAnimals.LastOrDefault();
+        if (!IsInCurrentGame(prey) || prey.Dead || prey.Downed)
+        {
+            Messages.Message("SmartHunter.TestTools.TooLate".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+
+        HediffSet hediffSet = prey.health.hediffSet;
+        float daysLeft = hoursLeft / GenDate.HoursPerDay;
+        float bloodLossLeft = hediffSet.BleedRateTotal * daysLeft;
+        float targetBloodLoss = HuntingRules.LethalBloodLoss - bloodLossLeft;
+        float currentBloodLoss = hediffSet.GetFirstHediffOfDef(HediffDefOf.BloodLoss)?.Severity ?? 0f;
+
+        // An animal can die at random when it is downed: this flag of the game prevents it.
+        prey.health.forceDowned = true;
+        HealthUtility.AdjustSeverity(prey, HediffDefOf.BloodLoss, targetBloodLoss - currentBloodLoss);
+        prey.health.forceDowned = false;
     }
 
     // Whether a hunter has started to hunt the last spawned prey.

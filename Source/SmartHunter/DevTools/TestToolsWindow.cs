@@ -8,7 +8,7 @@ namespace SmartHunter.DevTools;
 // that the player can watch the test and read its expected result.
 public class TestToolsWindow : Window
 {
-    private const float ButtonHeight = 30f;
+    private const float ButtonHeight = 26f;
 
     private const float ColumnGap = 10f;
 

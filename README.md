@@ -50,12 +50,17 @@ For example, with the default threshold of 6 in-game hours, a prey expected to b
 
 The prey keeps its hunting designation until it dies, so its corpse is not forbidden and haulers bring it back.
 
-When the player right-clicks a prey that is left, with a hunter selected, prioritizing its hunt is unavailable.
+#### Hunt anyway
+
+When the player right-clicks a prey that is left, with a hunter selected, the menu offers to hunt it anyway, and says in about how long it will be downed or die. This hunt does not stop because the prey is bleeding out: the hunter shoots the prey until it is downed, then kills it.
+
+A hunt that the player prioritizes before the prey is left is a normal hunt: the hunter still stops once the prey is bleeding out.
 
 #### Special cases
 
 - **Downed prey**: hunted and killed, whatever its estimated time, unless the setting to [let it die](#let-a-downed-prey-die-from-blood-loss) is on.
 - **Minor bleeding**: too weak for blood loss to grow, so the prey is never expected to be downed. It is hunted as in the vanilla game.
+- **Prey that blood loss cannot kill**, such as a dryad: it bleeds, but its blood loss never grows. It is hunted as in the vanilla game.
 - **Hostile prey**, such as an animal that turned on the hunter after being wounded: never left. The hunter keeps shooting it until it comes close enough for the hunter's hostility response to make them flee.
 - **Hunter without a ranged weapon**, such as a melee hunter with Combat Extended: hunts as in the vanilla game, since no ammunition is used.
 - **Burst**: when the hunter stops, the aimed shot is cancelled, but a burst already being fired is not interrupted. Some ammunition can therefore still be wasted.
@@ -66,11 +71,11 @@ This feature is off by default. It works whether or not hunters leave a prey tha
 
 When it is on, hunters do not kill a downed prey that blood loss is expected to kill, however long this takes: the threshold does not apply. A hunter whose prey is downed during the hunt stops, and moves on to another prey or to other work.
 
-The prey keeps its hunting designation until it dies, so its corpse is not forbidden and haulers bring it back. Until then, prioritizing its hunt is unavailable.
+The prey keeps its hunting designation until it dies, so its corpse is not forbidden and haulers bring it back. Until then, the player can still choose to [hunt it anyway](#hunt-anyway): the hunter then comes to kill it.
 
 #### Special cases
 
-- **Prey that is not bleeding, or only has minor bleeding**: killed as in the vanilla game, since blood loss would never kill it. This also applies if its bleeding slows down while it is left.
+- **Prey that is not bleeding, only has minor bleeding, or that blood loss cannot kill**, such as a dryad: killed as in the vanilla game, since blood loss would never kill it. This also applies if its bleeding slows down while it is left.
 - **Hunter without a ranged weapon**: leaves a downed prey too.
 
 ### Haul corpses urgently

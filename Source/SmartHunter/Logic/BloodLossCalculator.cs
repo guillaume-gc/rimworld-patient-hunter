@@ -13,6 +13,13 @@ public static class BloodLossCalculator
     // A creature needs at least this much consciousness to stay awake.
     public const float MinConsciousnessToBeAwake = 0.3f;
 
+    // The game adds blood loss at this interval, in ticks.
+    public const int BloodLossIntervalTicks = 60;
+
+    // The share of the bleed rate that the game adds at each interval: it makes the bleed rate the blood loss gained per
+    // day, as TicksUntilBloodLoss expects.
+    public const float BleedRateSharePerInterval = BloodLossIntervalTicks / (float)TicksPerDay;
+
     // Below this total bleed rate, blood loss recovers instead of growing.
     public const float MinBleedRateForBloodLoss = 0.1f;
 
@@ -53,14 +60,21 @@ public static class BloodLossCalculator
         return int.CreateSaturating(daysLeft * TicksPerDay);
     }
 
-    // Ticks until blood loss downs the creature, or kills it when counting until death.
+    // Ticks until blood loss downs the creature, or kills it when counting until death. Never when its blood loss cannot
+    // grow, even if it bleeds.
     public static int TicksLeft(
         float currentBloodLoss,
         float bleedRate,
         float minBloodLossToDown,
         float lethalBloodLoss,
-        bool untilDeath)
+        bool untilDeath,
+        bool bloodLossCanGrow)
     {
+        if (!bloodLossCanGrow)
+        {
+            return int.MaxValue;
+        }
+
         float targetBloodLoss = untilDeath ? lethalBloodLoss : minBloodLossToDown;
         return TicksUntilBloodLoss(currentBloodLoss, bleedRate, targetBloodLoss);
     }

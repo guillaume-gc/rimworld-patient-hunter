@@ -148,6 +148,29 @@ public class HuntDecisionTests
         Assert.False(HuntDecision.ShouldLeaveDownedPrey(new MissingPreySituation()));
     }
 
+    [Theory]
+    [InlineData(true, true, true)]
+    [InlineData(true, false, true)]
+    [InlineData(false, true, false)]
+    [InlineData(false, false, false)]
+    public void BleedingPrey_IsLeftOnlyWithItsSetting(bool leaveBleedingPrey, bool leaveDownedPrey, bool expected)
+    {
+        Assert.Equal(expected, HuntDecision.ShouldLeave(
+            new FakeSituation(), leaveBleedingPrey, leaveDownedPrey, ThresholdTicks));
+    }
+
+    [Theory]
+    [InlineData(true, true, true)]
+    [InlineData(false, true, true)]
+    [InlineData(true, false, false)]
+    [InlineData(false, false, false)]
+    public void DownedPrey_IsLeftOnlyWithItsSetting(bool leaveBleedingPrey, bool leaveDownedPrey, bool expected)
+    {
+        var situation = new FakeSituation { PreyIsDowned = true };
+        Assert.Equal(expected, HuntDecision.ShouldLeave(
+            situation, leaveBleedingPrey, leaveDownedPrey, ThresholdTicks));
+    }
+
     [Fact]
     public void DownedPrey_IsLeftWhateverTheWeaponAndHostility()
     {

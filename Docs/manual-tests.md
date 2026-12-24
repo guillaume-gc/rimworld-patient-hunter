@@ -13,7 +13,7 @@ Run them before a release, and after an update of RimWorld, Combat Extended or Y
 
 ## Tests
 
-Each test runs with one button of the test tools: press them in order, and check each result before starting the next test. The button resets everything, sets up the situation near the hunters just before what the test checks, sends the hunters to work, and shows the expected result in the window. Only test 9 needs more: saving and loading.
+Each test runs with one button of the test tools: press them in order, and check each result before starting the next test. The button resets everything, sets up the situation near the hunters just before what the test checks, sends the hunters to work, and shows the expected result in the window. Only some tests need more: test 9 needs saving and loading, and tests 24 and 25 need an order from the right-click menu.
 
 Hunters stop whatever they are doing, and one of them starts to hunt at once if the game and the mod allow it. Only one hunter hunts a given prey: the others may wander or do other work.
 
@@ -22,7 +22,7 @@ The tests run one at a time, because they share the hunters and the mod's settin
 The debug log gives the time until each prey is expected to be downed and to die. In a creature's Health tab, the game only shows the time until death, which is much longer.
 
 1. **Left when bleeding out.** A hunter shoots the prey, then stops at the first wound, or after half an hour at most, and moves on to other work. The prey keeps its hunting designation.
-2. **Not hunted until downed.** No hunter takes the prey. Right-click it with a hunter selected: its hunt is unavailable, because it "will be downed in about 1 hour". One hour later it is downed: a hunter finishes it off and carries it to storage. It is downed at about the time given in the debug log, or earlier because of pain, but not clearly later.
+2. **Not hunted until downed.** No hunter takes the prey. Right-click it with a hunter selected: the menu offers to hunt it anyway, because it "will be downed in less than 1 hour". Do not choose it. One hour later it is downed: a hunter finishes it off and carries it to storage. It is downed at about the time given in the debug log, or earlier because of pain, but not clearly later.
 3. **Hunted again when bleeding slows.** No hunter takes the prey at first. After 10 seconds at normal speed, its bleeding slows by itself: a hunter takes it. Keep the window open until then.
 4. **Hunted with minor bleeding.** A hunter hunts the prey as in the vanilla game.
 5. **Hunted when downed.** A hunter comes to finish off the prey.
@@ -40,9 +40,13 @@ The debug log gives the time until each prey is expected to be downed and to die
 17. **Colony animal hauled urgently.** The setting is "All animals". An animal of the colony dies by itself after 1 second. Its corpse is marked and hauled as in test 12.
 18. **Colony animal not hauled urgently.** As test 17, but the setting is "All animals, except those of the colony": the corpse is not marked to be hauled urgently.
 19. **No urgent hauling without Allow Tool.** Only runs when Allow Tool is disabled. The setting is "All animals". A wild animal dies by itself after 1 second. Nothing else happens: its corpse is not marked, it is hauled or left as in the vanilla game, and the debug log has no error. In the mod's settings, the choices under "Haul urgently, when they die" are greyed out.
-20. **Downed prey left to die.** The setting "Let a downed prey die from blood loss" is turned on. No hunter comes to kill the prey, which is already downed. Right-click it with a hunter selected: its hunt is unavailable, because it "will die in about 1 hour". One hour later it dies from blood loss, and its corpse is not forbidden.
+20. **Downed prey left to die.** The setting "Let a downed prey die from blood loss" is turned on. No hunter comes to kill the prey, which is already downed. Right-click it with a hunter selected: the menu offers to hunt it anyway, because it "will die in less than 1 hour". Do not choose it. One hour later it dies from blood loss, and its corpse is not forbidden.
 21. **Downed prey not bleeding.** As test 20, but the prey is not bleeding, so blood loss would never kill it: a hunter comes to finish it off.
 22. **Downed prey not left to die.** As test 20, but the setting is turned off, as it is by default: a hunter comes to finish off the prey as in the vanilla game, although it would die from blood loss in 1 hour.
+23. **Prey downed during the hunt.** The setting "Leave a prey that is bleeding out" is turned off, and "Let a downed prey die from blood loss" is turned on. A hunter hunts the prey, which is downed by itself after 1 second: the hunter stops, and no hunter comes to kill it. One hour later it dies from blood loss.
+24. **Hunt anyway.** No hunter takes the prey. Right-click it with a hunter selected, and choose "Hunt elk anyway (will be downed in about 3 hours)": the hunter hunts it until it is downed, then finishes it off. Do it again, and save then load during the hunt: the hunter goes on hunting.
+25. **Hunt a downed prey anyway.** The setting "Let a downed prey die from blood loss" is turned on. No hunter comes to kill the prey, which is already downed. Right-click it with a hunter selected, and choose to hunt it anyway: the hunter comes to finish it off.
+26. **Prey without blood loss.** Needs the Ideology expansion. As test 20, but the prey is a dryad, which bleeds but would never die from it: a hunter comes to finish it off.
 
 Tests 12 and 14 to 18 need Allow Tool. They check the setting "Haul urgently, when they die", which each of them changes. When a corpse is not marked, a colonist may still haul it, as in the vanilla game: look at the mark, not at the hauling.
 

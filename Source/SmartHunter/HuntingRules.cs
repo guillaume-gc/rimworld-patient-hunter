@@ -17,8 +17,16 @@ public static class HuntingRules
     // Blood loss at which any creature dies.
     internal static readonly float LethalBloodLoss;
 
+    // The races whose blood loss never grows, even when they bleed, such as dryads: the game only adds blood loss to the
+    // races that have a HediffGiver_Bleeding.
+    private static readonly HashSet<ThingDef> RacesWithoutBloodLoss;
+
     static HuntingRules()
     {
+        RacesWithoutBloodLoss = DefDatabase<ThingDef>.AllDefs
+            .Where(def => def.race != null && !HasBloodLoss(def.race))
+            .ToHashSet();
+
         // The game uses a negative lethal severity for "never lethal". If a mod does that to blood loss, use the vanilla
         // value, 1, so that the estimates still make sense.
         float lethalSeverity = HediffDefOf.BloodLoss.lethalSeverity;
@@ -35,8 +43,8 @@ public static class HuntingRules
     {
         SmartHunterSettings settings = SmartHunterMod.Settings;
         var situation = new Situation(prey, hunter);
-        return (settings.LeaveBleedingPrey && HuntDecision.ShouldLeaveToBleedOut(situation, settings.ThresholdTicks))
-               || (settings.LeaveDownedPrey && HuntDecision.ShouldLeaveDownedPrey(situation));
+        return HuntDecision.ShouldLeave(
+            situation, settings.LeaveBleedingPrey, settings.LeaveDownedPrey, settings.ThresholdTicks);
     }
 
     // Tells the player why a prey is left: its time left. The game's Health tab only shows the time until death, which
@@ -44,7 +52,18 @@ public static class HuntingRules
     internal static string LeaveReason(Pawn prey)
     {
         bool untilDeath = prey.Downed || !SmartHunterMod.Settings.CountDowned;
-        string timeLeft = TicksLeft(prey, untilDeath).ToStringTicksToPeriod(allowSeconds: false);
+        int ticksLeft = TicksLeft(prey, untilDeath);
+
+        // The game disables an option of the right-click menu when its text changes while the menu is open. Under an hour,
+        // it writes tenths of an hour, which change within seconds: do not give the time then.
+        if (ticksLeft < GenDate.TicksPerHour)
+        {
+            return (untilDeath
+                ? "SmartHunter.BleedingOutUntilDeath.Soon"
+                : "SmartHunter.BleedingOut.Soon").Translate();
+        }
+
+        string timeLeft = ticksLeft.ToStringTicksToPeriod(allowSeconds: false);
         string key = untilDeath
             ? "SmartHunter.BleedingOutUntilDeath"
             : "SmartHunter.BleedingOut";
@@ -68,8 +87,13 @@ public static class HuntingRules
             hediffSet.BleedRateTotal,
             MinBloodLossToDown,
             LethalBloodLoss,
-            untilDeath);
+            untilDeath,
+            bloodLossCanGrow: !RacesWithoutBloodLoss.Contains(prey.def));
     }
+
+    private static bool HasBloodLoss(RaceProperties race) =>
+        race.hediffGiverSets != null && race.hediffGiverSets.Any(set =>
+            set.hediffGivers?.Any(giver => giver is HediffGiver_Bleeding && giver.hediff == HediffDefOf.BloodLoss) == true);
 
     // Converts a blood loss stage of the game into the calculator's own type, which uses no game type.
     private static BloodLossCalculator.Stage ToCalculatorStage(HediffStage stage) =>

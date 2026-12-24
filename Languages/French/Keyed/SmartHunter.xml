@@ -22,6 +22,10 @@
   <!-- {0} is a duration written by the game, such as "3 hours". -->
   <SmartHunter.BleedingOut>sera à terre dans environ {0}</SmartHunter.BleedingOut>
   <SmartHunter.BleedingOutUntilDeath>mourra dans environ {0}</SmartHunter.BleedingOutUntilDeath>
+  <SmartHunter.BleedingOut.Soon>sera à terre dans moins d'une heure</SmartHunter.BleedingOut.Soon>
+  <SmartHunter.BleedingOutUntilDeath.Soon>mourra dans moins d'une heure</SmartHunter.BleedingOutUntilDeath.Soon>
+  <!-- In the right-click menu. {0} is the prey, {1} is one of the four texts above. -->
+  <SmartHunter.HuntAnyway>Chasser quand même : {0} ({1})</SmartHunter.HuntAnyway>
 
   <!-- Test tools, shown in development mode only. -->
   <SmartHunter.TestTools>Outils de test (mode développement)</SmartHunter.TestTools>
@@ -48,7 +52,7 @@
   <SmartHunter.Test.Left>1. Laissée quand elle se vide de son sang</SmartHunter.Test.Left>
   <SmartHunter.Test.Left.Expected>Un chasseur tire sur la proie, puis s'arrête à la première blessure, ou après une demi-heure au plus, et passe à autre chose. La proie garde sa désignation de chasse.</SmartHunter.Test.Left.Expected>
   <SmartHunter.Test.NotHunted>2. Pas chassée avant d'être à terre</SmartHunter.Test.NotHunted>
-  <SmartHunter.Test.NotHunted.Expected>Aucun chasseur ne prend la proie. Clic droit dessus avec un chasseur sélectionné : sa chasse est indisponible, car elle « sera à terre dans environ 1 heure ». Une heure plus tard, elle est à terre : un chasseur l'achève et la rapporte au stockage.</SmartHunter.Test.NotHunted.Expected>
+  <SmartHunter.Test.NotHunted.Expected>Aucun chasseur ne prend la proie. Clic droit dessus avec un chasseur sélectionné : le menu propose de la chasser quand même, car elle « sera à terre dans moins d'une heure ». Ne le choisissez pas. Une heure plus tard, elle est à terre : un chasseur l'achève et la rapporte au stockage.</SmartHunter.Test.NotHunted.Expected>
   <SmartHunter.Test.BleedingSlows>3. Chassée à nouveau si elle saigne moins</SmartHunter.Test.BleedingSlows>
   <SmartHunter.Test.BleedingSlows.Expected>Aucun chasseur ne prend la proie au début. Après 10 secondes en vitesse normale, son saignement ralentit tout seul : un chasseur la prend. Gardez cette fenêtre ouverte jusque-là.</SmartHunter.Test.BleedingSlows.Expected>
   <SmartHunter.Test.MinorBleeding>4. Chassée avec un saignement mineur</SmartHunter.Test.MinorBleeding>
@@ -85,11 +89,20 @@
   <SmartHunter.Test.WithoutAllowTool>19. Pas d'urgence sans Allow Tool</SmartHunter.Test.WithoutAllowTool>
   <SmartHunter.Test.WithoutAllowTool.Expected>Tous les animaux sont réglés pour être transportés en urgence, mais Allow Tool n'est pas activé. Un animal sauvage meurt tout seul après 1 seconde. Rien d'autre ne se passe : son corps n'est pas marqué, il est transporté ou laissé comme dans le jeu de base, et le journal ne contient aucune erreur.</SmartHunter.Test.WithoutAllowTool.Expected>
   <SmartHunter.Test.DownedLeft>20. Proie à terre laissée mourir</SmartHunter.Test.DownedLeft>
-  <SmartHunter.Test.DownedLeft.Expected>Laisser mourir une proie à terre est activé. Aucun chasseur ne vient achever la proie, qui est déjà à terre. Clic droit dessus avec un chasseur sélectionné : sa chasse est indisponible, car elle « mourra dans environ 1 heure ». Une heure plus tard, elle meurt de sa perte de sang, et son corps n'est pas interdit.</SmartHunter.Test.DownedLeft.Expected>
+  <SmartHunter.Test.DownedLeft.Expected>Laisser mourir une proie à terre est activé. Aucun chasseur ne vient achever la proie, qui est déjà à terre. Clic droit dessus avec un chasseur sélectionné : le menu propose de la chasser quand même, car elle « mourra dans moins d'une heure ». Ne le choisissez pas. Une heure plus tard, elle meurt de sa perte de sang, et son corps n'est pas interdit.</SmartHunter.Test.DownedLeft.Expected>
   <SmartHunter.Test.DownedNotBleeding>21. Proie à terre qui ne saigne pas</SmartHunter.Test.DownedNotBleeding>
   <SmartHunter.Test.DownedNotBleeding.Expected>Laisser mourir une proie à terre est activé, mais celle-ci ne saigne pas, donc sa perte de sang ne la tuerait jamais : un chasseur vient l'achever.</SmartHunter.Test.DownedNotBleeding.Expected>
   <SmartHunter.Test.DownedNotLeft>22. Proie à terre non laissée mourir</SmartHunter.Test.DownedNotLeft>
   <SmartHunter.Test.DownedNotLeft.Expected>Laisser mourir une proie à terre est désactivé, comme par défaut : un chasseur vient achever la proie comme dans le jeu de base, même si elle mourrait de sa perte de sang dans 1 heure.</SmartHunter.Test.DownedNotLeft.Expected>
+  <SmartHunter.Test.DownedDuringHunt>23. Proie à terre pendant la chasse</SmartHunter.Test.DownedDuringHunt>
+  <SmartHunter.Test.DownedDuringHunt.Expected>Laisser une proie qui se vide de son sang est désactivé, et laisser mourir une proie à terre est activé. Un chasseur chasse la proie, qui se retrouve à terre toute seule après 1 seconde : le chasseur s'arrête, et aucun chasseur ne vient l'achever. Une heure plus tard, elle meurt de sa perte de sang.</SmartHunter.Test.DownedDuringHunt.Expected>
+  <SmartHunter.Test.HuntAnyway>24. Chasser quand même</SmartHunter.Test.HuntAnyway>
+  <SmartHunter.Test.HuntAnyway.Expected>Aucun chasseur ne prend la proie. Clic droit dessus avec un chasseur sélectionné, puis choisissez de la chasser quand même : le chasseur la chasse jusqu'à ce qu'elle soit à terre, puis l'achève. Sauvegarder et charger pendant la chasse ne change rien.</SmartHunter.Test.HuntAnyway.Expected>
+  <SmartHunter.Test.HuntDownedAnyway>25. Chasser quand même : à terre</SmartHunter.Test.HuntDownedAnyway>
+  <SmartHunter.Test.HuntDownedAnyway.Expected>Laisser mourir une proie à terre est activé. Aucun chasseur ne vient achever la proie, qui est déjà à terre. Clic droit dessus avec un chasseur sélectionné, puis choisissez de la chasser quand même : le chasseur vient l'achever.</SmartHunter.Test.HuntDownedAnyway.Expected>
+  <SmartHunter.Test.WithoutBloodLoss>26. Proie sans perte de sang</SmartHunter.Test.WithoutBloodLoss>
+  <SmartHunter.Test.WithoutBloodLoss.Expected>Laisser mourir une proie à terre est activé, mais la proie est une dryade : elle saigne, mais n'en mourrait jamais. Un chasseur vient l'achever.</SmartHunter.Test.WithoutBloodLoss.Expected>
+  <SmartHunter.Test.NeedsIdeology>Nécessite l'extension Ideology.</SmartHunter.Test.NeedsIdeology>
   <SmartHunter.Test.NeedsNoAllowTool>Fonctionne seulement sans Allow Tool : désactivez-le, puis relancez le jeu.</SmartHunter.Test.NeedsNoAllowTool>
   <SmartHunter.Test.NeedsAllowTool>Nécessite Allow Tool.</SmartHunter.Test.NeedsAllowTool>
   <SmartHunter.Test.NeedsCombatExtended>Nécessite Combat Extended.</SmartHunter.Test.NeedsCombatExtended>

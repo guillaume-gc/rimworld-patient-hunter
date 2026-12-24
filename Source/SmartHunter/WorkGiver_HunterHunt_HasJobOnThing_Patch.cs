@@ -1,7 +1,6 @@
 using HarmonyLib;
 using RimWorld;
 using Verse;
-using Verse.AI;
 
 namespace SmartHunter;
 
@@ -10,23 +9,18 @@ namespace SmartHunter;
 [HarmonyPatch(typeof(WorkGiver_HunterHunt), nameof(WorkGiver_HunterHunt.HasJobOnThing))]
 public static class WorkGiver_HunterHunt_HasJobOnThing_Patch
 {
+    // A prefix that skips the original method, for performance: the original looks for a firing position, which can check
+    // thousands of cells, and it would do so for every prey that is left each time a hunter looks for work.
     // Harmony matches these parameters by name: they cannot be renamed.
-    public static void Postfix(Pawn pawn, Thing t, bool forced, ref bool __result)
+    public static bool Prefix(Pawn pawn, Thing t, bool forced, ref bool __result)
     {
-        Pawn hunter = pawn;
-        var prey = t as Pawn;
-        ref bool canHunt = ref __result;
-
-        if (canHunt && HuntingRules.ShouldLeave(prey, hunter))
+        // The player decides in the right-click menu, which always asks with forced on: see ForcedHunt.
+        if (forced || !HuntingRules.ShouldLeave(t as Pawn, pawn))
         {
-            canHunt = false;
-
-            // Only the right-click menu shows the reason, and it always asks with forced on. Do not build the text when
-            // hunters look for work on their own, which happens much more often.
-            if (forced)
-            {
-                JobFailReason.Is(HuntingRules.LeaveReason(prey));
-            }
+            return true;
         }
+
+        __result = false;
+        return false;
     }
 }

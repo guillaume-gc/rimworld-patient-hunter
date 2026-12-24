@@ -27,8 +27,15 @@ public interface IHuntSituation
 
 public static class HuntDecision
 {
-    // True when the hunter should leave the prey to bleed out instead of spending more ammunition on it.
+    // True when a setting lets the hunter leave the prey. The two settings are independent.
     // Generic so that a struct situation is not boxed: the end condition calls this every tick.
+    public static bool ShouldLeave<TSituation>(
+        TSituation situation, bool leaveBleedingPrey, bool leaveDownedPrey, int thresholdTicks)
+        where TSituation : IHuntSituation =>
+        (leaveBleedingPrey && ShouldLeaveToBleedOut(situation, thresholdTicks))
+        || (leaveDownedPrey && ShouldLeaveDownedPrey(situation));
+
+    // True when the hunter should leave the prey to bleed out instead of spending more ammunition on it.
     public static bool ShouldLeaveToBleedOut<TSituation>(TSituation situation, int thresholdTicks)
         where TSituation : IHuntSituation
     {

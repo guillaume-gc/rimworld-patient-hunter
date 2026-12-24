@@ -23,6 +23,11 @@ public static class JobDriver_SetupToils_Patch
     {
         driver.AddEndCondition(() =>
         {
+            if (ForcedHunt.IsForced(driver.job))
+            {
+                return JobCondition.Ongoing;
+            }
+
             // Target A stays the prey's pawn until the hunter picks up the corpse. A dead prey is never left, so the
             // hunter goes on and collects it as usual.
             var prey = driver.job.GetTarget(TargetIndex.A).Thing as Pawn;

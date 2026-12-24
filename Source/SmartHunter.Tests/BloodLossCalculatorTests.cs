@@ -73,6 +73,13 @@ public class BloodLossCalculatorTests
         Assert.Equal(30000, ticks);
     }
 
+    [Fact]
+    public void BleedRateSharePerInterval_IsTheNumberWrittenInTheGame()
+    {
+        // GameValueCheck looks for this exact number in the game's code.
+        Assert.Equal(0.001f, BloodLossCalculator.BleedRateSharePerInterval);
+    }
+
     [Theory]
     [InlineData(0f)]
     [InlineData(0.05f)]
@@ -128,7 +135,8 @@ public class BloodLossCalculatorTests
             bleedRate: 0.5f,
             minBloodLossToDown: 0.5f,
             lethalBloodLoss: 1f,
-            untilDeath: false);
+            untilDeath: false,
+            bloodLossCanGrow: true);
         Assert.Equal(60000, ticks);
     }
 
@@ -140,7 +148,23 @@ public class BloodLossCalculatorTests
             bleedRate: 0.5f,
             minBloodLossToDown: 0.5f,
             lethalBloodLoss: 1f,
-            untilDeath: true);
+            untilDeath: true,
+            bloodLossCanGrow: true);
         Assert.Equal(120000, ticks);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void TicksLeft_BloodLossCannotGrow_IsNever(bool untilDeath)
+    {
+        int ticks = BloodLossCalculator.TicksLeft(
+            currentBloodLoss: 0.9f,
+            bleedRate: 5f,
+            minBloodLossToDown: 0.5f,
+            lethalBloodLoss: 1f,
+            untilDeath: untilDeath,
+            bloodLossCanGrow: false);
+        Assert.Equal(int.MaxValue, ticks);
     }
 }
