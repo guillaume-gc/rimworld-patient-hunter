@@ -51,7 +51,9 @@ The `Hunt` job definition has no completion tale, so ending it as succeeded has 
 
 `RimWorld.WorkGiver_HunterHunt` gives hunt jobs. `HasJobOnThing` accepts a creature when it is an animal or wild man, has the hunting designation, can be reserved, passes the ideology checks, and a firing position can be found. The firing position is searched last, after the simpler checks.
 
-The right-click menu calls `HasJobOnThing` with `forced` on when it opens, then again every 4 frames while it stays open, only to disable the options that are no longer valid: the text of an option never changes. When the answer is no, it shows the option as unavailable, with the reason set by `JobFailReason.Is`, and hides it when no reason is set.
+The right-click menu calls `HasJobOnThing` with `forced` on when it opens, then again every 4 frames while it stays open, only to disable the options that are no longer valid: the text of an option never changes. It finds the same option again by its text (`FloatMenuMap.OptionsMatch`), so an option whose text would now be different is disabled. When the answer is no, it shows the option as unavailable, with the reason set by `JobFailReason.Is`, and hides it when no reason is set. `FloatMenuOptionProvider_WorkGivers.GetWorkGiverOption` (private) builds the option, whose job comes from `JobOnThing` with `forced` on.
+
+`Job.killIncappedTarget` tells an attack to also kill a downed target. It is saved with the job, and the hunt driver does not use it.
 
 ### Hostility
 
@@ -99,7 +101,8 @@ The `MeatAmount` and `LeatherAmount` stats are multiplied by 0.66 when the creat
 - `HealthUtility.TicksUntilDeathDueToBloodLoss` divides the blood left (1 minus the blood loss) by the total bleed rate, times 60,000 ticks. It returns `int.MaxValue` when the creature is not bleeding.
 - An injury's bleed rate grows with its severity. Tended, permanent and solid-part injuries do not bleed.
 - An untended injury stops bleeding once it is between 1.5 and 3 in-game days old, depending on its severity.
-- The bleed rate is the blood loss gained per in-game day. The blood loss grows only while the total bleed rate is at least 0.1 (`HediffGiver_Bleeding.OnIntervalPassed`); below that, it slowly recovers. `TicksUntilDeathDueToBloodLoss` ignores this and gives a finite time for any bleeding.
+- The bleed rate is the blood loss gained per in-game day: every 60 ticks (`Pawn_HealthTracker.HealthTickInterval`), the game adds 0.001 times the bleed rate to the blood loss. The blood loss grows only while the total bleed rate is at least 0.1 (`HediffGiver_Bleeding.OnIntervalPassed`); below that, it slowly recovers. `TicksUntilDeathDueToBloodLoss` ignores this and gives a finite time for any bleeding.
+- Blood loss only grows for a race with a `HediffGiver_Bleeding` in its `hediffGiverSets`. Dryads have none, although they bleed: they never lose consciousness or die from it. A wild Gauranlen tree has wild dryads, which can be hunted.
 - The total bleed rate is divided by the creature's health scale, so a larger creature loses blood more slowly from the same wound. The race and the body part also scale it. Creatures that cannot bleed, such as mechanoids, have no bleed rate.
 - A hediff is only lethal when its `lethalSeverity` is above 0. It is -1 by default, which means never lethal.
 
@@ -126,10 +129,10 @@ Checked against Combat Extended 17.0 (branch `Development`), December 2026.
 - An XML patch replaces the `Hunt` job's `driverClass` with `CombatExtended.JobDriver_Hunt`. It is a separate class, not a subclass of the vanilla driver.
 - Its steps are close to the vanilla ones. It also uses `Toils_Combat.CastVerb` and a private `jobStartTick` field with the same 5,000-tick limit, and fails when the weapon is out of ammunition. Its steps are built with `new Toil()`, so they are not named after their method, and are not pooled.
 - It walks closer to fire depending on the prey's size. It also takes the hunter's shooting skill into account, but only for prey that can turn manhunter when hurt.
-- It allows melee hunting when the `AllowMeleeHunting` setting is on: its postfix on `WorkGiver_HunterHunt.HasHuntingWeapon` accepts a melee weapon, and the driver then attacks with `Toils_Combat.FollowAndMeleeAttack` instead of firing. The same postfix refuses a ranged weapon that has no ammunition.
+- It allows melee hunting when the `AllowMeleeHunting` setting is on: its postfix on `WorkGiver_HunterHunt.HasHuntingWeapon` accepts a melee weapon, and the driver then attacks with `Toils_Combat.FollowAndMeleeAttack` instead of firing, which reads `Job.killIncappedTarget` to know whether to keep attacking a downed prey. The same postfix refuses a ranged weapon that has no ammunition.
 - It only kills downed prey in melee when the prey's execution range is 2 or less. Other downed prey keep being shot.
 - `CompAmmoUser` holds a weapon's ammunition: its magazine, empty when the weapon is made, and the selected ammunition. `ResetAmmoCount` fills the magazine for free. The reserve is the ammunition in the creature's inventory; a colonist with the default loadout keeps it, a custom loadout can make them drop it.
-- `WorkGiver_HunterHuntCE` subclasses the vanilla work giver without changing `HasJobOnThing`.
+- `WorkGiver_HunterHuntCE` subclasses the vanilla work giver without changing `HasJobOnThing` or `JobOnThing`.
 
 ## Yayo's Combat 3
 
