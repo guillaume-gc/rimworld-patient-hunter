@@ -23,18 +23,18 @@ Tested with RimWorld 1.7.5041, Yayo's Combat 3 1.7.1 and Combat Extended.
 | 2. Not hunted until downed | ✅ | ✅ |
 | 3. Hunted again when bleeding slows | ✅ | ✅ |
 | 4. Hunted with minor bleeding | ✅ | ✅ |
-| 5. Hunted when downed | not run | ✅ |
+| 5. Hunted when downed | ✅ | ✅ |
 | 6. Hostile prey still shot | ✅ | ✅ |
 | 7. Melee hunting | n/a | ✅ |
 | 8. Threshold | ✅ | ✅ |
 | 9. Loading a save | ✅ | ✅ |
 | 10. Out of ammunition | ✅ | ✅ |
 | 11. Only death counts | ✅ | ✅ |
-| 12. Prey hauled urgently | not run | not run |
-| 13. Bleeding prey not left | not run | not run |
-| 14. Prey not hauled urgently | not run | not run |
-| 15. Wild animal hauled urgently | not run | not run |
-| 16. Wild animal not hauled urgently | not run | not run |
-| 17. Colony animal hauled urgently | not run | not run |
-| 18. Colony animal not hauled urgently | not run | not run |
-| 19. No urgent hauling without Allow Tool | not run | not run |
+| 12. Prey hauled urgently | ✅ | ✅ |
+| 13. Bleeding prey not left | ✅ | ✅ |
+| 14. Prey not hauled urgently | ✅ | ✅ |
+| 15. Wild animal hauled urgently | ✅ | ✅ |
+| 16. Wild animal not hauled urgently | ✅ | ✅ |
+| 17. Colony animal hauled urgently | ✅ | ✅ |
+| 18. Colony animal not hauled urgently | ✅ | ✅ |
+| 19. No urgent hauling without Allow Tool | ✅ | ✅ |
