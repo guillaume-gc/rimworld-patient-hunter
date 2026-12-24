@@ -146,6 +146,10 @@ public static class HuntingTests
 
         new("SmartHunter.Test.DownedNotBleeding", "SmartHunter.Test.DownedNotBleeding.Expected",
             map => Begin(map, PreyState.Downed, leaveDownedPrey: true)),
+
+        // The same situation as DownedLeft, with the setting off.
+        new("SmartHunter.Test.DownedNotLeft", "SmartHunter.Test.DownedNotLeft.Expected",
+            map => Begin(map, PreyState.DownedBleedingOut, DeadSoon, leaveDownedPrey: false)),
     ];
 
     private static HuntingTest pendingTest;

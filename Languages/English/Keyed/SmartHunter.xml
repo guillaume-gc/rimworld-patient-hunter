@@ -88,6 +88,8 @@
   <SmartHunter.Test.DownedLeft.Expected>Letting a downed prey die is turned on. No hunter comes to kill the prey, which is already downed. Right-click it with a hunter selected: its hunt is unavailable, because it "will die in about 1 hour". One hour later it dies from blood loss, and its corpse is not forbidden.</SmartHunter.Test.DownedLeft.Expected>
   <SmartHunter.Test.DownedNotBleeding>21. Downed prey not bleeding</SmartHunter.Test.DownedNotBleeding>
   <SmartHunter.Test.DownedNotBleeding.Expected>Letting a downed prey die is turned on, but this one is not bleeding, so blood loss would never kill it: a hunter comes to finish it off.</SmartHunter.Test.DownedNotBleeding.Expected>
+  <SmartHunter.Test.DownedNotLeft>22. Downed prey not left to die</SmartHunter.Test.DownedNotLeft>
+  <SmartHunter.Test.DownedNotLeft.Expected>Letting a downed prey die is turned off, as it is by default: a hunter comes to finish off the prey as in the vanilla game, although it would die from blood loss in 1 hour.</SmartHunter.Test.DownedNotLeft.Expected>
   <SmartHunter.Test.NeedsNoAllowTool>Only runs without Allow Tool: disable it, then restart the game.</SmartHunter.Test.NeedsNoAllowTool>
   <SmartHunter.Test.NeedsAllowTool>Needs Allow Tool.</SmartHunter.Test.NeedsAllowTool>
   <SmartHunter.Test.NeedsCombatExtended>Needs Combat Extended.</SmartHunter.Test.NeedsCombatExtended>

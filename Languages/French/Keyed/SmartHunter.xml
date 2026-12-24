@@ -88,6 +88,8 @@
   <SmartHunter.Test.DownedLeft.Expected>Laisser mourir une proie à terre est activé. Aucun chasseur ne vient achever la proie, qui est déjà à terre. Clic droit dessus avec un chasseur sélectionné : sa chasse est indisponible, car elle « mourra dans environ 1 heure ». Une heure plus tard, elle meurt de sa perte de sang, et son corps n'est pas interdit.</SmartHunter.Test.DownedLeft.Expected>
   <SmartHunter.Test.DownedNotBleeding>21. Proie à terre qui ne saigne pas</SmartHunter.Test.DownedNotBleeding>
   <SmartHunter.Test.DownedNotBleeding.Expected>Laisser mourir une proie à terre est activé, mais celle-ci ne saigne pas, donc sa perte de sang ne la tuerait jamais : un chasseur vient l'achever.</SmartHunter.Test.DownedNotBleeding.Expected>
+  <SmartHunter.Test.DownedNotLeft>22. Proie à terre non laissée mourir</SmartHunter.Test.DownedNotLeft>
+  <SmartHunter.Test.DownedNotLeft.Expected>Laisser mourir une proie à terre est désactivé, comme par défaut : un chasseur vient achever la proie comme dans le jeu de base, même si elle mourrait de sa perte de sang dans 1 heure.</SmartHunter.Test.DownedNotLeft.Expected>
   <SmartHunter.Test.NeedsNoAllowTool>Fonctionne seulement sans Allow Tool : désactivez-le, puis relancez le jeu.</SmartHunter.Test.NeedsNoAllowTool>
   <SmartHunter.Test.NeedsAllowTool>Nécessite Allow Tool.</SmartHunter.Test.NeedsAllowTool>
   <SmartHunter.Test.NeedsCombatExtended>Nécessite Combat Extended.</SmartHunter.Test.NeedsCombatExtended>

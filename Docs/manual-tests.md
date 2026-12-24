@@ -42,6 +42,7 @@ The debug log gives the time until each prey is expected to be downed and to die
 19. **No urgent hauling without Allow Tool.** Only runs when Allow Tool is disabled. The setting is "All animals". A wild animal dies by itself after 1 second. Nothing else happens: its corpse is not marked, it is hauled or left as in the vanilla game, and the debug log has no error. In the mod's settings, the choices under "Haul urgently, when they die" are greyed out.
 20. **Downed prey left to die.** The setting "Let a downed prey die from blood loss" is turned on. No hunter comes to kill the prey, which is already downed. Right-click it with a hunter selected: its hunt is unavailable, because it "will die in about 1 hour". One hour later it dies from blood loss, and its corpse is not forbidden.
 21. **Downed prey not bleeding.** As test 20, but the prey is not bleeding, so blood loss would never kill it: a hunter comes to finish it off.
+22. **Downed prey not left to die.** As test 20, but the setting is turned off, as it is by default: a hunter comes to finish off the prey as in the vanilla game, although it would die from blood loss in 1 hour.
 
 Tests 12 and 14 to 18 need Allow Tool. They check the setting "Haul urgently, when they die", which each of them changes. When a corpse is not marked, a colonist may still haul it, as in the vanilla game: look at the mark, not at the hauling.
 
