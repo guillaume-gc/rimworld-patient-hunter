@@ -45,3 +45,5 @@ Tested with RimWorld 1.7.5041, Yayo's Combat 3 1.7.1 and Combat Extended.
 | 24. Prey without blood loss | ✅ | ✅ |
 | 25. Insectoid hauled urgently | not run | not run |
 | 26. Other faction: hauled urgently | not run | not run |
+| 27. Prioritized hunt stops | not run | not run |
+| 28. Force hunt, then downed | not run | not run |

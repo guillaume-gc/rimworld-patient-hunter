@@ -35,7 +35,7 @@
   <SmartHunter.TestTools.Open.Tooltip>Ouvre une fenêtre qui prépare des situations pour tester le mod.\n\nCe bouton n'est affiché que si le mode développement est activé.</SmartHunter.TestTools.Open.Tooltip>
   <SmartHunter.TestTools.NeedGame>Chargez une partie pour utiliser les outils de test.</SmartHunter.TestTools.NeedGame>
   <SmartHunter.TestTools.Warning>Les outils de test modifient la partie en cours de façon irréversible : ils retirent tous les animaux sauvages de la carte, changent les armes et les compétences de vos colons, et bien plus encore.\n\nSauvegardez d'abord votre partie, ou utilisez une colonie de test.\n\nOuvrir les outils de test ?</SmartHunter.TestTools.Warning>
-  <SmartHunter.TestTools.Description>Chaque test se lance avec un seul bouton et montre son résultat en quelques secondes : comparez-le avec le résultat attendu affiché plus bas, puis lancez le suivant. Lancer un test réinitialise tout, retire les animaux sauvages de la carte, soigne et calme les colons, remet l'heure à 6 h du matin et arrête le test précédent.</SmartHunter.TestTools.Description>
+  <SmartHunter.TestTools.Description>Chaque test se lance avec un seul bouton et montre son résultat en quelques secondes : comparez-le avec le résultat attendu affiché plus bas, puis lancez le suivant. Lancer un test réinitialise tout, retire les animaux sauvages de la carte, soigne et calme les colons, remet l'heure à 6 h du matin et arrête le test précédent. Les tests utilisent leurs propres réglages : les vôtres ne changent pas, et s'appliquent à nouveau une fois cette fenêtre fermée.</SmartHunter.TestTools.Description>
   <SmartHunter.TestTools.Reset>Tout réinitialiser</SmartHunter.TestTools.Reset>
   <SmartHunter.TestTools.BackToSettings>Retour aux réglages</SmartHunter.TestTools.BackToSettings>
   <SmartHunter.TestTools.SpawnPeaceful>Créer une proie pacifique</SmartHunter.TestTools.SpawnPeaceful>
@@ -68,7 +68,7 @@
   <SmartHunter.Test.Threshold>8. Seuil</SmartHunter.Test.Threshold>
   <SmartHunter.Test.Threshold.Expected>Le seuil est maintenant de 0,25 heure : un chasseur chasse la proie, même si elle sera à terre dans 3 heures. Avec le seuil par défaut, elle serait laissée comme dans le test 2.</SmartHunter.Test.Threshold.Expected>
   <SmartHunter.Test.Loading>9. Chargement d'une sauvegarde</SmartHunter.Test.Loading>
-  <SmartHunter.Test.Loading.Expected>Le jeu se met en pause dès qu'un chasseur chasse la proie : sauvegardez, chargez cette sauvegarde, puis enlevez la pause. Le chasseur continue la chasse, puis s'arrête comme dans le test 1. Gardez cette fenêtre ouverte jusqu'à la pause.</SmartHunter.Test.Loading.Expected>
+  <SmartHunter.Test.Loading.Expected>Le jeu se met en pause dès qu'un chasseur chasse la proie : sauvegardez, chargez cette sauvegarde, puis enlevez la pause. Le chasseur continue la chasse, puis s'arrête comme dans le test 1. Gardez cette fenêtre ouverte jusqu'au chargement, et n'ouvrez pas les réglages du mod avant la fin.</SmartHunter.Test.Loading.Expected>
   <SmartHunter.Test.Loading.Save>Sauvegardez maintenant, puis chargez cette sauvegarde.</SmartHunter.Test.Loading.Save>
   <SmartHunter.Test.OutOfAmmunition>10. Plus de munitions</SmartHunter.Test.OutOfAmmunition>
   <SmartHunter.Test.OutOfAmmunition.Expected>Il reste un seul tir aux chasseurs, et le réglage pour laisser une proie qui se vide de son sang est désactivé. Quand un chasseur n'a plus de munitions, la chasse se termine sans erreur dans le journal.</SmartHunter.Test.OutOfAmmunition.Expected>
@@ -104,6 +104,10 @@
   <SmartHunter.Test.HaulInsectoid.Expected>Seuls les insectoïdes sont transportés en urgence. L'un d'eux, hostile à la colonie, meurt tout seul après 1 seconde. Son corps est marqué à transporter en urgence, et un colon le porte au stockage avant tout autre travail.</SmartHunter.Test.HaulInsectoid.Expected>
   <SmartHunter.Test.HaulOtherFactionAnimal>26. Autre faction : en urgence</SmartHunter.Test.HaulOtherFactionAnimal>
   <SmartHunter.Test.HaulOtherFactionAnimal.Expected>Seuls les animaux des autres factions sont transportés en urgence. L'un d'eux meurt tout seul après 1 seconde. Son corps est marqué à transporter en urgence, et un colon le porte au stockage avant tout autre travail.</SmartHunter.Test.HaulOtherFactionAnimal.Expected>
+  <SmartHunter.Test.PrioritizedHunt>27. Chasse prioritaire arrêtée</SmartHunter.Test.PrioritizedHunt>
+  <SmartHunter.Test.PrioritizedHunt.Expected>Le jeu est en pause. Clic droit sur la proie avec un chasseur sélectionné : le menu propose de la chasser en priorité, et non de forcer sa chasse. Choisissez-le, puis enlevez la pause : le chasseur tire sur la proie, puis s'arrête comme dans le test 1, même si vous avez donné l'ordre.</SmartHunter.Test.PrioritizedHunt.Expected>
+  <SmartHunter.Test.ForceHuntThenDowned>28. Forcer la chasse, puis à terre</SmartHunter.Test.ForceHuntThenDowned>
+  <SmartHunter.Test.ForceHuntThenDowned.Expected>Laisser mourir une proie à terre est activé. Aucun chasseur ne prend la proie. Clic droit dessus avec un chasseur sélectionné, puis choisissez de forcer sa chasse : la proie se retrouve à terre toute seule une fois la chasse commencée, et le chasseur continue et l'achève. Gardez cette fenêtre ouverte jusque-là.</SmartHunter.Test.ForceHuntThenDowned.Expected>
   <SmartHunter.Test.NeedsIdeology>Nécessite l'extension Ideology.</SmartHunter.Test.NeedsIdeology>
   <SmartHunter.Test.NeedsNoAllowTool>Fonctionne seulement sans Allow Tool : désactivez-le, puis relancez le jeu.</SmartHunter.Test.NeedsNoAllowTool>
   <SmartHunter.Test.NeedsAllowTool>Nécessite Allow Tool.</SmartHunter.Test.NeedsAllowTool>

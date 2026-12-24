@@ -30,7 +30,7 @@ public sealed class HuntingTest(string labelKey, string expectedKey, Func<Map, b
 }
 
 // The tests, in the order of Docs/manual-tests.md. Each one starts just before what it checks, so that its result shows
-// within seconds. They run one at a time, because they share the hunters and the mod's settings.
+// within seconds. They run one at a time, because they share the hunters and the test settings.
 public static class HuntingTests
 {
     private const string MeleeWeapon = "MeleeWeapon_LongSword";
@@ -179,6 +179,20 @@ public static class HuntingTests
 
         UrgentHaulingTest("SmartHunter.Test.HaulOtherFactionAnimal", "SmartHunter.Test.HaulOtherFactionAnimal.Expected",
             AnimalRole.OtherFactionAnimal, UrgentHaulingGroups.OtherFactionAnimals),
+
+        // The player orders the hunt before the prey is left. The same situation as Left, where the hunters start by
+        // themselves.
+        new("SmartHunter.Test.PrioritizedHunt", "SmartHunter.Test.PrioritizedHunt.Expected",
+            map => Begin(map, PreyState.BleedingOut, JustAboveThreshold, waitForOrder: true)),
+
+        // The prey is only hunted once the player forces its hunt. The same situation as DownedDuringHunt, where the hunt
+        // is not forced.
+        new("SmartHunter.Test.ForceHuntThenDowned", "SmartHunter.Test.ForceHuntThenDowned.Expected",
+            map => Begin(map, PreyState.BleedingOut, UnderThreshold, leaveDownedPrey: true))
+        {
+            NextIsDue = ticks => ticks >= TicksBeforeDowned && PreyIsBeingHunted(),
+            Next = () => DownPrey(DeadSoon),
+        },
     ];
 
     private static HuntingTest pendingTest;
@@ -223,8 +237,9 @@ public static class HuntingTests
             UnavailableKey = withAllowTool ? "SmartHunter.Test.NeedsAllowTool" : "SmartHunter.Test.NeedsNoAllowTool",
         };
 
-    // Resets everything, applies the settings of the test, spawns its animal and sends the hunters to work. Returns false
-    // when there is no hunter.
+    // Resets everything, applies the settings of the test, spawns its animal and sends the hunters to work. With
+    // waitForOrder, pauses the game instead, so that the player gives the first order. Returns false when there is no
+    // hunter.
     private static bool Begin(
         Map map,
         PreyState state,
@@ -238,7 +253,8 @@ public static class HuntingTests
         bool leaveDownedPrey = SmartHunterSettings.DefaultLeaveDownedPrey,
         AnimalRole role = AnimalRole.DesignatedPrey,
         UrgentHaulingGroups urgentHaulingGroups = SmartHunterSettings.DefaultUrgentHaulingGroups,
-        string kindName = null)
+        string kindName = null,
+        bool waitForOrder = false)
     {
         if (!Reset(map, weapon))
         {
@@ -258,8 +274,19 @@ public static class HuntingTests
         SmartHunterMod.Settings.LeaveBleedingPrey = leaveBleedingPrey;
         SmartHunterMod.Settings.LeaveDownedPrey = leaveDownedPrey;
         SmartHunterMod.Settings.UrgentHaulingGroups = urgentHaulingGroups;
+        if (waitForOrder)
+        {
+            // Before the prey is there: a hunter who is no longer drafted looks for work at once, and would hunt it.
+            Undraft(map);
+            Find.TickManager.Pause();
+        }
+
         SpawnAnimalNearHunters(map, state, temper, hoursLeft, role, kindName);
-        SendHunters(map);
+        if (!waitForOrder)
+        {
+            SendHunters(map);
+        }
+
         return true;
     }
 }

@@ -75,8 +75,8 @@ public static class HuntingTestTools
     }
 
     // Removes what could keep a test from running: what the tools added, the wild animals, the time of day, and the wounds,
-    // mental states and schedules of the colonists. Then restores the mod's default settings and sets up the hunters.
-    // Returns false, after telling the player why, when there is no hunter.
+    // mental states and schedules of the colonists. Then applies the mod's default settings, without changing the
+    // player's, and sets up the hunters. Returns false, after telling the player why, when there is no hunter.
     public static bool Reset(Map map, string weaponForAll = null, bool showResult = false)
     {
         foreach (Pawn animal in SpawnedAnimals)
@@ -104,7 +104,7 @@ public static class HuntingTestTools
             }
         }
 
-        SmartHunterMod.Settings.RestoreDefaults();
+        SmartHunterMod.UseTestSettings();
         return SetUpHunters(map, weaponForAll, showResult);
     }
 
@@ -128,8 +128,9 @@ public static class HuntingTestTools
         SpawnAnimal(map, cellNearHunter, state, temper, hoursLeft, role, kindName);
     }
 
-    // Spawns an animal of the given kind, or else an insectoid for this role, an elk when peaceful, or a muffalo. hoursLeft is only used for an animal that is bleeding out:
-    // the time until it is downed, or until it dies when it is already downed.
+    // Spawns an animal of the given kind, or else an insectoid for this role, an elk when peaceful, or a muffalo.
+    // hoursLeft is only used for an animal that is bleeding out: the time until it is downed, or until it dies when it is
+    // already downed.
     public static void SpawnAnimal(
         Map map,
         IntVec3 cell,
@@ -298,6 +299,18 @@ public static class HuntingTestTools
         Pawn prey = SpawnedAnimals.LastOrDefault();
         return IsInCurrentGame(prey) && prey.Spawned && Hunters(prey.Map).Any(hunter =>
             hunter.CurJobDef == JobDefOf.Hunt && hunter.CurJob.targetA.Thing == prey);
+    }
+
+    // A drafted hunter cannot be ordered to hunt.
+    public static void Undraft(Map map)
+    {
+        foreach (Pawn hunter in Hunters(map).ToList())
+        {
+            if (hunter.Drafted)
+            {
+                hunter.drafter.Drafted = false;
+            }
+        }
     }
 
     // Interrupts what the hunters are doing, and gives the last spawned prey to the first one allowed to hunt it. Left to

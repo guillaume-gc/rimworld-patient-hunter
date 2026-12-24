@@ -13,17 +13,32 @@ public class SmartHunterMod : Mod
     private const float ThresholdHoursStep = 0.25f;
     private const float GroupIndent = 12f;
 
-    public static SmartHunterSettings Settings { get; private set; }
+    // The player's settings, which the game saves.
+    private static SmartHunterSettings playerSettings;
+
+    // The settings of the test tools, never saved. Null when they are not used.
+    private static SmartHunterSettings testSettings;
+
+    // The settings that apply now: the only way to read them.
+    public static SmartHunterSettings Settings => testSettings ?? playerSettings;
 
     public SmartHunterMod(ModContentPack content) : base(content)
     {
-        Settings = GetSettings<SmartHunterSettings>();
+        playerSettings = GetSettings<SmartHunterSettings>();
     }
+
+    // Replaces the settings that apply with the default ones, for the test tools to change, until DropTestSettings.
+    internal static void UseTestSettings() => testSettings = new SmartHunterSettings();
+
+    internal static void DropTestSettings() => testSettings = null;
 
     public override string SettingsCategory() => "SmartHunter.SettingsCategory".Translate();
 
     public override void DoSettingsWindowContents(Rect inRect)
     {
+        // This window shows and changes the player's settings, not those of a test.
+        TestToolsWindow.EndTest();
+
         var listing = new Listing_Standard();
         listing.Begin(inRect);
 

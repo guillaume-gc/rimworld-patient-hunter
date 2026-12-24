@@ -12,15 +12,14 @@ public class TestToolsWindow : Window
 
     private const float ColumnGap = 10f;
 
-    // The last started test, or null. Static, so that its expected result is still shown when the window is reopened, or
-    // after loading a save.
+    // The last started test, or null.
     private static HuntingTest currentTest;
 
     // The game in which the player accepted the warning. Loading a save creates another one. A weak reference, so that
     // a game that is no longer played can be freed from memory.
     private static readonly System.WeakReference<Game> WarnedGame = new(null);
 
-    public override Vector2 InitialSize => new(640f, 848f);
+    public override Vector2 InitialSize => new(640f, 908f);
 
     // Null outside a game with a map.
     private static Map CurrentMap => Current.ProgramState == ProgramState.Playing ? Find.CurrentMap : null;
@@ -33,6 +32,10 @@ public class TestToolsWindow : Window
         forcePause = false;
         absorbInputAroundWindow = false;
         closeOnClickedOutside = false;
+
+        // Closing the window ends the test: only its close button does it, not a key pressed to open the game's menu.
+        closeOnCancel = false;
+        closeOnAccept = false;
         preventCameraMotion = false;
     }
 
@@ -125,6 +128,22 @@ public class TestToolsWindow : Window
         }
     }
 
+    // Not called when a save is loaded, which removes every window at once: the test settings still apply then, as the
+    // test about loading a save needs.
+    public override void PostClose()
+    {
+        base.PostClose();
+        EndTest();
+    }
+
+    // Forgets the running test, and applies the player's settings again.
+    internal static void EndTest()
+    {
+        currentTest = null;
+        HuntingTests.Cancel();
+        SmartHunterMod.DropTestSettings();
+    }
+
     // Closes the menus, so that the map is visible, and opens the window. The settings window is opened from the
     // options window, itself opened from the in-game menu.
     private static void Open()
@@ -139,8 +158,7 @@ public class TestToolsWindow : Window
         Find.WindowStack.Add(new TestToolsWindow());
     }
 
-    // Replaces this window with the mod's settings, which pause the game. A running test goes on once the test tools are
-    // opened again.
+    // Replaces this window with the mod's settings, which pause the game. This ends the running test.
     private void BackToSettings()
     {
         Close(doCloseSound: false);

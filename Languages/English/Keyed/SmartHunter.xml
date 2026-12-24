@@ -35,7 +35,7 @@
   <SmartHunter.TestTools.Open.Tooltip>Opens a window that sets up situations to test the mod.\n\nThis button is only shown when development mode is on.</SmartHunter.TestTools.Open.Tooltip>
   <SmartHunter.TestTools.NeedGame>Load a game to use the test tools.</SmartHunter.TestTools.NeedGame>
   <SmartHunter.TestTools.Warning>The test tools change the current game in ways that cannot be undone: they remove every wild animal from the map, change the weapons and skills of your colonists, and much more.\n\nSave your game first, or use a test colony.\n\nOpen the test tools?</SmartHunter.TestTools.Warning>
-  <SmartHunter.TestTools.Description>Each test runs with one button, and shows its result within seconds: compare it with the expected result shown below, then start the next one. Starting a test resets everything, removes the wild animals from the map, heals and calms colonists, sets the time to 6 in the morning and ends the previous test.</SmartHunter.TestTools.Description>
+  <SmartHunter.TestTools.Description>Each test runs with one button, and shows its result within seconds: compare it with the expected result shown below, then start the next one. Starting a test resets everything, removes the wild animals from the map, heals and calms colonists, sets the time to 6 in the morning and ends the previous test. Tests use their own settings: yours do not change, and apply again once this window is closed.</SmartHunter.TestTools.Description>
   <SmartHunter.TestTools.Reset>Reset everything</SmartHunter.TestTools.Reset>
   <SmartHunter.TestTools.BackToSettings>Back to the settings</SmartHunter.TestTools.BackToSettings>
   <SmartHunter.TestTools.SpawnPeaceful>Spawn a peaceful prey</SmartHunter.TestTools.SpawnPeaceful>
@@ -68,7 +68,7 @@
   <SmartHunter.Test.Threshold>8. Threshold</SmartHunter.Test.Threshold>
   <SmartHunter.Test.Threshold.Expected>The threshold is now 0.25 hours: a hunter hunts the prey, although it will be downed in 3 hours. With the default threshold, it would be left as in test 2.</SmartHunter.Test.Threshold.Expected>
   <SmartHunter.Test.Loading>9. Loading a save</SmartHunter.Test.Loading>
-  <SmartHunter.Test.Loading.Expected>The game pauses as soon as a hunter hunts the prey: save, load that save, then unpause. The hunter goes on hunting, then stops as in test 1. Keep this window open until the pause.</SmartHunter.Test.Loading.Expected>
+  <SmartHunter.Test.Loading.Expected>The game pauses as soon as a hunter hunts the prey: save, load that save, then unpause. The hunter goes on hunting, then stops as in test 1. Keep this window open until you load the save, and do not open the mod's settings before the end.</SmartHunter.Test.Loading.Expected>
   <SmartHunter.Test.Loading.Save>Save now, then load that save.</SmartHunter.Test.Loading.Save>
   <SmartHunter.Test.OutOfAmmunition>10. Out of ammunition</SmartHunter.Test.OutOfAmmunition>
   <SmartHunter.Test.OutOfAmmunition.Expected>The hunters have one shot left, and the setting to leave a prey that is bleeding out is off. When a hunter has no ammunition left, the hunt ends without an error in the log.</SmartHunter.Test.OutOfAmmunition.Expected>
@@ -104,6 +104,10 @@
   <SmartHunter.Test.HaulInsectoid.Expected>Only insectoids are hauled urgently. One of them, hostile to the colony, dies by itself after 1 second. Its corpse is marked to be hauled urgently, and a colonist carries it to storage before other work.</SmartHunter.Test.HaulInsectoid.Expected>
   <SmartHunter.Test.HaulOtherFactionAnimal>26. Other faction: hauled urgently</SmartHunter.Test.HaulOtherFactionAnimal>
   <SmartHunter.Test.HaulOtherFactionAnimal.Expected>Only animals of other factions are hauled urgently. One of them dies by itself after 1 second. Its corpse is marked to be hauled urgently, and a colonist carries it to storage before other work.</SmartHunter.Test.HaulOtherFactionAnimal.Expected>
+  <SmartHunter.Test.PrioritizedHunt>27. Prioritized hunt stops</SmartHunter.Test.PrioritizedHunt>
+  <SmartHunter.Test.PrioritizedHunt.Expected>The game is paused. Right-click the prey with a hunter selected: the menu offers to prioritize hunting it, not to force its hunt. Choose it, then unpause: the hunter shoots the prey, then stops as in test 1, although you gave the order.</SmartHunter.Test.PrioritizedHunt.Expected>
+  <SmartHunter.Test.ForceHuntThenDowned>28. Force hunt, then downed</SmartHunter.Test.ForceHuntThenDowned>
+  <SmartHunter.Test.ForceHuntThenDowned.Expected>Letting a downed prey die is turned on. No hunter takes the prey. Right-click it with a hunter selected, and choose to force its hunt: the prey is downed by itself once the hunt starts, and the hunter goes on and finishes it off. Keep this window open until then.</SmartHunter.Test.ForceHuntThenDowned.Expected>
   <SmartHunter.Test.NeedsIdeology>Needs the Ideology expansion.</SmartHunter.Test.NeedsIdeology>
   <SmartHunter.Test.NeedsNoAllowTool>Only runs without Allow Tool: disable it, then restart the game.</SmartHunter.Test.NeedsNoAllowTool>
   <SmartHunter.Test.NeedsAllowTool>Needs Allow Tool.</SmartHunter.Test.NeedsAllowTool>
