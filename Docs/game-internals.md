@@ -61,7 +61,9 @@ A colonist who is not drafted reacts to hostile creatures according to its hosti
 
 ### Turning manhunter when hurt
 
-Each time a wild animal is hurt by a colonist, it can turn manhunter. The base chance is `manhunterOnDamageChance` in its race: 0.1 for a muffalo, and 0, the default, for an elk. It is multiplied by the difficulty's factor, by up to 3 when the shooter is close, and lowered by the shooter's hunting stealth. An animal whose base chance is 0 therefore never turns manhunter this way, unless it has scaria, which adds 0.5.
+Each time a wild animal is hurt by a colonist, it can turn manhunter. The base chance is `manhunterOnDamageChance` in its race: 0.1 for a muffalo, and 0, the default, for an elk. It is multiplied by the difficulty's factor and by 3, and lowered by the shooter's hunting stealth. The factor of 3 is meant to fall to 1 as the shooter gets farther, but the game does not give the distance when it rolls the chance, so it always applies. The hunting stealth grows with the shooting and animals skills multiplied together, up to 90%: it is 0 when either skill is 0. An animal whose base chance is 0 therefore never turns manhunter this way, unless it has scaria, which adds 0.5.
+
+Half of the time, animals of the same herd nearby turn manhunter too. Every one of these mental states is started without being forced, so the game first asks `MentalStateHandler.MentalBreaksBlocked`, and does nothing when it returns true. The test tools patch it for neutralized prey.
 
 ### Fleeing and leaving the map
 
