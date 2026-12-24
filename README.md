@@ -4,7 +4,7 @@ Makes hunting in RimWorld smarter. Each feature can be turned off in the setting
 
 - **Leave a prey that is bleeding out.** In the vanilla game, a hunter keeps shooting a prey until it is downed or dead, even when its wounds are already enough to down it. With this mod, hunters stop shooting a prey once it is losing enough blood to be downed soon, and move on to another prey or to other work. This saves time, and ammunition with a mod such as Combat Extended or Yayo's Combat 3.
 - **Let a downed prey die from blood loss.** Off by default. Hunters do not come back to kill a downed prey when its wounds are enough to kill it.
-- **Haul corpses urgently.** With the [Allow Tool](https://steamcommunity.com/sharedfiles/filedetails/?id=761421485) mod, the corpses of animals are hauled before other work, so they are less likely to rot where they died.
+- **Haul corpses urgently.** With the [Allow Tool](https://steamcommunity.com/sharedfiles/filedetails/?id=761421485) mod, the corpses of animals are hauled before other work, so they are less likely to rot where they died. This is more useful with this mod, since more animals die from bleeding, without a hunter to pick them up.
 
 ## Compatibility
 
@@ -92,7 +92,7 @@ They are in Options > Mod options > Smart Hunter.
 
 | Setting | Default | Effect |
 |---|---|---|
-| Leave a prey that is bleeding out | On | When off, hunters hunt every prey as in the vanilla game. |
+| Leave a prey that is bleeding out | On | When off, hunters shoot every prey until it is downed or dead, as in the vanilla game. |
 | Threshold | 6 in-game hours | A prey is left when its estimated time is below this value. A higher value makes hunters stop earlier. |
 | Also take into account when the prey is downed | On | When off, the time is estimated until the prey dies from blood loss instead, so hunters shoot longer. |
 | Let a downed prey die from blood loss | Off | When on, hunters do not kill a downed prey that blood loss is expected to kill. |
@@ -100,7 +100,7 @@ They are in Options > Mod options > Smart Hunter.
 
 ## Known issues
 
-- A prey that is left can leave the map before it is downed. It is then lost, as in the vanilla game when a wounded animal escapes. A lower threshold makes this less likely, because hunters shoot longer.
+- A wounded prey can leave the map before it is downed, although this was rare in tests. It is then lost, as in the vanilla game when a wounded animal escapes. A lower threshold makes this less likely, because hunters shoot longer.
 - With Allow Tool, a corpse to haul urgently is also allowed, even far from the colony: colonists can go and get it in a dangerous place, during a raid or an infestation for example. Choosing only prey designated for hunting avoids most of these trips.
 - With Allow Tool, its alert about missing storage is shown when no storage accepts these corpses.
 
