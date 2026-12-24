@@ -2,6 +2,17 @@
 
 What changes for players in each version. [CONTRIBUTING.md](CONTRIBUTING.md) says how to write it.
 
+## 1.2.0
+
+### Added
+
+- You can now order the hunt of a prey that hunters leave: right-click it with a hunter selected, and choose "Hunt anyway". The hunter then hunts it until it is dead, even if it is bleeding out. The menu still says in about how long the prey will be downed or die.
+
+### Fixed
+
+- Creatures that bleed but never die from it, such as dryads, are now hunted as in the vanilla game. Before, hunters could leave them for days, waiting for a death that never came.
+- The right-click menu no longer says that a prey will be downed or die "in about 0 hours": under one hour, it says "in less than 1 hour".
+
 ## 1.1.2
 
 ### Fixed
