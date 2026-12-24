@@ -1,4 +1,4 @@
-Makes hunting smarter with configuration quality of life improvements. Compatible with vanilla hunter, Combat Extended or Yayo's Combat 3. 
+Makes hunting smarter with configuration quality of life improvements. Compatible with vanilla, Combat Extended or Yayo's Combat 3. 
 
 [h2]Leave a prey that is bleeding out[/h2]
 In the vanilla game, hunters keep shooting a prey even when its wounds are already enough to down it.
@@ -8,7 +8,7 @@ With this mod, they stop once the prey is losing enough blood to be downed soon 
 Hunters will still fight to the death if a prey goes manhunter.
 
 [h2]Haul corpses urgently[/h2]
-With Allow Tool, the corpses of animals are hauled before other work, so they are less likely to rot where they died. You can choose which animals this applies to.
+With Allow Tool, the corpses of animals are hauled before other work, so they are less likely to rot where they died without a hunter to pick them up. You can choose which animals this applies to.
 
 [h2]Compatibility[/h2]
 [list]
