@@ -2,6 +2,14 @@
 
 What changes for players in each version. [CONTRIBUTING.md](CONTRIBUTING.md) says how to write it.
 
+## 1.0.0
+
+First stable version. Hunting and hauling work as in 0.4.5, and your saves and settings are kept.
+
+### Changed
+
+- The mod has a new preview image in the mod list.
+
 ## 0.4.5
 
 ### Changed
