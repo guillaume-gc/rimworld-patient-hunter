@@ -42,6 +42,7 @@ public static class HuntingTestTools
         BleedingOut,
         MinorBleeding,
         Downed,
+        DownedBleedingOut,
     }
 
     // How the spawned animal reacts to being hunted.
@@ -107,7 +108,7 @@ public static class HuntingTestTools
 
     // Spawns an animal near a hunter.
     public static void SpawnAnimalNearHunters(
-        Map map, PreyState state, PreyTemper temper, float hoursUntilDowned, AnimalRole role)
+        Map map, PreyState state, PreyTemper temper, float hoursLeft, AnimalRole role)
     {
         Pawn nearbyHunter = Hunters(map).FirstOrDefault();
         IntVec3 root = nearbyHunter?.Position ?? map.Center;
@@ -119,16 +120,17 @@ public static class HuntingTestTools
             cellNearHunter = root;
         }
 
-        SpawnAnimal(map, cellNearHunter, state, temper, hoursUntilDowned, role);
+        SpawnAnimal(map, cellNearHunter, state, temper, hoursLeft, role);
     }
 
-    // Spawns an elk when peaceful, or else a muffalo. hoursUntilDowned is only used for an animal that is bleeding out.
+    // Spawns an elk when peaceful, or else a muffalo. hoursLeft is only used for an animal that is bleeding out:
+    // the time until it is downed, or until it dies when it is already downed.
     public static void SpawnAnimal(
         Map map,
         IntVec3 cell,
         PreyState state,
         PreyTemper temper,
-        float hoursUntilDowned = 0f,
+        float hoursLeft = 0f,
         AnimalRole role = AnimalRole.DesignatedPrey)
     {
         if (!cell.InBounds(map))
@@ -146,13 +148,20 @@ public static class HuntingTestTools
         switch (state)
         {
             case PreyState.BleedingOut:
-                MakeBleedOut(animal, hoursUntilDowned);
+                MakeBleedOut(animal, HuntingRules.MinBloodLossToDown, hoursLeft);
                 break;
             case PreyState.MinorBleeding:
                 Bleed(animal, MinorBleedRate);
                 break;
             case PreyState.Downed:
                 HealthUtility.DamageUntilDowned(animal, allowBleedingWounds: false);
+                break;
+            case PreyState.DownedBleedingOut:
+                // Downed by its blood loss alone. An animal can die at random when it is downed: this flag of the game
+                // prevents it.
+                animal.health.forceDowned = true;
+                MakeBleedOut(animal, HuntingRules.LethalBloodLoss, hoursLeft);
+                animal.health.forceDowned = false;
                 break;
         }
 
@@ -457,13 +466,13 @@ public static class HuntingTestTools
         }
     }
 
-    // Bleeds fast, with enough blood loss to be downed in the given time.
-    private static void MakeBleedOut(Pawn prey, float hoursUntilDowned)
+    // Bleeds fast, with enough blood loss to reach the target in the given time.
+    private static void MakeBleedOut(Pawn prey, float targetBloodLoss, float hoursLeft)
     {
         float bleedRate = Bleed(prey, FastBleedRate);
-        float daysUntilDowned = hoursUntilDowned / GenDate.HoursPerDay;
-        float bloodLossLeft = bleedRate * daysUntilDowned;
-        float currentBloodLoss = HuntingRules.MinBloodLossToDown - bloodLossLeft;
+        float daysLeft = hoursLeft / GenDate.HoursPerDay;
+        float bloodLossLeft = bleedRate * daysLeft;
+        float currentBloodLoss = targetBloodLoss - bloodLossLeft;
         if (currentBloodLoss > 0f)
         {
             Hediff hediff = HediffMaker.MakeHediff(HediffDefOf.BloodLoss, prey);

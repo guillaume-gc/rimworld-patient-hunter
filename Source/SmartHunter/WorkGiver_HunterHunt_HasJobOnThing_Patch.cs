@@ -5,7 +5,7 @@ using Verse.AI;
 
 namespace SmartHunter;
 
-// Keeps hunters away from a prey that is bleeding out. The prey keeps its hunting designation, so its corpse is
+// Keeps hunters away from a prey that is left. The prey keeps its hunting designation, so its corpse is
 // not forbidden to haulers when it dies. Combat Extended's work giver inherits this method without overriding it.
 [HarmonyPatch(typeof(WorkGiver_HunterHunt), nameof(WorkGiver_HunterHunt.HasJobOnThing))]
 public static class WorkGiver_HunterHunt_HasJobOnThing_Patch
@@ -17,7 +17,7 @@ public static class WorkGiver_HunterHunt_HasJobOnThing_Patch
         var prey = t as Pawn;
         ref bool canHunt = ref __result;
 
-        if (canHunt && HuntingRules.ShouldLeaveToBleedOut(prey, hunter))
+        if (canHunt && HuntingRules.ShouldLeave(prey, hunter))
         {
             canHunt = false;
 
@@ -25,7 +25,7 @@ public static class WorkGiver_HunterHunt_HasJobOnThing_Patch
             // hunters look for work on their own, which happens much more often.
             if (forced)
             {
-                JobFailReason.Is(HuntingRules.BleedingOutReason(prey));
+                JobFailReason.Is(HuntingRules.LeaveReason(prey));
             }
         }
     }

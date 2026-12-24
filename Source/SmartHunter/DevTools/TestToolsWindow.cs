@@ -20,7 +20,7 @@ public class TestToolsWindow : Window
     // a game that is no longer played can be freed from memory.
     private static readonly System.WeakReference<Game> WarnedGame = new(null);
 
-    public override Vector2 InitialSize => new(640f, 816f);
+    public override Vector2 InitialSize => new(640f, 848f);
 
     // Null outside a game with a map.
     private static Map CurrentMap => Current.ProgramState == ProgramState.Playing ? Find.CurrentMap : null;

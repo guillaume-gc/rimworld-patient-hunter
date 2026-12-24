@@ -38,3 +38,5 @@ Tested with RimWorld 1.7.5041, Yayo's Combat 3 1.7.1 and Combat Extended.
 | 17. Colony animal hauled urgently | ✅ | ✅ |
 | 18. Colony animal not hauled urgently | ✅ | ✅ |
 | 19. No urgent hauling without Allow Tool | ✅ | ✅ |
+| 20. Downed prey left to die | not run | not run |
+| 21. Downed prey not bleeding | not run | not run |

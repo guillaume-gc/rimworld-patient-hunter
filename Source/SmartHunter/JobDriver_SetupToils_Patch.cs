@@ -26,7 +26,7 @@ public static class JobDriver_SetupToils_Patch
             // Target A stays the prey's pawn until the hunter picks up the corpse. A dead prey is never left, so the
             // hunter goes on and collects it as usual.
             var prey = driver.job.GetTarget(TargetIndex.A).Thing as Pawn;
-            return HuntingRules.ShouldLeaveToBleedOut(prey, driver.pawn) ? JobCondition.Succeeded : JobCondition.Ongoing;
+            return HuntingRules.ShouldLeave(prey, driver.pawn) ? JobCondition.Succeeded : JobCondition.Ongoing;
         });
     }
 }

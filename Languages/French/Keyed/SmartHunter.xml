@@ -9,6 +9,8 @@
   <SmartHunter.ThresholdUntilDeath>Ne plus chasser une proie qui devrait mourir de sa perte de sang en moins de {0} heures de jeu</SmartHunter.ThresholdUntilDeath>
   <SmartHunter.CountDowned>Prendre aussi en compte la mise à terre de la proie</SmartHunter.CountDowned>
   <SmartHunter.CountDowned.Tooltip>Coché : les chasseurs s'arrêtent quand la perte de sang devrait mettre la proie à terre dans le délai ci-dessus. Ils reviennent l'achever une fois à terre.\n\nDécoché : seule la mort de la proie compte. Les chasseurs tirent plus longtemps et utilisent plus de munitions, car une proie est à terre bien avant de mourir.</SmartHunter.CountDowned.Tooltip>
+  <SmartHunter.LeaveDownedPrey>Laisser une proie à terre mourir de sa perte de sang</SmartHunter.LeaveDownedPrey>
+  <SmartHunter.LeaveDownedPrey.Tooltip>Coché : les chasseurs n'achèvent pas une proie à terre qui devrait mourir de sa perte de sang. Ils achèvent quand même celle qui ne saigne pas assez pour en mourir.\n\nDécoché : les chasseurs viennent achever toutes les proies à terre, comme dans le jeu de base.</SmartHunter.LeaveDownedPrey.Tooltip>
   <!-- Greyed out without Allow Tool. -->
   <SmartHunter.UrgentHauling.NeedsAllowTool>Le transport urgent des cadavres nécessite le mod Allow Tool, qui n'est pas activé. Les choix ci-dessous n'ont aucun effet sans lui.</SmartHunter.UrgentHauling.NeedsAllowTool>
   <SmartHunter.UrgentHauling>Transporter en urgence, à leur mort :</SmartHunter.UrgentHauling>
@@ -82,6 +84,10 @@
   <SmartHunter.Test.ColonyAnimalNotHauled.Expected>Tous les animaux sauf ceux de la colonie sont transportés en urgence. Un animal de la colonie meurt tout seul après 1 seconde. Son corps n'est pas marqué à transporter en urgence.</SmartHunter.Test.ColonyAnimalNotHauled.Expected>
   <SmartHunter.Test.WithoutAllowTool>19. Pas d'urgence sans Allow Tool</SmartHunter.Test.WithoutAllowTool>
   <SmartHunter.Test.WithoutAllowTool.Expected>Tous les animaux sont réglés pour être transportés en urgence, mais Allow Tool n'est pas activé. Un animal sauvage meurt tout seul après 1 seconde. Rien d'autre ne se passe : son corps n'est pas marqué, il est transporté ou laissé comme dans le jeu de base, et le journal ne contient aucune erreur.</SmartHunter.Test.WithoutAllowTool.Expected>
+  <SmartHunter.Test.DownedLeft>20. Proie à terre laissée mourir</SmartHunter.Test.DownedLeft>
+  <SmartHunter.Test.DownedLeft.Expected>Laisser mourir une proie à terre est activé. Aucun chasseur ne vient achever la proie, qui est déjà à terre. Clic droit dessus avec un chasseur sélectionné : sa chasse est indisponible, car elle « mourra dans environ 1 heure ». Une heure plus tard, elle meurt de sa perte de sang, et son corps n'est pas interdit.</SmartHunter.Test.DownedLeft.Expected>
+  <SmartHunter.Test.DownedNotBleeding>21. Proie à terre qui ne saigne pas</SmartHunter.Test.DownedNotBleeding>
+  <SmartHunter.Test.DownedNotBleeding.Expected>Laisser mourir une proie à terre est activé, mais celle-ci ne saigne pas, donc sa perte de sang ne la tuerait jamais : un chasseur vient l'achever.</SmartHunter.Test.DownedNotBleeding.Expected>
   <SmartHunter.Test.NeedsNoAllowTool>Fonctionne seulement sans Allow Tool : désactivez-le, puis relancez le jeu.</SmartHunter.Test.NeedsNoAllowTool>
   <SmartHunter.Test.NeedsAllowTool>Nécessite Allow Tool.</SmartHunter.Test.NeedsAllowTool>
   <SmartHunter.Test.NeedsCombatExtended>Nécessite Combat Extended.</SmartHunter.Test.NeedsCombatExtended>

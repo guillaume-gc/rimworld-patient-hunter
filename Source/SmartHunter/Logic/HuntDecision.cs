@@ -18,6 +18,9 @@ public interface IHuntSituation
     // Until the prey is downed or dies, depending on the settings.
     int TicksLeft { get; }
 
+    // Until the prey dies from blood loss, whatever the settings, or int.MaxValue for never.
+    int TicksUntilDeath { get; }
+
     // The most expensive member: read last.
     bool PreyIsHostileToHunter { get; }
 }
@@ -37,4 +40,11 @@ public static class HuntDecision
 
         return situation.TicksLeft < thresholdTicks && !situation.PreyIsHostileToHunter;
     }
+
+    // True when the hunter should let a downed prey die from blood loss instead of killing it. A prey that blood loss is
+    // not expected to kill is still killed: it would stay downed until it recovers or starves. The hunter's weapon and
+    // the prey's hostility do not matter: a downed prey is no threat, and is usually killed without ammunition.
+    public static bool ShouldLeaveDownedPrey<TSituation>(TSituation situation)
+        where TSituation : IHuntSituation =>
+        !situation.PreyIsGone && situation.PreyIsDowned && situation.TicksUntilDeath != int.MaxValue;
 }

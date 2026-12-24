@@ -37,6 +37,10 @@ public class SmartHunterMod : Mod
 
         listing.GapLine();
 
+        listing.CheckboxLabeled("SmartHunter.LeaveDownedPrey".Translate(), ref Settings.LeaveDownedPrey,
+            "SmartHunter.LeaveDownedPrey.Tooltip".Translate());
+        listing.GapLine();
+
         DoUrgentHaulingSettings(listing);
         listing.GapLine();
 

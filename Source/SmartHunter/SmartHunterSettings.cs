@@ -12,6 +12,7 @@ public class SmartHunterSettings : ModSettings
     public const int MinThresholdTicks = GenDate.TicksPerHour / 4;
     public const int MaxThresholdTicks = 12 * GenDate.TicksPerHour;
     public const bool DefaultCountDowned = true;
+    public const bool DefaultLeaveDownedPrey = false;
     public const UrgentHaulingScope DefaultUrgentHaulingScope = UrgentHaulingScope.AllAnimals;
 
     // Leave a prey that is bleeding out. When off, prey are hunted as in the vanilla game, and the next two settings have no
@@ -24,6 +25,9 @@ public class SmartHunterSettings : ModSettings
     // Compare the threshold with the time until the prey is downed. When off, only the time until it dies counts.
     public bool CountDowned = DefaultCountDowned;
 
+    // Let a downed prey die from blood loss instead of killing it. Independent of the settings above.
+    public bool LeaveDownedPrey = DefaultLeaveDownedPrey;
+
     // With Allow Tool, whose corpses are hauled urgently.
     public UrgentHaulingScope UrgentHaulingScope = DefaultUrgentHaulingScope;
 
@@ -32,6 +36,7 @@ public class SmartHunterSettings : ModSettings
         LeaveBleedingPrey = DefaultLeaveBleedingPrey;
         ThresholdTicks = DefaultThresholdTicks;
         CountDowned = DefaultCountDowned;
+        LeaveDownedPrey = DefaultLeaveDownedPrey;
         UrgentHaulingScope = DefaultUrgentHaulingScope;
     }
 
@@ -41,6 +46,7 @@ public class SmartHunterSettings : ModSettings
         Scribe_Values.Look(ref LeaveBleedingPrey, "leaveBleedingPrey", DefaultLeaveBleedingPrey);
         Scribe_Values.Look(ref ThresholdTicks, "thresholdTicks", DefaultThresholdTicks);
         Scribe_Values.Look(ref CountDowned, "countDowned", DefaultCountDowned);
+        Scribe_Values.Look(ref LeaveDownedPrey, "leaveDownedPrey", DefaultLeaveDownedPrey);
         Scribe_Values.Look(ref UrgentHaulingScope, "urgentHaulingScope", DefaultUrgentHaulingScope);
 
         // The settings file can be edited by hand: keep the loaded value within the slider range.

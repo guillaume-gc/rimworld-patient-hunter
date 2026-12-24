@@ -17,6 +17,7 @@ public class HuntDecisionTests
         public bool PreyNeverLosesConsciousness { get; init; }
         public bool HunterHasRangedWeapon { get; init; } = true;
         public int TicksLeft { get; init; } = ThresholdTicks / 2;
+        public int TicksUntilDeath { get; init; } = ThresholdTicks * 2;
 
         public bool Hostile { get; init; }
         public int HostilityReads { get; private set; }
@@ -39,6 +40,7 @@ public class HuntDecisionTests
         public bool PreyNeverLosesConsciousness => throw new InvalidOperationException();
         public bool HunterHasRangedWeapon => true;
         public int TicksLeft => throw new InvalidOperationException();
+        public int TicksUntilDeath => throw new InvalidOperationException();
         public bool PreyIsHostileToHunter => throw new InvalidOperationException();
     }
 
@@ -109,5 +111,47 @@ public class HuntDecisionTests
         var situation = new FakeSituation { TicksLeft = int.MaxValue, Hostile = true };
         HuntDecision.ShouldLeaveToBleedOut(situation, ThresholdTicks);
         Assert.Equal(0, situation.HostilityReads);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(ThresholdTicks * 2)]
+    [InlineData(int.MaxValue - 1)]
+    public void DownedPreyExpectedToDie_IsLeft(int ticksUntilDeath)
+    {
+        var situation = new FakeSituation { PreyIsDowned = true, TicksUntilDeath = ticksUntilDeath };
+        Assert.True(HuntDecision.ShouldLeaveDownedPrey(situation));
+    }
+
+    [Fact]
+    public void DownedPreyNeverExpectedToDie_IsKilled()
+    {
+        var situation = new FakeSituation { PreyIsDowned = true, TicksUntilDeath = int.MaxValue };
+        Assert.False(HuntDecision.ShouldLeaveDownedPrey(situation));
+    }
+
+    [Fact]
+    public void PreyNotDowned_IsNotLeftAsDownedPrey()
+    {
+        Assert.False(HuntDecision.ShouldLeaveDownedPrey(new FakeSituation()));
+    }
+
+    [Fact]
+    public void GonePrey_IsNotLeftAsDownedPrey()
+    {
+        Assert.False(HuntDecision.ShouldLeaveDownedPrey(new FakeSituation { PreyIsGone = true, PreyIsDowned = true }));
+    }
+
+    [Fact]
+    public void GonePrey_NothingElseIsReadToLeaveDownedPrey()
+    {
+        Assert.False(HuntDecision.ShouldLeaveDownedPrey(new MissingPreySituation()));
+    }
+
+    [Fact]
+    public void DownedPrey_IsLeftWhateverTheWeaponAndHostility()
+    {
+        var situation = new FakeSituation { PreyIsDowned = true, HunterHasRangedWeapon = false, Hostile = true };
+        Assert.True(HuntDecision.ShouldLeaveDownedPrey(situation));
     }
 }

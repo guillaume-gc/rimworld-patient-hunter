@@ -15,7 +15,7 @@ public static class HuntingRules
     internal static readonly float MinBloodLossToDown;
 
     // Blood loss at which any creature dies.
-    private static readonly float LethalBloodLoss;
+    internal static readonly float LethalBloodLoss;
 
     static HuntingRules()
     {
@@ -29,25 +29,30 @@ public static class HuntingRules
         MinBloodLossToDown = BloodLossCalculator.MinBloodLossToDown(stages, LethalBloodLoss);
     }
 
-    // True when the player lets hunters leave a prey, and its time left is under the configured threshold, so hunting it further would only waste
-    // ammunition. See HuntDecision for the exceptions.
-    public static bool ShouldLeaveToBleedOut(Pawn prey, Pawn hunter) =>
-        SmartHunterMod.Settings.LeaveBleedingPrey
-        && HuntDecision.ShouldLeaveToBleedOut(new Situation(prey, hunter), SmartHunterMod.Settings.ThresholdTicks);
+    // True when a setting lets hunters leave this prey: because it is bleeding out, so hunting it further would only waste
+    // ammunition, or because it is downed and blood loss will kill it. See HuntDecision for the exceptions.
+    public static bool ShouldLeave(Pawn prey, Pawn hunter)
+    {
+        SmartHunterSettings settings = SmartHunterMod.Settings;
+        var situation = new Situation(prey, hunter);
+        return (settings.LeaveBleedingPrey && HuntDecision.ShouldLeaveToBleedOut(situation, settings.ThresholdTicks))
+               || (settings.LeaveDownedPrey && HuntDecision.ShouldLeaveDownedPrey(situation));
+    }
 
     // Tells the player why a prey is left: its time left. The game's Health tab only shows the time until death, which
-    // is much longer than the time until it is downed.
-    internal static string BleedingOutReason(Pawn prey)
+    // is much longer than the time until it is downed. For a prey that is already downed, only its death is left to come.
+    internal static string LeaveReason(Pawn prey)
     {
-        string timeLeft = TicksLeft(prey).ToStringTicksToPeriod(allowSeconds: false);
-        string key = SmartHunterMod.Settings.CountDowned
-            ? "SmartHunter.BleedingOut"
-            : "SmartHunter.BleedingOutUntilDeath";
+        bool untilDeath = prey.Downed || !SmartHunterMod.Settings.CountDowned;
+        string timeLeft = TicksLeft(prey, untilDeath).ToStringTicksToPeriod(allowSeconds: false);
+        string key = untilDeath
+            ? "SmartHunter.BleedingOutUntilDeath"
+            : "SmartHunter.BleedingOut";
         return key.Translate(timeLeft);
     }
 
-    // These return the ticks until blood loss downs or kills the prey, or int.MaxValue for never. They are not meant for
-    // a prey that never loses consciousness: HuntDecision excludes it first.
+    // These return the ticks until blood loss downs or kills the prey, or int.MaxValue for never. TicksUntilDowned is not
+    // meant for a prey that never loses consciousness: HuntDecision excludes it first.
     internal static int TicksUntilDowned(Pawn prey) => TicksLeft(prey, untilDeath: false);
 
     internal static int TicksUntilDeath(Pawn prey) => TicksLeft(prey, untilDeath: true);
@@ -95,6 +100,8 @@ public static class HuntingRules
         public bool HunterHasRangedWeapon => hunter.equipment?.Primary?.def.IsRangedWeapon == true;
 
         public int TicksLeft => HuntingRules.TicksLeft(prey);
+
+        public int TicksUntilDeath => HuntingRules.TicksUntilDeath(prey);
 
         public bool PreyIsHostileToHunter => prey.HostileTo(hunter);
     }

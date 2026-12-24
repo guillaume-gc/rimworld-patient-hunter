@@ -41,6 +41,9 @@ public static class HuntingTests
     private const float UnderThreshold = 3f;
     private const float DownedSoon = 1f;
 
+    // Hours until a prey that is already downed dies.
+    private const float DeadSoon = 1f;
+
     // For the test that only counts death: above DownedSoon, so that the prey would be left if being downed counted, but low
     // enough that the wounds of the hunt do not bring its death under the threshold before it is downed.
     private const int UntilDeathThresholdTicks = BloodLossCalculator.TicksPerHour * 3 / 2;
@@ -137,6 +140,12 @@ public static class HuntingTests
         // With the setting that would mark the corpse if Allow Tool was enabled.
         UrgentHaulingTest("SmartHunter.Test.WithoutAllowTool", "SmartHunter.Test.WithoutAllowTool.Expected",
             AnimalRole.WildAnimal, UrgentHaulingScope.AllAnimals, withAllowTool: false),
+
+        new("SmartHunter.Test.DownedLeft", "SmartHunter.Test.DownedLeft.Expected",
+            map => Begin(map, PreyState.DownedBleedingOut, DeadSoon, leaveDownedPrey: true)),
+
+        new("SmartHunter.Test.DownedNotBleeding", "SmartHunter.Test.DownedNotBleeding.Expected",
+            map => Begin(map, PreyState.Downed, leaveDownedPrey: true)),
     ];
 
     private static HuntingTest pendingTest;
@@ -186,13 +195,14 @@ public static class HuntingTests
     private static bool Begin(
         Map map,
         PreyState state,
-        float hoursUntilDowned = 0f,
+        float hoursLeft = 0f,
         PreyTemper temper = PreyTemper.Peaceful,
         string weapon = null,
         bool oneShot = false,
         int thresholdTicks = SmartHunterSettings.DefaultThresholdTicks,
         bool countDowned = SmartHunterSettings.DefaultCountDowned,
         bool leaveBleedingPrey = SmartHunterSettings.DefaultLeaveBleedingPrey,
+        bool leaveDownedPrey = SmartHunterSettings.DefaultLeaveDownedPrey,
         AnimalRole role = AnimalRole.DesignatedPrey,
         UrgentHaulingScope urgentHaulingScope = SmartHunterSettings.DefaultUrgentHaulingScope)
     {
@@ -212,8 +222,9 @@ public static class HuntingTests
         SmartHunterMod.Settings.ThresholdTicks = thresholdTicks;
         SmartHunterMod.Settings.CountDowned = countDowned;
         SmartHunterMod.Settings.LeaveBleedingPrey = leaveBleedingPrey;
+        SmartHunterMod.Settings.LeaveDownedPrey = leaveDownedPrey;
         SmartHunterMod.Settings.UrgentHaulingScope = urgentHaulingScope;
-        SpawnAnimalNearHunters(map, state, temper, hoursUntilDowned, role);
+        SpawnAnimalNearHunters(map, state, temper, hoursLeft, role);
         SendHunters(map);
         return true;
     }

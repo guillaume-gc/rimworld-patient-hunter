@@ -3,6 +3,7 @@
 Makes hunting in RimWorld smarter. Each feature can be turned off in the settings.
 
 - **Leave a prey that is bleeding out.** In the vanilla game, a hunter keeps shooting a prey until it is downed or dead, even when its wounds are already enough to down it. With this mod, hunters stop shooting a prey once it is losing enough blood to be downed soon, and move on to another prey or to other work. This saves time, and ammunition with a mod such as Combat Extended or Yayo's Combat 3.
+- **Let a downed prey die from blood loss.** Off by default. Hunters do not come back to kill a downed prey when its wounds are enough to kill it.
 - **Haul corpses urgently.** With the [Allow Tool](https://steamcommunity.com/sharedfiles/filedetails/?id=761421485) mod, the corpses of animals are hauled before other work, so they are less likely to rot where they died.
 
 ## Compatibility
@@ -45,7 +46,7 @@ For example, with the default threshold of 6 in-game hours, a prey expected to b
 1. During a hunt, the mod estimates how long the prey has before blood loss downs it, from its current blood loss and bleed rate.
 2. Once this time is below the threshold, the hunter stops the hunt and moves on to another prey or to other work.
 3. No hunter hunts this prey while its time stays below the threshold. If its bleeding slows down and the time rises above the threshold, it can be hunted again.
-4. Once the prey is downed, a hunter comes back to kill it, as in the vanilla game. This can happen earlier than estimated, because of pain or other injuries.
+4. Once the prey is downed, a hunter comes back to kill it, as in the vanilla game, unless the setting to [let it die](#let-a-downed-prey-die-from-blood-loss) is on. This can happen earlier than estimated, because of pain or other injuries.
 
 The prey keeps its hunting designation until it dies, so its corpse is not forbidden and haulers bring it back.
 
@@ -53,11 +54,24 @@ When the player right-clicks a prey that is left, with a hunter selected, priori
 
 #### Special cases
 
-- **Downed prey**: always hunted and killed, whatever its estimated time.
+- **Downed prey**: hunted and killed, whatever its estimated time, unless the setting to [let it die](#let-a-downed-prey-die-from-blood-loss) is on.
 - **Minor bleeding**: too weak for blood loss to grow, so the prey is never expected to be downed. It is hunted as in the vanilla game.
 - **Hostile prey**, such as an animal that turned on the hunter after being wounded: never left. The hunter keeps shooting it until it comes close enough for the hunter's hostility response to make them flee.
 - **Hunter without a ranged weapon**, such as a melee hunter with Combat Extended: hunts as in the vanilla game, since no ammunition is used.
 - **Burst**: when the hunter stops, the aimed shot is cancelled, but a burst already being fired is not interrupted. Some ammunition can therefore still be wasted.
+
+### Let a downed prey die from blood loss
+
+This feature is off by default. It works whether or not hunters leave a prey that is bleeding out.
+
+When it is on, hunters do not kill a downed prey that blood loss is expected to kill, however long this takes: the threshold does not apply. A hunter whose prey is downed during the hunt stops, and moves on to another prey or to other work.
+
+The prey keeps its hunting designation until it dies, so its corpse is not forbidden and haulers bring it back. Until then, prioritizing its hunt is unavailable.
+
+#### Special cases
+
+- **Prey that is not bleeding, or only has minor bleeding**: killed as in the vanilla game, since blood loss would never kill it. This also applies if its bleeding slows down while it is left.
+- **Hunter without a ranged weapon**: leaves a downed prey too.
 
 ### Haul corpses urgently
 
@@ -81,6 +95,7 @@ They are in Options > Mod options > Smart Hunter.
 | Leave a prey that is bleeding out | On | When off, hunters hunt every prey as in the vanilla game. |
 | Threshold | 6 in-game hours | A prey is left when its estimated time is below this value. A higher value makes hunters stop earlier. |
 | Also take into account when the prey is downed | On | When off, the time is estimated until the prey dies from blood loss instead, so hunters shoot longer. |
+| Let a downed prey die from blood loss | Off | When on, hunters do not kill a downed prey that blood loss is expected to kill. |
 | Haul urgently, when they die | All animals | Chooses whose corpses are hauled urgently: all animals, all animals except those of the colony, only prey designated for hunting, or none, which turns this feature off. |
 
 ## Known issues
