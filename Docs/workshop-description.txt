@@ -3,12 +3,15 @@ Makes hunting smarter with configurable quality of life improvements. Compatible
 [h2]Leave a prey that is bleeding out[/h2]
 In the vanilla game, hunters keep shooting a prey even when its wounds are already enough to down it.
 
-With this mod, they stop once the prey is losing enough blood to be downed soon (configurable), and move on to another prey or to other work. Once it is downed, a hunter comes back to kill it. This saves time, and ammunition with a mod such as Combat Extended or Yayo's Combat 3.
+With this mod, they stop once the prey is losing enough blood to be downed soon (configurable), and move on to another prey or to other work. Once it is downed, a hunter comes back to kill it (unless you choose to let it die, see below). This saves time, and ammunition with a mod such as Combat Extended or Yayo's Combat 3.
 
 Hunters will still fight to the death if a prey goes manhunter.
 
+[h2]Let a downed prey die from blood loss[/h2]
+Off by default. When it is on, hunters do not come back to kill a downed prey that is bleeding enough to die by itself. They still kill one that is not.
+
 [h2]Haul corpses urgently[/h2]
-With Allow Tool, the corpses of animals are hauled before other work, so they are less likely to rot if they died without a hunter to pick them up (which is more likely with this mod, since they die from bleeding). You can choose which animals this applies to.
+With Allow Tool, the corpses of animals are hauled before other work, so they are less likely to rot if they died without a hunter to pick them up, which is more likely with this mod, since they tend to die more from bleeding. You can choose which animals this applies to.
 
 [h2]Compatibility[/h2]
 [list]
@@ -20,7 +23,7 @@ With Allow Tool, the corpses of animals are hauled before other work, so they ar
 
 [h2]Known issues[/h2]
 [list]
-[*]A prey that is left can leave the map before it is downed. Lowering the time in the settings makes this less likely.
+[*]A wounded prey can leave the map before it is downed (pretty unlikely according to my tests). Lowering the time in the settings makes this less likely.
 [/list]
 
 [h2]More[/h2]
