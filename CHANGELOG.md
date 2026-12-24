@@ -2,6 +2,12 @@
 
 What changes for players in each version. [CONTRIBUTING.md](CONTRIBUTING.md) says how to write it.
 
+## 1.1.0
+
+### Added
+
+- A new setting, "Let a downed prey die from blood loss", off by default. When it is on, hunters no longer come to kill a downed prey that is bleeding enough to die by itself.
+
 ## 1.0.1
 
 ### Changed
