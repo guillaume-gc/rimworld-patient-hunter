@@ -26,7 +26,7 @@
   <SmartHunter.TestTools.Open>Open the test tools</SmartHunter.TestTools.Open>
   <SmartHunter.TestTools.Open.Tooltip>Opens a window that sets up situations to test the mod.\n\nThis button is only shown when development mode is on.</SmartHunter.TestTools.Open.Tooltip>
   <SmartHunter.TestTools.NeedGame>Load a game to use the test tools.</SmartHunter.TestTools.NeedGame>
-  <SmartHunter.TestTools.Warning>The test tools change the current game in ways that cannot be undone: they remove every wild animal from the map, change the weapons of your colonists, and much more.\n\nSave your game first, or use a test colony.\n\nOpen the test tools?</SmartHunter.TestTools.Warning>
+  <SmartHunter.TestTools.Warning>The test tools change the current game in ways that cannot be undone: they remove every wild animal from the map, change the weapons and skills of your colonists, and much more.\n\nSave your game first, or use a test colony.\n\nOpen the test tools?</SmartHunter.TestTools.Warning>
   <SmartHunter.TestTools.Description>Each test runs with one button, and shows its result within seconds: compare it with the expected result shown below, then start the next one. Starting a test resets everything, removes the wild animals from the map, heals and calms colonists, sets the time to 6 in the morning and ends the previous test.</SmartHunter.TestTools.Description>
   <SmartHunter.TestTools.Reset>Reset everything</SmartHunter.TestTools.Reset>
   <SmartHunter.TestTools.BackToSettings>Back to the settings</SmartHunter.TestTools.BackToSettings>
@@ -59,7 +59,7 @@
   <SmartHunter.Test.Loading.Expected>The game pauses as soon as a hunter hunts the prey: save, load that save, then unpause. The hunter goes on hunting, then stops as in test 1. Keep this window open until the pause.</SmartHunter.Test.Loading.Expected>
   <SmartHunter.Test.Loading.Save>Save now, then load that save.</SmartHunter.Test.Loading.Save>
   <SmartHunter.Test.OutOfAmmunition>10. Out of ammunition</SmartHunter.Test.OutOfAmmunition>
-  <SmartHunter.Test.OutOfAmmunition.Expected>The hunters have two shots left. When a hunter has no ammunition left, the hunt ends without an error in the log.</SmartHunter.Test.OutOfAmmunition.Expected>
+  <SmartHunter.Test.OutOfAmmunition.Expected>The hunters have one shot left, and the setting to leave a prey that is bleeding out is off. When a hunter has no ammunition left, the hunt ends without an error in the log.</SmartHunter.Test.OutOfAmmunition.Expected>
   <SmartHunter.Test.UntilDeath>11. Only death counts</SmartHunter.Test.UntilDeath>
   <SmartHunter.Test.UntilDeath.Expected>Being downed is no longer taken into account, and the threshold is now 1.5 hours: a hunter hunts the prey, although it will be downed in 1 hour, then finishes it off.</SmartHunter.Test.UntilDeath.Expected>
   <SmartHunter.Test.HaulPrey>12. Prey hauled urgently</SmartHunter.Test.HaulPrey>

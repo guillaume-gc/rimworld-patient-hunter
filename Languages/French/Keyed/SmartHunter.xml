@@ -26,7 +26,7 @@
   <SmartHunter.TestTools.Open>Ouvrir les outils de test</SmartHunter.TestTools.Open>
   <SmartHunter.TestTools.Open.Tooltip>Ouvre une fenêtre qui prépare des situations pour tester le mod.\n\nCe bouton n'est affiché que si le mode développement est activé.</SmartHunter.TestTools.Open.Tooltip>
   <SmartHunter.TestTools.NeedGame>Chargez une partie pour utiliser les outils de test.</SmartHunter.TestTools.NeedGame>
-  <SmartHunter.TestTools.Warning>Les outils de test modifient la partie en cours de façon irréversible : ils retirent tous les animaux sauvages de la carte, changent les armes de vos colons, et bien plus encore.\n\nSauvegardez d'abord votre partie, ou utilisez une colonie de test.\n\nOuvrir les outils de test ?</SmartHunter.TestTools.Warning>
+  <SmartHunter.TestTools.Warning>Les outils de test modifient la partie en cours de façon irréversible : ils retirent tous les animaux sauvages de la carte, changent les armes et les compétences de vos colons, et bien plus encore.\n\nSauvegardez d'abord votre partie, ou utilisez une colonie de test.\n\nOuvrir les outils de test ?</SmartHunter.TestTools.Warning>
   <SmartHunter.TestTools.Description>Chaque test se lance avec un seul bouton et montre son résultat en quelques secondes : comparez-le avec le résultat attendu affiché plus bas, puis lancez le suivant. Lancer un test réinitialise tout, retire les animaux sauvages de la carte, soigne et calme les colons, remet l'heure à 6 h du matin et arrête le test précédent.</SmartHunter.TestTools.Description>
   <SmartHunter.TestTools.Reset>Tout réinitialiser</SmartHunter.TestTools.Reset>
   <SmartHunter.TestTools.BackToSettings>Retour aux réglages</SmartHunter.TestTools.BackToSettings>
@@ -59,7 +59,7 @@
   <SmartHunter.Test.Loading.Expected>Le jeu se met en pause dès qu'un chasseur chasse la proie : sauvegardez, chargez cette sauvegarde, puis enlevez la pause. Le chasseur continue la chasse, puis s'arrête comme dans le test 1. Gardez cette fenêtre ouverte jusqu'à la pause.</SmartHunter.Test.Loading.Expected>
   <SmartHunter.Test.Loading.Save>Sauvegardez maintenant, puis chargez cette sauvegarde.</SmartHunter.Test.Loading.Save>
   <SmartHunter.Test.OutOfAmmunition>10. Plus de munitions</SmartHunter.Test.OutOfAmmunition>
-  <SmartHunter.Test.OutOfAmmunition.Expected>Il reste deux tirs aux chasseurs. Quand un chasseur n'a plus de munitions, la chasse se termine sans erreur dans le journal.</SmartHunter.Test.OutOfAmmunition.Expected>
+  <SmartHunter.Test.OutOfAmmunition.Expected>Il reste un seul tir aux chasseurs, et le réglage pour laisser une proie qui se vide de son sang est désactivé. Quand un chasseur n'a plus de munitions, la chasse se termine sans erreur dans le journal.</SmartHunter.Test.OutOfAmmunition.Expected>
   <SmartHunter.Test.UntilDeath>11. Seule la mort compte</SmartHunter.Test.UntilDeath>
   <SmartHunter.Test.UntilDeath.Expected>La mise à terre n'est plus prise en compte, et le seuil est maintenant de 1,5 heure : un chasseur chasse la proie, même si elle sera à terre dans 1 heure, puis l'achève.</SmartHunter.Test.UntilDeath.Expected>
   <SmartHunter.Test.HaulPrey>12. Proie : en urgence</SmartHunter.Test.HaulPrey>

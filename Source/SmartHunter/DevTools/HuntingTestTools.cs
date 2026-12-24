@@ -256,9 +256,10 @@ public static class HuntingTestTools
         return null;
     }
 
-    // Every hunter gets hunting enabled, a weapon, ammunition if an ammunition mod is used, and all their needs filled,
-    // so that they hunt instead of eating or sleeping. The weapon is weaponForAll when given, or else a rifle for those
-    // without a ranged weapon. Any other weapon they hold is dropped.
+    // Every hunter gets hunting enabled, the best shooting and melee skills so that they rarely miss, a weapon, ammunition
+    // if an ammunition mod is used, and all their needs filled, so that they hunt instead of eating or sleeping.
+    // The weapon is weaponForAll when given, or else a rifle for those without a ranged weapon. Any other weapon they hold
+    // is dropped.
     private static bool SetUpHunters(Map map, string weaponForAll, bool showResult)
     {
         List<Pawn> hunters = Hunters(map).ToList();
@@ -278,6 +279,8 @@ public static class HuntingTestTools
         foreach (Pawn hunter in hunters)
         {
             hunter.workSettings?.SetPriority(WorkTypeDefOf.Hunting, 1);
+            MaximizeSkill(hunter, SkillDefOf.Shooting);
+            MaximizeSkill(hunter, SkillDefOf.Melee);
 
             bool needsWeapon = weaponForAll != null || hunter.equipment?.Primary?.def.IsRangedWeapon != true;
             if (needsWeapon && GiveWeapon(hunter, weaponForAll ?? Rifle))
@@ -301,6 +304,15 @@ public static class HuntingTestTools
         }
 
         return true;
+    }
+
+    private static void MaximizeSkill(Pawn hunter, SkillDef skillDef)
+    {
+        SkillRecord skill = hunter.skills?.GetSkill(skillDef);
+        if (skill != null)
+        {
+            skill.Level = SkillRecord.MaxLevel;
+        }
     }
 
     private static bool GiveWeapon(Pawn hunter, string weaponDefName)

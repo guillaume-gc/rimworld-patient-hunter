@@ -17,9 +17,6 @@ public static class HunterAmmunition
     // The reserve for weapons without a magazine, such as bows.
     private const int ReserveWithoutMagazine = 30;
 
-    // What LeaveFewShots leaves in a weapon: enough to start a hunt, not to finish it.
-    private const int FewShots = 2;
-
     // Combat Extended is not referenced by the build, so its comp is read by reflection. Null without that mod.
     private static readonly Type CombatExtendedComp = GenTypes.GetTypeInAnyAssembly("CombatExtended.CompAmmoUser");
 
@@ -49,8 +46,8 @@ public static class HunterAmmunition
             : RefillReloadable(weapon.GetComp<CompApparelReloadable>());
     }
 
-    // Leaves only a few shots in the hunter's weapon, and nothing in reserve.
-    public static void LeaveFewShots(Pawn hunter)
+    // Leaves a single shot in the hunter's weapon, and nothing in reserve: without any, the hunt would not start.
+    public static void LeaveOneShot(Pawn hunter)
     {
         ThingWithComps weapon = hunter.equipment?.Primary;
         if (weapon == null)
@@ -61,7 +58,7 @@ public static class HunterAmmunition
         ThingComp combatExtendedComp = FindCombatExtendedComp(weapon);
         if (combatExtendedComp != null)
         {
-            LeaveFewShotsCombatExtended(hunter, combatExtendedComp);
+            LeaveOneShotCombatExtended(hunter, combatExtendedComp);
             return;
         }
 
@@ -71,7 +68,7 @@ public static class HunterAmmunition
             return;
         }
 
-        for (int shots = reloadable.RemainingCharges; shots > FewShots; shots--)
+        for (int shots = reloadable.RemainingCharges; shots > 1; shots--)
         {
             reloadable.UsedOnce();
         }
@@ -85,7 +82,7 @@ public static class HunterAmmunition
             ? null
             : weapon.AllComps.Find(comp => CombatExtendedComp.IsInstanceOfType(comp));
 
-    private static void LeaveFewShotsCombatExtended(Pawn hunter, ThingComp comp)
+    private static void LeaveOneShotCombatExtended(Pawn hunter, ThingComp comp)
     {
         PropertyInfo shotsInMagazine = AccessTools.Property(CombatExtendedComp, "CurMagCount");
         PropertyInfo selectedAmmo = AccessTools.Property(CombatExtendedComp, "SelectedAmmo");
@@ -95,7 +92,7 @@ public static class HunterAmmunition
             return;
         }
 
-        shotsInMagazine.SetValue(comp, Mathf.Min(FewShots, (int)shotsInMagazine.GetValue(comp)));
+        shotsInMagazine.SetValue(comp, Mathf.Min(1, (int)shotsInMagazine.GetValue(comp)));
         RemoveFromInventory(hunter, selectedAmmo.GetValue(comp) as ThingDef);
     }
 

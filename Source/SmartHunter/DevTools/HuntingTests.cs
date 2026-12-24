@@ -98,9 +98,10 @@ public static class HuntingTests
             },
         },
 
-        // A rifle for everyone: a weapon that hunters already had may not use ammunition.
+        // A rifle for everyone: a weapon that hunters already had may not use ammunition. The prey is never left, so that
+        // only the lack of ammunition can end the hunt.
         new("SmartHunter.Test.OutOfAmmunition", "SmartHunter.Test.OutOfAmmunition.Expected",
-            map => Begin(map, PreyState.Healthy, weapon: Rifle, fewShots: true))
+            map => Begin(map, PreyState.Healthy, weapon: Rifle, oneShot: true, leaveBleedingPrey: false))
         {
             CanRun = () => HunterAmmunition.IsUsedBy(Rifle),
             UnavailableKey = "SmartHunter.Test.NeedsAmmunition",
@@ -188,7 +189,7 @@ public static class HuntingTests
         float hoursUntilDowned = 0f,
         bool hostile = false,
         string weapon = null,
-        bool fewShots = false,
+        bool oneShot = false,
         int thresholdTicks = SmartHunterSettings.DefaultThresholdTicks,
         bool countDowned = SmartHunterSettings.DefaultCountDowned,
         bool leaveBleedingPrey = SmartHunterSettings.DefaultLeaveBleedingPrey,
@@ -200,11 +201,11 @@ public static class HuntingTests
             return false;
         }
 
-        if (fewShots)
+        if (oneShot)
         {
             foreach (Pawn hunter in Hunters(map))
             {
-                HunterAmmunition.LeaveFewShots(hunter);
+                HunterAmmunition.LeaveOneShot(hunter);
             }
         }
 
