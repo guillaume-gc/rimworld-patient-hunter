@@ -48,14 +48,32 @@ public static class GameValueCheck
         {
             yield return $"bleed rate needed for blood loss, expected {BloodLossCalculator.MinBleedRateForBloodLoss}";
         }
+
+        if (!UsesNumber(updateBloodLoss, BloodLossCalculator.BleedRateSharePerInterval))
+        {
+            yield return $"share of the bleed rate added to blood loss, expected {BloodLossCalculator.BleedRateSharePerInterval}";
+        }
+
+        MethodInfo updateHealth = AccessTools.Method(
+            typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.HealthTickInterval));
+        if (!UsesInteger(updateHealth, BloodLossCalculator.BloodLossIntervalTicks))
+        {
+            yield return $"ticks between two updates of blood loss, expected {BloodLossCalculator.BloodLossIntervalTicks}";
+        }
     }
 
     // Read by reflection: the compiler would copy the constant into this mod, and the check would never fail.
+    // A field that is no longer a constant counts as changed: reading its constant value would throw.
     private static bool HasConstant(Type type, string name, int expected) =>
-        type.GetField(name)?.GetRawConstantValue() is int value && value == expected;
+        type.GetField(name) is { IsLiteral: true } field
+        && field.GetRawConstantValue() is int value && value == expected;
 
     // The game writes some numbers directly in its methods, without a name: look for them in the instructions.
     private static bool UsesNumber(MethodInfo method, float expected) =>
         method != null && PatchProcessor.GetOriginalInstructions(method)
             .Any(instruction => instruction.operand is float number && number == expected);
+
+    private static bool UsesInteger(MethodInfo method, int expected) =>
+        method != null && PatchProcessor.GetOriginalInstructions(method)
+            .Any(instruction => instruction.LoadsConstant(expected));
 }
