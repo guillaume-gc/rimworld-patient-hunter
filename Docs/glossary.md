@@ -46,6 +46,7 @@ Names that belong to the game, such as `Severity`, `lethalSeverity` or `setMax`,
 | threshold | The setting: a prey whose time left is under it is left. | limit, for this setting |
 | leave (to bleed out) | Stop hunting a prey that is bleeding out, or not start. | abandon, skip |
 | force a hunt | Order the hunt of a prey that is left. This forced hunt goes on until the prey is dead. | hunt anyway |
+| prioritize a hunt | Order the hunt of a prey that is not left, with the game's own option. The hunter still stops once the prey is left. | |
 | leave a downed prey | Not kill a downed prey, because blood loss is expected to kill it. In UI text: "let a downed prey die". The threshold does not apply. | |
 | hunting designation | The player's order to hunt a creature. | hunting mark |
 | haul urgently | Haul before other work. This is Allow Tool's word: a corpse is "marked to be hauled urgently" when it has Allow Tool's designation. | priority hauling |
