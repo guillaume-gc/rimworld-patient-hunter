@@ -55,6 +55,8 @@ The right-click menu calls `HasJobOnThing` with `forced` on when it opens, then 
 
 `Job.killIncappedTarget` tells an attack to also kill a downed target. It is saved with the job, and the hunt driver does not use it.
 
+When a hunter looks for work by themselves, `JobGiver_Work` calls `HasJobOnThing` and `JobOnThing` with `forced` off. An order therefore only lasts as long as its job: when a hunt ends early, because of the time limit, a flight or a mental break, the game does not give it again as an order. In the vanilla game, a hunter can still take the prey again as normal work. With this mod, the mark of a forced hunt is lost with its job, so the prey is left again while it is still bleeding out. This is intended: forcing a hunt is a one-time exception.
+
 ### Hostility
 
 `GenHostility.HostileTo(a, b)` is true between an animal and a colonist when the animal is in a mental state that forces hostility (such as the manhunter state an animal can enter after being hurt), when it is a predator hunting that colonist's faction, or when its kind is hostile to all. A wild animal that is only fleeing has no faction and is not hostile.
