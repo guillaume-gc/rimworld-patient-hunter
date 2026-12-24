@@ -2,6 +2,12 @@
 
 What changes for players in each version. [CONTRIBUTING.md](CONTRIBUTING.md) says how to write it.
 
+## 1.2.1
+
+### Changed
+
+- In the right-click menu, "Hunt anyway" is now called "Force hunt". When you hover over it, a tooltip explains why hunters leave this prey.
+
 ## 1.2.0
 
 ### Added
