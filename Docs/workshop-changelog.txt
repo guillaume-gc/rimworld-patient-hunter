@@ -1,0 +1,34 @@
+1.3.1.
+
+Added
+- With Allow Tool, a checkbox for each group of animals chooses whose corpses are hauled urgently: prey designated for hunting, other wild animals, animals of the colony, insectoids, and animals of other factions. If you had changed this setting, your choice is kept.
+
+Changed
+- The corpses of insectoids are no longer hauled urgently by default, so that colonists do not go and get them in an infestation. If you had kept the default setting, this changes for you too: check "Insectoids" in the settings to haul them urgently again. An insectoid designated for hunting still counts as a prey.
+- In the right-click menu, "Hunt anyway" is now called "Force hunt". When you hover over it, a tooltip explains why hunters leave this prey.
+
+
+1.2.1.
+
+Added
+- You can now order the hunt of a prey that hunters leave: right-click it with a hunter selected, and choose "Hunt anyway". The hunter then hunts it until it is dead, even if it is bleeding out. The menu still says in about how long the prey will be downed or die.
+
+Fixed
+- Creatures that bleed but never die from it, such as dryads, are now hunted as in the vanilla game. Before, hunters could leave them for days, waiting for a death that never came.
+- The right-click menu no longer says that a prey will be downed or die "in about 0 hours": under one hour, it says "in less than 1 hour".
+
+
+1.1.2.
+
+Added:
+- A new setting, "Let a downed prey die from blood loss", off by default. When it is on, hunters no longer come to kill a downed prey that is bleeding enough to die by itself.
+
+
+1.0.1.
+
+Modified mod metadata.
+
+
+1.0.0.
+
+Initial upload.

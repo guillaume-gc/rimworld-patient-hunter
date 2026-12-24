@@ -98,7 +98,7 @@ The workflow fails if the tag does not match `modVersion`, or if `CHANGELOG.md` 
 The Steam Workshop upload is manual:
 
 1. Remove the development link from the game's `Mods` folder, so that the game does not see two mods with the same package id.
-2. Unzip the release into the `Mods` folder, turn on development mode, and upload it from the mod list. Use the same section of `CHANGELOG.md` as the change notes.
+2. Unzip the release into the `Mods` folder, turn on development mode, and upload it from the mod list. Use the entry of this version in [Docs/workshop-changelog.txt](Docs/workshop-changelog.txt) as the change notes. Not every version is uploaded: write this entry first, with everything in `CHANGELOG.md` that players can notice since the last upload, and commit it.
 3. If the features, compatibility or known issues in `README.md` changed, update [Docs/workshop-description.txt](Docs/workshop-description.txt), which uses Steam's formatting tags, and commit it. After the first upload, and whenever this file changes, paste it as the description of the Workshop page.
 4. The first upload creates `About/PublishedFileId.txt` in the unzipped copy. Copy it into the repository and commit it, so later uploads update the same Workshop item.
 5. Remove the unzipped copy and put the development link back.
