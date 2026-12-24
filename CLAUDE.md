@@ -20,6 +20,7 @@ These two always come first. When another convention conflicts with them, they w
 - Do not hide errors with an empty or catch-all `catch`: handle the case that causes them, so that real problems still reach the log. A `catch` that cleans up and rethrows is fine.
 - Prefer a Harmony postfix to a prefix that skips the original method or to a transpiler, to stay compatible with other mods and with game updates.
 - Cover each rule and edge case of `Logic/` with a unit test, and check changes to patches in game with `Docs/manual-tests.md`.
+- Test that a feature works, and also that it does not break what already existed. For each setting, the unit tests or the manual tests also cover the same situation with the setting off, and the cases that the feature must leave unchanged. A new manual test also gets its button in the test tools.
 
 ## Conventions
 
