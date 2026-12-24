@@ -8,7 +8,7 @@ With this mod, they stop once the prey is losing enough blood to be downed soon 
 Hunters will still fight to the death if a prey goes manhunter.
 
 [h2]Let a downed prey die from blood loss[/h2]
-Off by default. When it is on, hunters do not come back to kill a downed prey that is bleeding enough to die by itself. They still kill one that is not.
+Off by default. When it is on, hunters do not come back to kill a downed prey that is bleeding enough to die by itself: haulers bring back its corpse once it is dead. Hunters still kill one that is not bleeding enough.
 
 [h2]Haul corpses urgently[/h2]
 With Allow Tool, the corpses of animals are hauled before other work, so they are less likely to rot if they died without a hunter to pick them up, which is more likely with this mod, since they tend to die more from bleeding. You can choose which animals this applies to.
